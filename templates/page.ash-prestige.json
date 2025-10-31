@@ -1,0 +1,22 @@
+{
+  "sections": {
+    "main": {
+      "type": "main-page",
+      "disabled": true,
+      "custom_css": [],
+      "settings": {
+        "enable_animation": true,
+        "content_width": "full",
+        "custom_content_width": 700
+      }
+    },
+    "zinrelo_dashboard": {
+      "type": "zinrelo-dashboard",
+      "settings": {}
+    }
+  },
+  "order": [
+    "main",
+    "zinrelo_dashboard"
+  ]
+}

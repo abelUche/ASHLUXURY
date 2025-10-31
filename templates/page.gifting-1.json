@@ -1,0 +1,222 @@
+{
+  "sections": {
+    "main": {
+      "type": "main-page",
+      "disabled": true,
+      "settings": {
+        "enable_animation": true,
+        "content_width": "custom",
+        "custom_content_width": 700
+      }
+    },
+    "rich_text_nKH7pM": {
+      "type": "rich-text",
+      "blocks": {
+        "heading_xdRkxW": {
+          "type": "heading",
+          "settings": {
+            "title": "Impress And indulge Your Loved Ones",
+            "heading_tag": "h2",
+            "heading_font_class": "fs-heading-2-base"
+          }
+        },
+        "text_aYFYkx": {
+          "type": "text",
+          "settings": {
+            "text": "<p>Looking for a special gift - draw inspiration from a carefully curated selection of designer gifts. From statement accessories, exquisite ready-to-wear, perfumes and so much more, give a perfect gift of luxury and style.<\/p>",
+            "text_font_class": "fs-body-100"
+          }
+        }
+      },
+      "block_order": [
+        "heading_xdRkxW",
+        "text_aYFYkx"
+      ],
+      "settings": {
+        "alignment": "center_center",
+        "enable_animation": true,
+        "divider_style": "none",
+        "section_padding": "section--vertical-padding-top-bottom",
+        "content_width": "custom",
+        "custom_content_width": 700
+      }
+    },
+    "grid_b3xgp3": {
+      "type": "grid",
+      "blocks": {
+        "item_MdkA9m": {
+          "type": "item",
+          "settings": {
+            "width": "50",
+            "height": 500,
+            "mobile_height": 500,
+            "image": "shopify:\/\/shop_images\/Card_8.png",
+            "media_fit": "cover",
+            "focal_point": "image_presentation",
+            "mobile_focal_point": "image_presentation",
+            "text_position": "flex-start_flex-end",
+            "accent": "",
+            "title": "Gifts for him",
+            "heading_tag": "h3",
+            "heading_font_class": "fs-heading-2-base",
+            "subheading": "<p><a href=\"\/collections\/gift-ideas\" target=\"_blank\" title=\"Gifts For Him\">Shop Now<\/a><\/p>",
+            "subheading_tag": "h4",
+            "subheading_font_class": "fs-heading-5-base",
+            "text": "",
+            "text_font_class": "fs-body-100",
+            "link": "",
+            "link_text": "",
+            "button_style": "btn--primary",
+            "background_color": "",
+            "text_color": "#ffffff",
+            "button_background_color": "#ffffff",
+            "button_text_color": "#000000",
+            "color_overlay": "#000000",
+            "color_overlay_gradient": "",
+            "overlay_opacity": 30
+          }
+        },
+        "item_3feLnb": {
+          "type": "item",
+          "settings": {
+            "width": "50",
+            "height": 500,
+            "mobile_height": 500,
+            "image": "shopify:\/\/shop_images\/Card_9.png",
+            "media_fit": "cover",
+            "focal_point": "image_presentation",
+            "mobile_focal_point": "image_presentation",
+            "text_position": "flex-start_flex-end",
+            "accent": "",
+            "title": "Gifts for her",
+            "heading_tag": "h3",
+            "heading_font_class": "fs-heading-2-base",
+            "subheading": "<p><a href=\"\/collections\/for-her\" target=\"_blank\" title=\"Gifts For Her\">Shop Now<\/a><\/p>",
+            "subheading_tag": "h4",
+            "subheading_font_class": "fs-heading-5-base",
+            "text": "",
+            "text_font_class": "fs-body-100",
+            "link": "",
+            "link_text": "",
+            "button_style": "btn--primary",
+            "background_color": "",
+            "text_color": "#ffffff",
+            "button_background_color": "#ffffff",
+            "button_text_color": "#000000",
+            "color_overlay": "#000000",
+            "color_overlay_gradient": "",
+            "overlay_opacity": 30
+          }
+        }
+      },
+      "block_order": [
+        "item_MdkA9m",
+        "item_3feLnb"
+      ],
+      "settings": {
+        "heading": "",
+        "heading_tag": "h2",
+        "subheading": "",
+        "content_alignment": "left",
+        "enable_animation": true,
+        "full_width": false,
+        "spacing": 24,
+        "divider_style": "none",
+        "section_padding": "section--vertical-padding-top-bottom"
+      }
+    },
+    "image_with_text_split_kB6XUA": {
+      "type": "image-with-text-split",
+      "blocks": {
+        "accent_6PtYKX": {
+          "type": "accent",
+          "disabled": true,
+          "settings": {
+            "accent": "Accent"
+          }
+        },
+        "heading_kHAcyp": {
+          "type": "heading",
+          "settings": {
+            "title": "Gifts Cards",
+            "heading_tag": "h2",
+            "heading_font_class": "fs-heading-display-3"
+          }
+        },
+        "subheading_Ut4MRc": {
+          "type": "subheading",
+          "settings": {
+            "subheading": "Our gift cards are the perfect way to treat your loved ones to a shopping spree they won't forget. Purchase now and give the gift of fashion!",
+            "subheading_tag": "h3",
+            "subheading_font_class": "fs-heading-5-base"
+          }
+        },
+        "button_JQtGne": {
+          "type": "button",
+          "settings": {
+            "link": "https:\/\/ashluxury.com\/products\/ashluxury-e-gift-card",
+            "link_text": "Buy Gift Card",
+            "button_style": "btn--callout"
+          }
+        }
+      },
+      "block_order": [
+        "accent_6PtYKX",
+        "heading_kHAcyp",
+        "subheading_Ut4MRc",
+        "button_JQtGne"
+      ],
+      "settings": {
+        "image_position": "right",
+        "image_mobile_position": "above-content",
+        "image_padding": "none",
+        "image": "shopify:\/\/shop_images\/Card_10.png",
+        "aspect_ratio": "square",
+        "focal_point": "image_presentation",
+        "content_alignment": "left",
+        "background_color": "#e6e6e6",
+        "text_color": "#000000",
+        "button_background_color": "#000000",
+        "button_text_color": "#ffffff",
+        "enable_animation": true,
+        "section_padding": "section--vertical-padding-none"
+      }
+    },
+    "featured_collection_slider_dhqjyY": {
+      "type": "featured-collection-slider",
+      "blocks": {
+        "collection_Rdfyma": {
+          "type": "collection",
+          "settings": {
+            "show_view_all": false,
+            "collection": "gifts",
+            "collection_name": "First collection"
+          }
+        }
+      },
+      "block_order": [
+        "collection_Rdfyma"
+      ],
+      "settings": {
+        "heading": "Gifts For All",
+        "heading_tag": "h2",
+        "subheading": "<p><a href=\"\/collections\/gifts\" title=\"GIFTS FOR ALL\">Explore More<\/a><\/p>",
+        "link": "",
+        "link_text": "",
+        "maximum_products": 8,
+        "columns": "4",
+        "mobile_columns": "2",
+        "enable_animation": true,
+        "divider_style": "none",
+        "section_padding": "section--vertical-padding-top-bottom"
+      }
+    }
+  },
+  "order": [
+    "main",
+    "rich_text_nKH7pM",
+    "grid_b3xgp3",
+    "image_with_text_split_kB6XUA",
+    "featured_collection_slider_dhqjyY"
+  ]
+}

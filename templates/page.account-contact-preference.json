@@ -1,0 +1,12 @@
+{
+  "sections": {
+    "main": {
+      "type": "main-contact-preference",
+      "custom_css": [],
+      "settings": {}
+    }
+  },
+  "order": [
+    "main"
+  ]
+}

@@ -1,0 +1,69 @@
+{%- comment -%}
+  Pass in:
+    - alignment: String
+    - share_text: String
+      - Text to display on the share button
+    - url: String
+      - URL to share
+    - title: String
+      - Title to share
+    - image: String
+      - Image to share
+{%- endcomment -%}
+
+{%- liquid
+  if alignment == blank
+    assign alignment = 'center-above'
+  endif
+
+  assign alignment_values = alignment | split: '-'
+  assign horizontal_alignment = alignment_values | first
+  assign vertical_alignment = alignment_values | last
+
+  if share_text == blank
+    assign share_text = 'general.social.share' | t
+  endif
+-%}
+<div
+  class="
+    social-share
+    social-sharing--align-horizontal-{{ horizontal_alignment }}
+    social-sharing--align-vertical-{{ vertical_alignment }}
+  "
+>
+  <button
+    type="button"
+    style="background-color: white; color: black; border: 1px solid black; text-transform: none; height: 50px; width:50px; display: flex; align-items: center; justify-content: center;"
+    class="btn social-share__button"
+    {% comment %} class="btn btn--small social-share__button" {% endcomment %}
+    aria-expanded="false"
+    aria-controls="social-sharing--{{ title | handle }}"
+  >
+    <svg width="14" height="12" viewBox="0 0 14 12" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <path d="M13.8537 5.64689L8.85371 0.646888C8.78382 0.57692 8.69475 0.529249 8.59777 0.509904C8.50078 0.490559 8.40024 0.500408 8.30886 0.538207C8.21747 0.576006 8.13934 0.640056 8.08436 0.722257C8.02938 0.804458 8.00001 0.901118 7.99996 1.00001V3.52189C6.37871 3.66064 4.58809 4.45439 3.11496 5.70376C1.34121 7.20876 0.236837 9.14814 0.004962 11.1644C-0.0131581 11.3211 0.0186255 11.4796 0.0957895 11.6173C0.172953 11.7549 0.291566 11.8647 0.434747 11.931C0.577929 11.9974 0.738383 12.0168 0.893276 11.9867C1.04817 11.9566 1.18961 11.8783 1.29746 11.7631C1.98496 11.0313 4.43121 8.71689 7.99996 8.51314V11C8.00001 11.0989 8.02938 11.1956 8.08436 11.2778C8.13934 11.36 8.21747 11.424 8.30886 11.4618C8.40024 11.4996 8.50078 11.5095 8.59777 11.4901C8.69475 11.4708 8.78382 11.4231 8.85371 11.3531L13.8537 6.35314C13.9472 6.2594 13.9997 6.13241 13.9997 6.00001C13.9997 5.86761 13.9472 5.74062 13.8537 5.64689ZM8.99996 9.79314V8.00001C8.99996 7.8674 8.94728 7.74023 8.85352 7.64646C8.75975 7.55269 8.63257 7.50001 8.49996 7.50001C6.74496 7.50001 5.03559 7.95814 3.41934 8.86251C2.59618 9.32515 1.82922 9.88134 1.13371 10.52C1.49621 9.03001 2.40996 7.61314 3.76184 6.46626C5.21309 5.23564 6.98434 4.50001 8.49996 4.50001C8.63257 4.50001 8.75975 4.44733 8.85352 4.35357C8.94728 4.2598 8.99996 4.13262 8.99996 4.00001V2.20751L12.7931 6.00001L8.99996 9.79314Z" fill="#070707"/>
+    </svg>
+
+    {% comment %} {{ share_text }} {% endcomment %}
+  </button>
+
+  <div
+    id="social-sharing--{{ title | handle }}"
+    class="social-sharing__popup"
+    aria-hidden="true"
+  >
+    <div style="margin-bottom: 10px" class="ta-c">
+      <h3 style="font-weight: 500">Share Product</h3>
+      <span class="t-opacity-60 fs-body-50" style="line-height: 0.5 !important;">
+        Share this product with friends! Easily share via social media or copy the link.
+      </span>
+    </div>
+    <div class="social-share__icons">
+      {%
+        render 'share-icons' with
+        url: url,
+        title: title,
+        image: image
+      %}
+    </div>
+  </div>
+</div>

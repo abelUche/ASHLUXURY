@@ -1,0 +1,394 @@
+{
+  "sections": {
+    "16558445044f80743b": {
+      "type": "image-hero",
+      "blocks": {
+        "d0cd2366-7930-4809-80d7-2b38d2d4fb07": {
+          "type": "heading",
+          "settings": {
+            "title": "The New Season",
+            "heading_tag": "h2",
+            "heading_font_class": "fs-heading-display-3"
+          }
+        },
+        "8a49de45-4784-4f5d-adcf-b87e81e76548": {
+          "type": "subheading",
+          "settings": {
+            "subheading": "Stylish Men's wear for Autumn and Beyond from Diesel, Ksubi and More",
+            "subheading_tag": "h2",
+            "subheading_font_class": "fs-heading-6-base"
+          }
+        },
+        "d525a297-b0ac-4079-a90c-68d26f07aae7": {
+          "type": "button",
+          "settings": {
+            "link": "shopify:\/\/collections\/new-in",
+            "link_text": "Shop Now",
+            "button_style": "btn--callout"
+          }
+        }
+      },
+      "block_order": [
+        "d0cd2366-7930-4809-80d7-2b38d2d4fb07",
+        "8a49de45-4784-4f5d-adcf-b87e81e76548",
+        "d525a297-b0ac-4079-a90c-68d26f07aae7"
+      ],
+      "settings": {
+        "image_aspect": "custom",
+        "desktop_height": 100,
+        "mobile_height": 100,
+        "image": "shopify:\/\/shop_images\/1L1_ed50ab77-13bb-4b0d-b2c0-03d124a2771b.png",
+        "image_mobile": "shopify:\/\/shop_images\/1L1xz.png",
+        "focal_point": "image_presentation",
+        "mobile_focal_point": "left",
+        "media_link": "shopify:\/\/collections\/new-in",
+        "text_position": "flex-start_center",
+        "text_position_mobile": "flex-start_center",
+        "text_color": "#ffffff",
+        "button_background_color": "#ffffff",
+        "button_text_color": "#000000",
+        "color_overlay": "#000000",
+        "color_overlay_gradient": "",
+        "overlay_opacity": 22,
+        "enable_animation": true,
+        "section_padding": "section--vertical-padding-none"
+      }
+    },
+    "featured_collection_grid_r9H4Fw": {
+      "type": "featured-collection-grid",
+      "blocks": {
+        "collection_nUAy3n": {
+          "type": "collection",
+          "settings": {
+            "collection": "new-in"
+          }
+        }
+      },
+      "block_order": [
+        "collection_nUAy3n"
+      ],
+      "settings": {
+        "heading": "What's New",
+        "heading_tag": "h2",
+        "subheading": "<p>Discover the latest trends and freshest styles in our New Arrivals section. We're constantly updating with new releases every week, so be sure to check back often to stay ahead of the fashion curve. Find your next favorite look today! <\/p>",
+        "link": "shopify:\/\/collections\/new-in",
+        "link_text": "Shop Now",
+        "maximum_collections": 4,
+        "columns": "4",
+        "mobile_columns": "1",
+        "enable_animation": true,
+        "divider_style": "none",
+        "section_padding": "section--vertical-padding-top-bottom"
+      }
+    },
+    "image_with_text_CEbnAA": {
+      "type": "image-with-text",
+      "blocks": {
+        "heading_GihDzC": {
+          "type": "heading",
+          "settings": {
+            "title": "Fresh Drop: Ksubi",
+            "heading_tag": "h2",
+            "heading_font_class": "fs-heading-display-3"
+          }
+        },
+        "subheading_zJirxW": {
+          "type": "subheading",
+          "settings": {
+            "subheading": "Explore the fresh  and sizzling collection  from Ksubi featuring statement T-shirts, sleek shirts and denim pieces that turn heads.",
+            "subheading_tag": "h3",
+            "subheading_font_class": "fs-heading-5-base"
+          }
+        },
+        "button_VXXznt": {
+          "type": "button",
+          "settings": {
+            "link": "shopify:\/\/collections\/ksubi",
+            "link_text": "Shop Now",
+            "button_style": "btn--callout"
+          }
+        }
+      },
+      "block_order": [
+        "heading_GihDzC",
+        "subheading_zJirxW",
+        "button_VXXznt"
+      ],
+      "settings": {
+        "image_position": "right",
+        "text_alignment": "left",
+        "image": "shopify:\/\/shop_images\/image_158_b463a3c5-8ec1-493e-94d7-23ab068226ca.png",
+        "aspect_ratio": "natural",
+        "focal_point": "image_presentation",
+        "image_caption": "",
+        "show_small_image": true,
+        "image_small": "shopify:\/\/shop_images\/Ksubi_allstar_resort_ss_shirt_black.png",
+        "image_small_aspect_ratio": "square",
+        "image_small_focal_point": "image_presentation",
+        "background_color": "",
+        "text_color": "#000000",
+        "button_background_color": "#000000",
+        "button_text_color": "#ffffff",
+        "enable_animation": true,
+        "divider_style": "none",
+        "section_padding": "section--vertical-padding-top-bottom"
+      }
+    },
+    "featured_collection_grid_KkieAG": {
+      "type": "featured-collection-grid",
+      "blocks": {
+        "collection_MnwF4L": {
+          "type": "collection",
+          "settings": {
+            "collection": "trendy-looks"
+          }
+        }
+      },
+      "block_order": [
+        "collection_MnwF4L"
+      ],
+      "settings": {
+        "heading": "Trending Now",
+        "heading_tag": "h2",
+        "subheading": "<p>Step up your style game with our latest trendy looks! Explore fashion-forward pieces that will elevate your wardrobe effortlessly.<\/p>",
+        "link": "shopify:\/\/collections\/trendy-looks",
+        "link_text": "Shop Now",
+        "maximum_collections": 4,
+        "columns": "4",
+        "mobile_columns": "1",
+        "enable_animation": true,
+        "divider_style": "none",
+        "section_padding": "section--vertical-padding-top-bottom"
+      }
+    },
+    "shoppable_feature_Gd997i": {
+      "type": "shoppable-feature",
+      "blocks": {
+        "hotspot_cCkJJm": {
+          "type": "hotspot",
+          "settings": {
+            "product_item": "human-made-crazy-coverall-jacket-1-olive-drab",
+            "horizontal_position": 41,
+            "vertical_position": 73
+          }
+        },
+        "hotspot_8i3DAM": {
+          "type": "hotspot",
+          "settings": {
+            "product_item": "human-made-crazy-painter-pants-beige",
+            "horizontal_position": 43,
+            "vertical_position": 35
+          }
+        },
+        "hotspot_YcXcyw": {
+          "type": "hotspot",
+          "settings": {
+            "product_item": "human-made-6-panel-cap-2-navy",
+            "horizontal_position": 57,
+            "vertical_position": 89
+          }
+        },
+        "hotspot_gg8T8Q": {
+          "type": "hotspot",
+          "settings": {
+            "product_item": "rhude-rhude-racing-sneaker-navy-tan-white",
+            "horizontal_position": 59,
+            "vertical_position": 14
+          }
+        },
+        "hotspot_bXbkgY": {
+          "type": "hotspot",
+          "settings": {
+            "product_item": "daily-paper-metronome-ss-t-shirt-white",
+            "horizontal_position": 43,
+            "vertical_position": 62
+          }
+        }
+      },
+      "block_order": [
+        "hotspot_cCkJJm",
+        "hotspot_8i3DAM",
+        "hotspot_YcXcyw",
+        "hotspot_gg8T8Q",
+        "hotspot_bXbkgY"
+      ],
+      "settings": {
+        "image": "shopify:\/\/shop_images\/1L1A1633.png",
+        "image_position": "left",
+        "image_size": 54,
+        "aspect_ratio": "natural",
+        "heading": "Elevate Your Style with Handcrafted Luxury",
+        "heading_tag": "h2",
+        "subheading": "<p>Each piece is meticulously handcrafted to perfection, embodying the essence of luxury and sophistication.<\/p>",
+        "link": "shopify:\/\/collections\/human-made",
+        "link_text": "Shop now",
+        "button_style": "btn--callout",
+        "enable_animation": true,
+        "divider_style": "none",
+        "section_padding": "section--vertical-padding-top-bottom",
+        "content_position_desktop": "inside"
+      }
+    },
+    "featured_collection_grid_V4DnfV": {
+      "type": "featured-collection-grid",
+      "blocks": {
+        "collection_RX8yLP": {
+          "type": "collection",
+          "settings": {
+            "collection": "slides"
+          }
+        }
+      },
+      "block_order": [
+        "collection_RX8yLP"
+      ],
+      "settings": {
+        "heading": "Slides",
+        "heading_tag": "h2",
+        "subheading": "<p>Strong, yet soft to the touch. Slide into comfort.<\/p>",
+        "link": "shopify:\/\/collections\/slides",
+        "link_text": "Shop Now",
+        "maximum_collections": 4,
+        "columns": "4",
+        "mobile_columns": "1",
+        "enable_animation": true,
+        "divider_style": "none",
+        "section_padding": "section--vertical-padding-top-bottom"
+      }
+    },
+    "gallery_carousel_K99TGp": {
+      "type": "gallery-carousel",
+      "blocks": {
+        "image_bzLUgy": {
+          "type": "image",
+          "settings": {
+            "image": "shopify:\/\/shop_images\/Ashluxury_Desktop_37.png",
+            "focal_point": "image_presentation",
+            "title": "Importance of Accessorizing",
+            "text": "<p> Accessories are like the cherry on top of a sundae when it,, <a href=\"\/blogs\/news\/elevate-your-style-importance-of-accessorizing\" target=\"_blank\" title=\"Elevate your style: Importance of Accessorizing.\"><strong>learn More<\/strong><\/a><\/p>"
+          }
+        },
+        "image_tkQGVk": {
+          "type": "image",
+          "settings": {
+            "image": "shopify:\/\/shop_images\/Card_16.png",
+            "focal_point": "image_presentation",
+            "title": "T- Shirts",
+            "text": "<p>Up your steeze in our Tees, Shop our wide range of luxury T-shirts.<a href=\"\/collections\/t-shirts-1\" title=\"T-Shirts\"> <strong>Shop Now<\/strong><\/a><\/p>"
+          }
+        },
+        "image_JBtCgW": {
+          "type": "image",
+          "settings": {
+            "image": "shopify:\/\/shop_images\/Card_18.png",
+            "focal_point": "image_presentation",
+            "title": "Sophistication in Every Detail",
+            "text": "<p>Impeccably designed to match your ambition and class.<strong> <\/strong><a href=\"\/collections\/men\" title=\"Men\"><strong>Shop Now<\/strong><\/a><\/p>"
+          }
+        },
+        "image_HaBE6A": {
+          "type": "image",
+          "settings": {
+            "image": "shopify:\/\/shop_images\/Card_14.png",
+            "focal_point": "image_presentation",
+            "title": "KIKZ",
+            "text": "<p>Step into Style, Own the Moment. <em> <\/em><a href=\"\/collections\/kikz\" target=\"_blank\" title=\"KIKZ\"><em><strong>Shop Now<\/strong><\/em><\/a><\/p>"
+          }
+        }
+      },
+      "block_order": [
+        "image_bzLUgy",
+        "image_tkQGVk",
+        "image_JBtCgW",
+        "image_HaBE6A"
+      ],
+      "settings": {
+        "heading": "Curated Style & Collections",
+        "heading_tag": "h2",
+        "subheading": "",
+        "link": "",
+        "link_text": "",
+        "columns": "3",
+        "mobile_columns": "1",
+        "loop_carousel": true,
+        "aspect_ratio": "square",
+        "image_caption_style": "beneath",
+        "image_caption_size": "fs-body-150",
+        "overlay_text_background_style": "gradient",
+        "overlay_text_color": "#ffffff",
+        "overlay_text_background": "#000000",
+        "enable_animation": true,
+        "divider_style": "none",
+        "section_padding": "section--vertical-padding-top-bottom"
+      }
+    },
+    "d71df2af-ba99-428a-9772-57ebe99ef94d": {
+      "type": "newsletter-compact",
+      "blocks": {
+        "template--15305459073231__d71df2af-ba99-428a-9772-57ebe99ef94d-1668035253c173f759-0": {
+          "type": "text_content",
+          "settings": {
+            "width": "600",
+            "title": "SIGN UP TO STAY AHEAD",
+            "heading_tag": "h2",
+            "heading_font_class": "fs-heading-4-base",
+            "subheading": "",
+            "subheading_tag": "h3",
+            "subheading_font_class": "fs-heading-6-base",
+            "text": "<p><strong>Get 10% off your first order. Subscribe to our emails and stay ahead with the latest style news, promotions and exclusive drops.<\/strong><\/p>",
+            "text_font_class": "fs-body-75"
+          }
+        },
+        "template--15305459073231__d71df2af-ba99-428a-9772-57ebe99ef94d-1668035253c173f759-1": {
+          "type": "newsletter_signup",
+          "settings": {
+            "signup_link_text": "Sign up",
+            "footer_text": "<p>By completing this form, you are signing up to receive our emails and can unsubscribe at any time.<\/p>"
+          }
+        }
+      },
+      "block_order": [
+        "template--15305459073231__d71df2af-ba99-428a-9772-57ebe99ef94d-1668035253c173f759-0",
+        "template--15305459073231__d71df2af-ba99-428a-9772-57ebe99ef94d-1668035253c173f759-1"
+      ],
+      "settings": {
+        "spacing_mode": "between",
+        "alignment": "left",
+        "focal_point": "image_presentation",
+        "focal_point_mobile": "image_presentation",
+        "background_color": "#f9f9f9",
+        "text_color": "#000000",
+        "input_color": "#000000",
+        "input_background": "#ffffff",
+        "button_background_color": "#000000",
+        "button_text_color": "#ffffff",
+        "color_overlay": "#000000",
+        "color_overlay_gradient": "",
+        "overlay_opacity": 0,
+        "enable_animation": true,
+        "divider_style": "none",
+        "section_padding": "section--vertical-padding-top-bottom"
+      }
+    },
+    "1726154719ccab1611": {
+      "type": "apps",
+      "settings": {
+        "heading": "",
+        "enable_animation": true,
+        "divider_style": "none",
+        "section_padding": "section--vertical-padding-top-only"
+      }
+    }
+  },
+  "order": [
+    "16558445044f80743b",
+    "featured_collection_grid_r9H4Fw",
+    "image_with_text_CEbnAA",
+    "featured_collection_grid_KkieAG",
+    "shoppable_feature_Gd997i",
+    "featured_collection_grid_V4DnfV",
+    "gallery_carousel_K99TGp",
+    "d71df2af-ba99-428a-9772-57ebe99ef94d",
+    "1726154719ccab1611"
+  ]
+}

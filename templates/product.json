@@ -1,0 +1,241 @@
+{
+  "sections": {
+    "main": {
+      "type": "main-product--default",
+      "blocks": {
+        "product_header": {
+          "type": "product_header",
+          "settings": {
+            "show_divider": false,
+            "show_vendor": true,
+            "show_sku": false,
+            "show_discount": true,
+            "discount_format": "percent_off",
+            "show_product_rating": false,
+            "show_sale_badge": true,
+            "show_custom_badges": true
+          }
+        },
+        "jersey_customizer": {
+          "type": "jersey_customizer",
+          "settings": {}
+        },
+        "variant_picker": {
+          "type": "variant_picker",
+          "settings": {
+            "variant_popup_option": "Size",
+            "variant_popup_icon": "measuring-tape",
+            "variant_popup_text": "",
+            "variant_popup_page": "",
+            "swatch_size": "medium",
+            "chip_layout": "natural"
+          }
+        },
+        "inventory_counter": {
+          "type": "inventory-counter",
+          "disabled": true,
+          "settings": {
+            "label": "Availability",
+            "inventory_max": "100",
+            "low_inventory_threshold": "5",
+            "show_status_bar": true,
+            "show_untracked_quantity": false
+          }
+        },
+        "quantity_selector": {
+          "type": "quantity_selector",
+          "settings": {
+            "show_labels": false
+          }
+        },
+        "buy_buttons": {
+          "type": "buy_buttons",
+          "settings": {
+            "show_dynamic_checkout": true,
+            "enable_sticky_atc_bar_desktop": false,
+            "enable_sticky_atc_bar_mobile": false,
+            "divider_width": "border--thick"
+          }
+        },
+        "share": {
+          "type": "share",
+          "settings": {}
+        },
+        "description": {
+          "type": "description",
+          "disabled": true,
+          "settings": {
+            "title": "Description",
+            "title_tag": "h3",
+            "text_font_class": "fs-body-100",
+            "column_placement": "left",
+            "display_as_collapsible_row": true,
+            "expand_by_default": true
+          }
+        },
+        "accordion-1": {
+          "type": "accordion",
+          "disabled": true,
+          "settings": {
+            "expand_by_default": false,
+            "column_placement": "left",
+            "heading": "Need More Info?",
+            "heading_tag": "h3",
+            "content": "<ul><li>Our Shipping  and Delivery <a href=\"\/pages\/shipping\" title=\"Shipping\">Policy<\/a><\/li><li>Have questions? <a href=\"https:\/\/wa.link\/q69ye0\" target=\"_blank\" title=\"https:\/\/wa.link\/q69ye0\">Contact us<\/a><\/li><\/ul>",
+            "page_for_content": "",
+            "custom_liquid": ""
+          }
+        },
+        "featured_products_hXrUYg": {
+          "type": "featured_products",
+          "disabled": true,
+          "settings": {
+            "heading": "Pairs well with",
+            "heading_tag": "h3",
+            "column_placement": "right",
+            "max_products": 3,
+            "product_source": "app-recommendations",
+            "product_list": "{{ product.metafields[\"shopify--discovery--product_recommendation\"].complementary_products.value }}",
+            "enable_swiper_mobile": true,
+            "display_as_collapsible_row": true,
+            "expand_by_default": true
+          }
+        }
+      },
+      "block_order": [
+        "product_header",
+        "jersey_customizer",
+        "variant_picker",
+        "inventory_counter",
+        "quantity_selector",
+        "buy_buttons",
+        "share",
+        "description",
+        "accordion-1",
+        "featured_products_hXrUYg"
+      ],
+      "custom_css": [
+        ".btn {border-radius: 1000px;}",
+        ".shopify-payment-button__button {border-radius: 1000px;}",
+        ".shopify-payment-button__button {white-space: nowrap;}",
+        ".image__img {border-radius: 15px;}"
+      ],
+      "settings": {
+        "enable_sticky_product_details": true,
+        "show_breadcrumbs": true,
+        "show_navigation_buttons": false,
+        "show_featured_media_first": false,
+        "gallery_style": "thumbnails",
+        "gallery_style_mobile": "carousel",
+        "gallery_size": "small",
+        "gallery_overflow": "3",
+        "enable_video_looping": true,
+        "enable_product_lightbox": true,
+        "image_aspect_ratio": "portrait-alt",
+        "enable_multiple_variant_media": false,
+        "enable_mobile_carousel_looping": false,
+        "show_mobile_carousel_images_full_width": false,
+        "hide_mobile_carousel_dots": true,
+        "enable_gift_card_recipient": true,
+        "enable_animation": true
+      }
+    },
+    "collapsible_row_list_g6qRXr": {
+      "type": "collapsible-row-list",
+      "blocks": {
+        "item_Gf9pEe": {
+          "type": "item",
+          "settings": {
+            "expand_by_default": false,
+            "icon": "none",
+            "title": "Product Description",
+            "text": "{{ product.description }}"
+          }
+        },
+        "item_VGcATe": {
+          "type": "item",
+          "settings": {
+            "expand_by_default": false,
+            "icon": "none",
+            "title": "Product Specification",
+            "text": ""
+          }
+        },
+        "item_HEr7bQ": {
+          "type": "item",
+          "settings": {
+            "expand_by_default": false,
+            "icon": "none",
+            "title": "Delivery and Returns",
+            "text": ""
+          }
+        }
+      },
+      "block_order": [
+        "item_Gf9pEe",
+        "item_VGcATe",
+        "item_HEr7bQ"
+      ],
+      "settings": {
+        "title": "",
+        "heading_tag": "h2",
+        "heading_font_class": "fs-heading-3-base",
+        "subheading": "",
+        "subheading_tag": "h3",
+        "subheading_font_class": "fs-heading-5-base",
+        "heading_alignment": "left",
+        "item_heading_font": "heading",
+        "enable_animation": true,
+        "divider_style": "none",
+        "section_padding": "section--vertical-padding-top-bottom",
+        "content_width": "full",
+        "custom_content_width": 700
+      }
+    },
+    "recommendations": {
+      "type": "recommended-products",
+      "settings": {
+        "title": "You May Also Like",
+        "subheading": "",
+        "maximum_products": 8,
+        "columns": "5",
+        "mobile_columns": "2",
+        "enable_animation": true,
+        "divider_style": "none",
+        "section_padding": "section--vertical-padding-top-bottom"
+      }
+    },
+    "recently-viewed-products": {
+      "type": "recently-viewed-products",
+      "settings": {
+        "title": "Recently viewed",
+        "heading_tag": "h2",
+        "subheading": "",
+        "maximum_products": 8,
+        "columns": "5",
+        "mobile_columns": "2",
+        "enable_animation": true,
+        "divider_style": "none",
+        "section_padding": "section--vertical-padding-top-bottom"
+      }
+    },
+    "custom_liquid_bGazUh": {
+      "type": "custom-liquid",
+      "custom_css": [
+        ".section--divider-none {padding-left: 0; padding-right: 0;}"
+      ],
+      "settings": {
+        "custom_liquid": "<div class=\"features-container\">\n  <div class=\"feature-item\">\n    <div class=\"feature-icon\">{{- 'check.svg' | inline_asset_content -}}<\/div>\n    <div class=\"feature-title\">Secured Payment<\/div>\n    <div class=\"feature-description\">Enjoy peace of mind with our secured payment options!<\/div>\n  <\/div>\n  <div class=\"feature-item\">\n    <div class=\"feature-icon\">{{- 'boat.svg' | inline_asset_content -}}<\/div>\n    <div class=\"feature-title\">Shipping<\/div>\n    <div class=\"feature-description\">Get your order fast with our speedy shipping options!<\/div>\n  <\/div>\n  <div class=\"feature-item\">\n    <div class=\"feature-icon\">{{- 'chat.svg' | inline_asset_content -}}<\/div>\n    <div class=\"feature-title\">Live Chat<\/div>\n    <div class=\"feature-description\">Need help? Our live chat is here for instant support!<\/div>\n  <\/div>\n  <div class=\"feature-item\">\n    <div class=\"feature-icon\">{{- 'basket.svg' | inline_asset_content -}}<\/div>\n    <div class=\"feature-title\">Checkout<\/div>\n    <div class=\"feature-description\">Easy checkout – complete your order in seconds!<\/div>\n  <\/div>\n<\/div>\n\n<style>\n  .features-container {\n    width: 100%;\n    padding: 80px 40px;\n    display: flex;\n    justify-content: center;\n    text-align: center;\n    background: #F8F8F8;\n    flex-wrap: wrap;\n  }\n  \n  .feature-item {\n    width: 25%;\n    padding: 20px;\n    box-sizing: border-box;\n  }\n  \n  .feature-icon {\n    margin-bottom: 12px;\n  }\n  \n  .feature-title {\n    font-size: 18px;\n    font-weight: bold;\n    color: black;\n  }\n  \n  .feature-description {\n    color: #A0A0A0;\n    padding-top: 5px;\n  }\n  \n  \/* Tablet Responsive Styles *\/\n  @media (max-width: 992px) {\n    .feature-item {\n      width: 50%;\n      padding: 15px;\n    }\n    \n    .features-container {\n      padding: 60px 20px;\n    }\n  }\n  \n  \/* Mobile Responsive Styles *\/\n  @media (max-width: 576px) {\n    .feature-item {\n      width: 100%;\n      padding: 15px 10px;\n    }\n    \n    .features-container {\n      padding: 40px 15px;\n      flex-direction: column;\n    }\n    \n    .feature-icon {\n      margin-bottom: 8px;\n    }\n    \n    .feature-title {\n      font-size: 16px;\n    }\n    \n    .feature-description {\n      font-size: 14px;\n    }\n  }\n<\/style>",
+        "divider_style": "none",
+        "section_padding": "section--vertical-padding-none"
+      }
+    }
+  },
+  "order": [
+    "main",
+    "collapsible_row_list_g6qRXr",
+    "recommendations",
+    "recently-viewed-products",
+    "custom_liquid_bGazUh"
+  ]
+}

@@ -1,0 +1,275 @@
+<style>
+  .newsletter-container {
+    background-color: #ffffff;
+    padding: 24px;
+    border-radius: 12px;
+    width: 100%;
+  }
+  
+  .newsletter-title {
+    font-size: 18px;
+    font-weight: 600;
+    margin-bottom: 8px;
+  }
+  
+  .newsletter-subtitle {
+    font-size: 14px;
+    color: #666;
+    margin-bottom: 16px;
+  }
+  
+  .newsletter-gender-options {
+    display: flex;
+    gap: 16px;
+    margin-bottom: 12px;
+  }
+  
+  .checkbox-label {
+    display: flex;
+    align-items: center;
+    font-size: 14px;
+    gap: 0.5rem;
+    color: #333;
+  }
+  
+  body input.checkbox {
+    width: 1rem !important;
+    height: 1rem !important;
+    border-radius: 5px !important
+  }
+  
+  .newsletter-divider {
+    border: none;
+    border-top: 1px solid #ddd;
+    margin: 12px 0;
+  }
+  
+  .newsletter-options {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+  
+  .newsletter-option {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    cursor: pointer;
+  }
+  
+  .newsletter-option-text {
+    margin-left: 8px;
+  }
+  
+  .option-title {
+    font-weight: 600;
+    color: #222;
+    display: block;
+  }
+  
+  .option-description { 
+    font-size: 13px;
+    color: #666;
+    margin-top: 2px;
+  }
+  
+  .newsletter-footer {
+    font-size: 12px;
+    color: #666;
+    margin-top: 16px;
+  }
+  
+  .newsletter-link {
+    color: #000;
+    text-decoration: underline;
+  }
+  
+  .newsletter-buttons {
+    display: flex;
+    gap: 12px;
+    margin-top: 20px;
+  }
+  
+  .btn {
+    text-decoration: none;
+    font-size: 14px;
+    padding: 8px 12px;
+    border-radius: 6px;
+    display: inline-block;
+    text-align: center;
+  }
+  
+  .black-btn {
+    background-color: black;
+    color: white;
+  }
+  
+  .white-btn {
+    border: 1px solid #ccc;
+    color: #333;
+  }
+  
+</style>
+
+<div class="containerAlt">
+<h1 style="padding: 2rem 0rem" class="account__heading ff-heading fs-heading-2-base">{{ 'account.title' | t }}</h1>
+
+<div class="account-container">
+  {% render 'customer-sidebar', active: 'pref' %}
+
+  <div class="mainbar">
+    <div class="w-50 account-main">
+
+
+      <div class="newsletter-container">
+        <h2 class="newsletter-title">Customize Your Newsletter Preferences</h2>
+        <p class="newsletter-subtitle">
+          Stay in control of what you receive! Customize your newsletter preferences to get updates that matter most to you.
+        </p>
+        {% form 'customer' %}
+          <!-- Hidden Inputs -->
+          <input type="hidden" name="contact[id]" value="{{ customer.id }}">
+          <input type="hidden" name="contact[tags]" value="newsletter">
+          <input type="hidden" name="contact[email]" value="{{ customer.email }}" hidden>
+
+        
+          <div class="newsletter-gender-options">
+            <label class="checkbox-label">
+              <input type="checkbox" class="checkbox" name="contact[men]" value="men" {% if customer.tags contains 'men' %}checked{% endif %} />
+              <span>Men</span>
+            </label>
+            <label class="checkbox-label">
+              <input type="checkbox" class="checkbox" name="contact[women]" value="women" {% if customer.tags contains 'women' %}checked{% endif %} />
+              <span>Women</span>
+            </label>
+          </div>
+        
+          <hr class="newsletter-divider" />
+        
+          <div class="newsletter-options">
+            <label class="newsletter-option">
+              <input type="checkbox" class="checkbox" name="contact[all]" value="all" {% if customer.tags contains 'all' %}checked{% endif %} />
+              <div class="newsletter-option-text">
+                <span class="option-title">All Updates</span>
+                <p class="option-description">Stay informed about everything: news, offers, and events.</p>
+              </div>
+            </label>
+        
+            <label class="newsletter-option">
+              <input type="checkbox" class="checkbox" name="contact[exclusive]" value="exclusive" {% if customer.tags contains 'exclusive' %}checked{% endif %} />
+              <div class="newsletter-option-text">
+                <span class="option-title">Exclusive Deals</span>
+                <p class="option-description">Get the latest promotions and discounts.</p>
+              </div>
+            </label>
+        
+            <label class="newsletter-option">
+              <input type="checkbox" class="checkbox" name="contact[new_products]" value="new_products" {% if customer.tags contains 'new_products' %}checked{% endif %} />
+              <div class="newsletter-option-text">
+                <span class="option-title">New Arrivals</span>
+                <p class="option-description">Be the first to know about new product launches.</p>
+              </div>
+            </label>
+        
+            <label class="newsletter-option">
+              <input type="checkbox" class="checkbox" name="contact[events]" value="events" {% if customer.tags contains 'events' %}checked{% endif %} />
+              <div class="newsletter-option-text">
+                <span class="option-title">Events & News</span>
+                <p class="option-description">Stay updated on upcoming events and brand news.</p>
+              </div>
+            </label>
+        
+            <label class="newsletter-option">
+              <input type="checkbox" class="checkbox" name="contact[minimal]" value="minimal" {% if customer.tags contains 'minimal' %}checked{% endif %} />
+              <div class="newsletter-option-text">
+                <span class="option-title">Minimal Updates</span>
+                <p class="option-description">Receive only essential updates and announcements.</p>
+              </div>
+            </label>
+          </div>
+        
+          <p class="newsletter-footer">
+            Learn more about our <a href="#" class="newsletter-link">Terms of use</a> and <a href="/pages-privacy-policy" class="newsletter-link">Privacy Policy</a>.
+          </p>
+        
+          {% comment %} {% if form.posted_successfully? %}
+            <div class="form-success">Preference successfully updated</div>
+          {% elsif form.errors %}
+            <div class="form-error">
+              <p>There was an error updating your preferences. Please try again.</p>
+            </div>
+          {% endif %} {% endcomment %}
+          
+        
+          <div class="flex" style="margin-top:1rem; gap: 1rem">
+            <button type="submit" class="custom-btn-alt">Update Details</button>
+          </div>
+        {% endform %}
+        
+        <script>
+          document.addEventListener('DOMContentLoaded', () => {
+            const form = document.querySelector('.newsletter-container form');
+            const checkboxes = form.querySelectorAll('input[type="checkbox"]');
+            const localStorageKey = 'newsletterPreferences';
+        
+            // Load saved preferences from local storage
+            const savedPreferences = JSON.parse(localStorage.getItem(localStorageKey)) || {};
+            checkboxes.forEach(checkbox => {
+              if (savedPreferences[checkbox.name] !== undefined) {
+                checkbox.checked = savedPreferences[checkbox.name];
+              }
+            });
+        
+            form.addEventListener('submit', async (e) => {
+              e.preventDefault();
+              
+              const formData = new FormData(form);
+              const tags = [];
+              const preferences = {};
+        
+              checkboxes.forEach(checkbox => {
+                preferences[checkbox.name] = checkbox.checked;
+                if (checkbox.checked) tags.push(checkbox.value);
+              });
+              
+              // Store selections in local storage
+              localStorage.setItem(localStorageKey, JSON.stringify(preferences));
+              
+              form.querySelector('input[name="contact[tags]"]').value = tags.join(',');
+              console.log('Tags:', tags.join(','));  
+        
+              try {
+                const response = await fetch(form.action, {
+                  method: 'POST',
+                  body: new FormData(form),
+                });
+        
+                if (response.ok) {
+                  console.log('Form submitted successfully!');
+                } else {
+                  console.error('Form submission failed.');
+                }
+              } catch (error) {
+                console.error('Error submitting form:', error);
+              }
+              
+              form.submit(); 
+            });
+          });
+        </script>
+        
+        
+        
+
+      </div>
+      
+  </div>
+</div>
+</div>
+
+{% schema %}
+{
+"name": "t:sections.main-contact-preference.name",
+"settings": []
+}
+{% endschema %}

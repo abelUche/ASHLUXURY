@@ -1,0 +1,628 @@
+{% comment %}
+  Flexible Product Grid Section
+  - Can display products from any collection or all products
+  - Configurable columns, rows, and filtering options
+  - Works as a standalone section that can be added anywhere
+{% endcomment %}
+
+{% render 'rapid-search-results-template' %}
+{% render 'rapid-search-results-template-v2' %}
+
+{%- liquid
+  assign paginated = false
+  if section.settings.pagination == 'paginated'
+    assign paginated = true
+  endif
+
+  assign per_page = section.settings.rows | times: section.settings.columns_desktop
+  assign filter_bar_enabled = false
+  if section.settings.show_item_count or section.settings.show_sort or section.settings.show_filters
+    assign filter_bar_enabled = true
+  endif
+
+  assign swatch_options = settings.swatch_options | downcase | split: ', '
+  assign chip_options = settings.chip_options | downcase | split: ', '
+
+  # Get the selected collection or use all products if none selected
+  if section.settings.collection != blank
+    assign target_collection = collections[section.settings.collection]
+  else
+    assign target_collection = collections.all
+  endif
+
+  # Debug: Force filters to show if collection has products
+  if target_collection.products_count > 0
+    assign force_show_filters = true
+  endif
+-%}
+
+<section
+  data-section-id="{{ section.id }}"
+  data-section-type="product-grid"
+  data-layout-type="grid"
+  data-pagination-type="{{ section.settings.pagination }}"
+  data-collection-item-count="{{ target_collection.all_products_count }}"
+  data-collection-items-per-page="{{ per_page }}"
+  data-collection-columns-desktop="{{ section.settings.columns_desktop }}"
+  data-collection-columns-mobile="{{ section.settings.columns_mobile }}"
+  data-enable-sticky-filter-sidebar="{{ section.settings.enable_sticky_filter_sidebar }}"
+
+  class="
+    section
+    section--includes-product-items
+    {% if section.settings.full_width %}section--full-width{% endif %}
+    product-grid-section
+    product-grid-section--pagination-{{ section.settings.pagination }}
+    {% if filter_bar_enabled %}product-grid-section--has-filter-bar{% endif %}
+    {% if settings.enable_section_animations and section.settings.enable_animation %}
+      animation
+      animation--product-grid
+    {% endif %}
+  "
+
+  style="
+    --product-grid-columns-desktop: {{ section.settings.columns_desktop }};
+    --product-grid-columns-mobile: {{ section.settings.columns_mobile }};
+    {% if section.settings.section_padding_top != blank %}--section-padding-top: {{ section.settings.section_padding_top }}px;{% endif %}
+    {% if section.settings.section_padding_bottom != blank %}--section-padding-bottom: {{ section.settings.section_padding_bottom }}px;{% endif %}
+  "
+>
+  {%- if section.settings.divider_style == 'solid' -%}
+    <div class="product-grid-section__divider"></div>
+  {%- endif -%}
+
+  <div class="{% if section.settings.full_width %}product-grid-section__inner--full{% else %}product-grid-section__inner{% endif %}">
+    {%- if section.settings.show_section_title and section.settings.section_title != blank -%}
+      <div class="product-grid-section__header">
+        <h2 class="product-grid-section__title">{{ section.settings.section_title }}</h2>
+        {%- if section.settings.section_description != blank -%}
+          <div class="product-grid-section__description">{{ section.settings.section_description | replace: '//cdn.shopify.com/', settings.speedsize_url_pfx_shopify_cdn | replace: settings.speedsize_shop_domain_cdn, settings.speedsize_url_pfx_shop_domain_cdn | replace: 'https:https:', 'https:' | replace: settings.speedsize_url_pfx_duplicated, settings.speedsize_url_pfx   }}</div>
+        {%- endif -%}
+      </div>
+    {%- endif -%}
+
+    {%- if target_collection.all_products_count > 0 -%}
+      <script type="application/json" data-tags>
+        {% if target_collection.all_tags.size > 0 %}
+          [
+            {%- for tag in target_collection.all_tags -%}
+              { "label": "{{ tag | escape }}", "handle": "{{ tag | handleize }}" }
+              {%- if forloop.last == false -%}, {%- endif -%}
+            {%- endfor -%}
+          ]
+        {% else %}
+          []
+        {% endif %}
+      </script>
+
+      {% paginate target_collection.products by per_page %}
+        <div class="product-grid-section__container">
+          <div class="product-grid-section__content">
+            {% comment %} Always render filter bar if any filter/sort options are enabled {% endcomment %}
+            {% if section.settings.show_filters or section.settings.show_sort or section.settings.show_item_count %}
+              {% render 'filter-bar',
+                results: target_collection,
+                show_item_count: section.settings.show_item_count,
+                show_sort: section.settings.show_sort,
+                show_filters: section.settings.show_filters,
+                filter_location: section.settings.desktop_filter_location,
+                show_swatch_filters: section.settings.show_swatch_filters,
+                swatch_options: swatch_options,
+                show_chip_filters: section.settings.show_chip_filters,
+                chip_options: chip_options,
+                enable_sticky_filter_bar: section.settings.enable_sticky_filter_bar,
+                collapse_filter_bar: section.settings.collapse_filter_bar,
+                chip_layout: section.settings.chip_layout
+              %}
+
+              {% render 'mobile-filters',
+                results: target_collection,
+                show_sort: section.settings.show_sort,
+                show_filters: section.settings.show_filters,
+                enable_sticky_filter_bar: section.settings.enable_sticky_filter_bar
+              %}
+            {% endif %}
+
+            <div class="product-grid-section__main-area">
+              {%- if section.settings.desktop_filter_location == 'sidebar' and section.settings.show_filters -%}
+                {% render 'filter-sidebar',
+                  results: target_collection,
+                  show_filters: section.settings.show_filters,
+                  collapse_filter_bar: section.settings.collapse_filter_bar,
+                  collapse_filter_groups: section.settings.collapse_filter_groups_desktop,
+                  show_swatch_filters: section.settings.show_swatch_filters,
+                  swatch_options: swatch_options,
+                  show_chip_filters: section.settings.show_chip_filters,
+                  chip_options: chip_options,
+                  chip_layout: section.settings.chip_layout
+                %}
+              {%- endif -%}
+
+              <div class="product-grid-section__window">
+                <div class="product-grid-section__loading" data-loading>
+                  {%- render 'loader' -%}
+                </div>
+
+                <div
+                  id="product-grid-{{ section.id }}"
+                  class="animation--product-grid-items"
+                  data-partial
+                  data-collection-products-count="{{ target_collection.products_count }}"
+                >
+                  <div
+                    class="
+                      product-grid-section__products
+                      product-grid-section__infinite-container
+                      {% if target_collection.products_count == 0 %}
+                        product-grid-section__products--no-products
+                      {% endif %}
+                    "
+                  >
+                    {% for product in target_collection.products limit: section.settings.product_limit %}
+                      {% render 'product-item',
+                        prod: product,
+                        product_columns_desktop: section.settings.columns_desktop,
+                        product_columns_mobile: section.settings.columns_mobile,
+                        aspect_ratio: settings.product_listing_aspect_ratio,
+                        has_grid_reveal: true
+                      %}
+                    {% else %}
+                      <div class="product-grid-section__empty">
+                        <div>{{ 'collections.general.no_products' | t }}</div>
+                        {% if section.settings.show_filters %}
+                          <button type="button" class="btn btn--text-link" data-clear-all-filters>
+                            {{ 'filters.clear_filters' | t }}
+                          </button>
+                        {% endif %}
+                      </div>
+                    {% endfor %}
+                  </div>
+
+                  {% unless paginated or section.settings.disable_pagination %}
+                    <div>
+                      {% render 'pagination',
+                        paginate: paginate,
+                        type: 'general.pagination.products',
+                        display_paginate_item_count_only: true
+                      %}
+                      <div class="product-grid-section__infinite-trigger">
+                        {% if paginate.next %}
+                          <a href="{{ paginate.next.url }}" class="btn btn--secondary no-transition" data-click-to-load>
+                            {{- 'general.pagination.load_more' | t -}}
+                          </a>
+                        {% endif %}
+                      </div>
+                    </div>
+                  {% endunless %}
+
+                  {% if paginated and section.settings.show_pagination %}
+                    <div>
+                      {% if paginate.pages > 1 %}
+                        {% render 'pagination',
+                          paginate: paginate,
+                          type: 'general.pagination.products',
+                          show_item_count: true
+                        %}
+                      {% else %}
+                        {% render 'pagination',
+                          paginate: paginate,
+                          type: 'general.pagination.products',
+                          display_paginate_item_count_only: true
+                        %}
+                      {% endif %}
+                    </div>
+                  {% endif %}
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      {% endpaginate %}
+
+      {% if section.settings.show_filters and target_collection.all_tags.size > 0 %}
+        {% render 'filter-drawer',
+          results: target_collection,
+          show_sort: section.settings.show_sort,
+          show_filters: section.settings.show_filters,
+          show_swatch_filters: section.settings.show_swatch_filters,
+          swatch_options: swatch_options,
+          show_chip_filters: section.settings.show_chip_filters,
+          chip_options: chip_options,
+          chip_layout: section.settings.chip_layout,
+          collapse_filter_groups: section.settings.collapse_filter_groups_mobile
+        %}
+      {% endif %}
+    {%- else -%}
+      <div class="product-grid-section__empty ta-c">
+        <p class="fs-body-100 fs-body-200-ns">{{ 'collections.general.no_matches' | t }}</p>
+        <a class="btn btn--text-link" href="{{ routes.all_products_collection_url }}">{{ 'general.404.link' | t }}</a>
+      </div>
+    {%- endif -%}
+  </div>
+</section>
+
+<style>
+  .product-grid-section {
+    padding-top: var(--section-padding-top, 40px);
+    padding-bottom: var(--section-padding-bottom, 40px);
+  }
+
+  .product-grid-section__inner {
+    max-width: var(--page-width);
+    margin: 0 auto;
+    padding: 0 var(--page-padding);
+  }
+
+  .product-grid-section__inner--full {
+    width: 100%;
+    padding: 0;
+  }
+
+  .product-grid-section__header {
+    text-align: center;
+    margin-bottom: 40px;
+  }
+
+  .product-grid-section__title {
+    font-size: 2rem;
+    font-weight: 600;
+    margin-bottom: 10px;
+  }
+
+  .product-grid-section__description {
+    font-size: 1.1rem;
+    color: #666;
+    max-width: 600px;
+    margin: 0 auto;
+  }
+
+  .product-grid-section__divider {
+    height: 1px;
+    background-color: var(--color-border);
+    margin-bottom: 20px;
+  }
+
+  /* Copy existing grid styles but with new prefixes */
+  .product-grid-section__container {
+    width: 100%;
+  }
+
+  .product-grid-section__products {
+    display: grid;
+    grid-template-columns: repeat(var(--product-grid-columns-mobile, 2), 1fr);
+    gap: 20px;
+  }
+
+  @media (min-width: 768px) {
+    .product-grid-section__products {
+      grid-template-columns: repeat(var(--product-grid-columns-desktop, 4), 1fr);
+    }
+  }
+
+  .product-grid-section__empty {
+    grid-column: 1 / -1;
+    text-align: center;
+    padding: 40px 0;
+  }
+
+  .product-grid-section__loading {
+    display: none;
+    text-align: center;
+    padding: 40px 0;
+  }
+
+  .product-grid-section__infinite-trigger {
+    text-align: center;
+    margin-top: 40px;
+  }
+</style>
+
+{% schema %}
+{
+  "name": "Product Grid",
+  "class": "product-grid-section",
+  "settings": [
+    {
+      "type": "header",
+      "content": "Section Settings"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_section_title",
+      "label": "Show section title",
+      "default": true
+    },
+    {
+      "type": "text",
+      "id": "section_title",
+      "label": "Section title",
+      "default": "Featured Products"
+    },
+    {
+      "type": "richtext",
+      "id": "section_description",
+      "label": "Section description"
+    },
+    {
+      "type": "collection",
+      "id": "collection",
+      "label": "Collection",
+      "info": "Leave empty to show all products"
+    },
+    {
+      "type": "range",
+      "id": "product_limit",
+      "label": "Maximum products to show",
+      "min": 4,
+      "max": 50,
+      "step": 2,
+      "default": 12,
+      "info": "Set maximum number of products to display"
+    },
+    {
+      "type": "header",
+      "content": "Layout"
+    },
+    {
+      "type": "select",
+      "id": "columns_desktop",
+      "label": "Desktop columns",
+      "default": "4",
+      "options": [
+        {
+          "value": "2",
+          "label": "2 columns"
+        },
+        {
+          "value": "3",
+          "label": "3 columns"
+        },
+        {
+          "value": "4",
+          "label": "4 columns"
+        },
+        {
+          "value": "5",
+          "label": "5 columns"
+        }
+      ]
+    },
+    {
+      "type": "select",
+      "id": "columns_mobile",
+      "label": "Mobile columns",
+      "default": "2",
+      "options": [
+        {
+          "value": "1",
+          "label": "1 column"
+        },
+        {
+          "value": "2",
+          "label": "2 columns"
+        }
+      ]
+    },
+    {
+      "type": "select",
+      "id": "rows",
+      "label": "Rows per page",
+      "default": "3",
+      "options": [
+        {
+          "value": "2",
+          "label": "2 rows"
+        },
+        {
+          "value": "3",
+          "label": "3 rows"
+        },
+        {
+          "value": "4",
+          "label": "4 rows"
+        },
+        {
+          "value": "5",
+          "label": "5 rows"
+        }
+      ]
+    },
+    {
+      "type": "checkbox",
+      "id": "full_width",
+      "label": "Full width",
+      "default": false
+    },
+    {
+      "type": "header",
+      "content": "Filtering & Sorting"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_item_count",
+      "label": "Show item count",
+      "default": true
+    },
+    {
+      "id": "show_sort",
+      "type": "checkbox",
+      "label": "Show sort options",
+      "default": true
+    },
+    {
+      "id": "show_filters",
+      "type": "checkbox",
+      "label": "Show filters",
+      "info": "Only works with collections that have filters enabled",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "enable_sticky_filter_bar",
+      "label": "Sticky filter bar",
+      "default": false
+    },
+    {
+      "type": "select",
+      "id": "desktop_filter_location",
+      "label": "Desktop filter location",
+      "default": "filter_bar",
+      "options": [
+        {
+          "value": "filter_bar",
+          "label": "Top bar"
+        },
+        {
+          "value": "sidebar",
+          "label": "Sidebar"
+        }
+      ]
+    },
+    {
+      "type": "checkbox",
+      "id": "collapse_filter_bar",
+      "label": "Collapse filter bar",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "enable_sticky_filter_sidebar",
+      "label": "Sticky filter sidebar",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "collapse_filter_groups_desktop",
+      "label": "Collapse filter groups (desktop)",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "collapse_filter_groups_mobile",
+      "label": "Collapse filter groups (mobile)",
+      "default": true
+    },
+    {
+      "id": "show_swatch_filters",
+      "type": "checkbox",
+      "label": "Show color swatches in filters",
+      "default": true
+    },
+    {
+      "id": "show_chip_filters",
+      "type": "checkbox",
+      "label": "Show chip filters",
+      "default": true
+    },
+    {
+      "type": "select",
+      "id": "chip_layout",
+      "label": "Chip layout",
+      "default": "3col",
+      "options": [
+        {
+          "value": "3col",
+          "label": "3 columns"
+        },
+        {
+          "value": "2col",
+          "label": "2 columns"
+        },
+        {
+          "value": "natural",
+          "label": "Natural"
+        }
+      ]
+    },
+    {
+      "type": "header",
+      "content": "Pagination"
+    },
+    {
+      "type": "select",
+      "id": "pagination",
+      "label": "Pagination type",
+      "default": "click",
+      "options": [
+        {
+          "value": "infinite",
+          "label": "Infinite scroll"
+        },
+        {
+          "value": "click",
+          "label": "Load more button"
+        },
+        {
+          "value": "paginated",
+          "label": "Page numbers"
+        }
+      ]
+    },
+    {
+      "type": "checkbox",
+      "id": "show_pagination",
+      "label": "Show pagination",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "disable_pagination",
+      "label": "Disable pagination (show all products)",
+      "default": false,
+      "info": "Warning: This may slow down page loading for large collections"
+    },
+    {
+      "type": "header",
+      "content": "Style"
+    },
+    {
+      "id": "enable_animation",
+      "type": "checkbox",
+      "label": "Enable animations",
+      "default": true
+    },
+    {
+      "type": "select",
+      "id": "divider_style",
+      "label": "Top divider",
+      "default": "none",
+      "options": [
+        {
+          "label": "None",
+          "value": "none"
+        },
+        {
+          "label": "Solid line",
+          "value": "solid"
+        }
+      ]
+    },
+    {
+      "type": "range",
+      "id": "section_padding_top",
+      "label": "Top padding",
+      "min": 0,
+      "max": 100,
+      "step": 5,
+      "unit": "px",
+      "default": 40
+    },
+    {
+      "type": "range",
+      "id": "section_padding_bottom",
+      "label": "Bottom padding",
+      "min": 0,
+      "max": 100,
+      "step": 5,
+      "unit": "px",
+      "default": 40
+    }
+  ],
+  "presets": [
+    {
+      "name": "Product Grid",
+      "category": "Product"
+    }
+  ]
+}
+{% endschema %}

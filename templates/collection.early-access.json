@@ -1,0 +1,138 @@
+{
+  "sections": {
+    "custom_liquid_6iHWcr": {
+      "type": "custom-liquid",
+      "disabled": true,
+      "settings": {
+        "custom_liquid": "<!-- Full-Width Gift Section Without Brand Name -->\n<style>\n.gift-section-container {\n  width: 100%;\n  max-width: 100%;\n  margin: 0 auto;\n  padding: 0;\n}\n\n.gift-message-box {\n  display: flex;\n  flex-direction: column;\n  justify-content: center;\n  align-items: center;\n  min-height: 350px;\n  text-align: center;\n  background-color: #f5f5f5;\n  padding: 60px 40px;\n  margin: 0 0 40px 0;\n  border-radius: 20px;\n}\n\n.gift-header-title {\n  font-size: 42px;\n  font-weight: bold;\n  margin-bottom: 20px;\n  line-height: 1.2;\n}\n\n.gift-subtitle {\n  font-size: 28px;\n  font-weight: 400;\n  max-width: 600px;\n  margin: 0 auto;\n}\n\n@media screen and (max-width: 768px) {\n  .gift-message-box {\n    padding: 40px 20px;\n    min-height: 300px;\n  }\n  \n  .gift-header-title {\n    font-size: 32px;\n  }\n  \n  .gift-subtitle {\n    font-size: 18px;\n  }\n}\n<\/style>\n\n<div class=\"gift-section-container\">\n  <div class=\"gift-message-box\">\n    <h2 class=\"gift-header-title\">Enjoy An Additional 10% Off<\/h2>\n    <p class=\"gift-subtitle\">Your Favorite Brands<\/p>\n  <\/div>\n<\/div>",
+        "divider_style": "none",
+        "section_padding": "section--vertical-padding-top-bottom"
+      }
+    },
+    "countdown_banner_aRYrxc": {
+      "type": "countdown-banner",
+      "name": "t:sections.countdown_banner.presets.name",
+      "settings": {
+        "min_height": 550,
+        "min_height_mobile": 500,
+        "year": 2025,
+        "month": "october",
+        "day": "30",
+        "hour": "0",
+        "minute": "0",
+        "time_zone_selection": "shop",
+        "hide_timer_on_complete": true,
+        "timer_complete_message": "",
+        "heading": "Early Access",
+        "heading_tag": "h4",
+        "heading_font_class": "fs-heading-1-base",
+        "subheading": "",
+        "text": "",
+        "link": "",
+        "link_text": "",
+        "button_style": "btn--primary",
+        "link_2": "",
+        "link_text_2": "",
+        "button_style_2": "btn--primary",
+        "image": "shopify:\/\/shop_images\/countdown-4web.-banner.png",
+        "mobile_image": "shopify:\/\/shop_images\/countdown-4mob2.-banner.png",
+        "focal_point": "image_presentation",
+        "mobile_focal_point": "image_presentation",
+        "text_color": "#ffffff",
+        "button_background_color": "#ffffff",
+        "button_text_color": "#000000",
+        "background_color": "rgba(0,0,0,0)",
+        "color_overlay": "#000000",
+        "color_overlay_gradient": "",
+        "overlay_opacity": 16,
+        "enable_animation": true,
+        "show_frame": false,
+        "full_width": true,
+        "section_padding": "section--vertical-padding-top-bottom"
+      }
+    },
+    "banner": {
+      "type": "main-collection-banner",
+      "disabled": true,
+      "settings": {
+        "show_breadcrumbs": false,
+        "show_collection_description": false,
+        "show_collection_image": true,
+        "image": "{{ collection.image }}",
+        "image_aspect": "custom",
+        "desktop_height": 50,
+        "mobile_height": 50,
+        "focal_point": "image_presentation",
+        "text_position": "center_center",
+        "text_position_mobile": "center_center",
+        "text_color": "#ffffff",
+        "color_overlay": "#000000",
+        "color_overlay_gradient": "",
+        "overlay_opacity": 30,
+        "enable_animation": true,
+        "section_padding": "section--vertical-padding-none"
+      }
+    },
+    "promotion_bar_XRpa8q": {
+      "type": "promotion-bar",
+      "disabled": true,
+      "settings": {
+        "min_height": 110,
+        "min_height_mobile": 80,
+        "heading": "",
+        "heading_tag": "h2",
+        "text": "",
+        "link": "",
+        "link_text": "Button",
+        "button_style": "btn--secondary",
+        "image": "shopify:\/\/shop_images\/Collection_image.png",
+        "focal_point": "image_presentation",
+        "mobile_focal_point": "image_presentation",
+        "text_color": "#ffffff",
+        "button_background_color": "#ffffff",
+        "button_text_color": "#000000",
+        "background_color": "#c51c26",
+        "color_overlay": "#000000",
+        "color_overlay_gradient": "",
+        "overlay_opacity": 0,
+        "enable_animation": true,
+        "full_width": false,
+        "section_padding": "section--vertical-padding-top-bottom"
+      }
+    },
+    "product-grid": {
+      "type": "main-collection-product-grid",
+      "custom_css": [
+        ".btn--tertiary {border-radius: 1000px; font-weight: 500; letter-spacing: -0.3px; background: black; color: white;}",
+        ".btn--tertiary:hover {background: white; color: black;}"
+      ],
+      "settings": {
+        "columns_desktop": "5",
+        "columns_mobile": "2",
+        "rows": "8",
+        "show_item_count": true,
+        "show_sort": true,
+        "show_filters": true,
+        "enable_sticky_filter_bar": true,
+        "desktop_filter_location": "filter_bar",
+        "collapse_filter_bar": true,
+        "enable_sticky_filter_sidebar": true,
+        "collapse_filter_groups_desktop": true,
+        "collapse_filter_groups_mobile": true,
+        "show_swatch_filters": true,
+        "show_chip_filters": true,
+        "chip_layout": "3col",
+        "pagination": "paginated",
+        "enable_animation": true,
+        "divider_style": "none"
+      }
+    }
+  },
+  "order": [
+    "custom_liquid_6iHWcr",
+    "countdown_banner_aRYrxc",
+    "banner",
+    "promotion_bar_XRpa8q",
+    "product-grid"
+  ]
+}

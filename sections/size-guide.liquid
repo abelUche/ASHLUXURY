@@ -1,0 +1,303 @@
+<style>
+  .size-toggle {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    border-radius: 3000px;
+    padding: 10px;
+    max-width: 400px;
+    margin: 20px auto;
+    background-color: white;
+    border: 1px solid #ebebeb;
+  }
+
+  .size-toggle button {
+    flex: 1;
+    padding: 15px 20px;
+    background: white;
+    border: 1px solid black;
+    color: black;
+    font-size: 16px;
+    cursor: pointer;
+    border-radius: 3000px;
+    font-weight: 600;
+    font-size: 0.8rem;
+    transition: all 0.3s ease;
+  }
+
+  .size-toggle button.active {
+    background: black;
+    color: white;
+  }
+
+  .size-guide {
+    background: white;
+    border-radius: 15px;
+    padding: 1.5rem;
+    max-width: 80vw;
+    margin: 20px auto;
+    border: 1px solid #ebebeb;
+  }
+
+  .size-guide h2 {
+    font-size: 1.5rem;
+    font-weight: 500;
+    color: #070707;
+  }
+  .size-table {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    width: 100%;
+    margin-top: 10px;
+  }
+
+  .size-table thead {
+    display: contents;
+  }
+
+  .size-table th,
+  .size-table td {
+    padding: 10px;
+    text-align: center;
+  }
+
+  .size-table th {
+    background: black;
+    color: white;
+    font-weight: 600;
+    padding: 15px;
+  }
+
+  .size-table tbody {
+    display: contents;
+  }
+
+  .size-table tr {
+    display: contents;
+  }
+
+  .size-table td {
+    background: white;
+    padding: 20px;
+  }
+
+  .unit-toggle {
+    display: flex;
+    justify-content: center;
+    border-radius: 30px;
+    padding: 5px;
+    gap: 5px;
+    border: 1px solid #ebebeb;
+    background: white;
+  }
+
+  .unit-toggle button {
+    flex: 1;
+    padding: 10px 15px;
+    background: white;
+    border: 1px solid black;
+    color: black;
+    font-size: 14px;
+    font-weight: bold;
+    cursor: pointer;
+    border-radius: 30px;
+    transition: all 0.3s ease;
+  }
+
+  .unit-toggle button.active {
+    background: black;
+    color: white;
+  }
+</style>
+
+<!-- Toggle for Gender -->
+<div class="size-toggle">
+  <button class="gender-btn" data-gender="women">WOMEN</button>
+  <button class="gender-btn active" data-gender="men">MEN</button>
+</div>
+
+<!-- Size Guide -->
+<div class="size-guide" id="size-guide">
+  <div style="display: flex; flex-direction: row; justify-content: space-between; align-items: center;">
+    <h2>Tops, Jackets and Shirts</h2>
+
+    <div class="unit-toggle" style="display: flex;">
+      <button class="unit-btn active" data-unit="in">In</button>
+      <button class="unit-btn" data-unit="cm">Cm</button>
+    </div>
+  </div>
+
+  <table class="size-table">
+    <thead>
+      <tr>
+        <th>UK/European/US Size</th>
+        <th>Chest</th>
+        <th>Waist</th>
+      </tr>
+    </thead>
+    <tbody id="tops-sizes-body"></tbody>
+  </table>
+</div>
+
+<!-- Size Guide -->
+<div class="size-guide" id="size-guide">
+  <h2>Shoes</h2>
+
+  <table class="size-table">
+    <thead>
+      <tr>
+        <th>UK</th>
+        <th>US</th>
+        <th>European</th>
+      </tr>
+    </thead>
+    <tbody id="shoes-sizes-body"></tbody>
+  </table>
+</div>
+
+<script>
+  document.addEventListener('DOMContentLoaded', function () {
+    const topsSizeData = {
+      men: [
+        { size: 'XS', chest: '31-34', waist: '28-29' },
+        { size: 'SM', chest: '34-37', waist: '29-31' },
+        { size: 'MD', chest: '37-41', waist: '31-34' },
+        { size: 'LG', chest: '41-44', waist: '34-37' },
+        { size: 'XL', chest: '44-48', waist: '37-41' },
+        { size: 'XXL', chest: '48-52', waist: '41-45' },
+        { size: '3XL', chest: '52-56', waist: '50-54' },
+      ],
+      women: [
+        { size: 'XS', chest: '30-32', waist: '24-26' },
+        { size: 'SM', chest: '32-34', waist: '26-28' },
+        { size: 'MD', chest: '34-36', waist: '28-30' },
+        { size: 'LG', chest: '36-38', waist: '30-32' },
+        { size: 'XL', chest: '38-40', waist: '32-34' },
+        { size: 'XXL', chest: '40-42', waist: '34-36' },
+        { size: '3XL', chest: '42-44', waist: '36-38' },
+      ],
+    };
+
+    const shoesSizeData = {
+      men: [
+        { uk: '6', us: '7', european: '40' },
+        { uk: '7', us: '8', european: '41' },
+        { uk: '8', us: '9', european: '42' },
+        { uk: '9', us: '10', european: '43' },
+        { uk: '10', us: '11', european: '44' },
+        { uk: '11', us: '12', european: '45' },
+        { uk: '12', us: '13', european: '46' },
+      ],
+      women: [
+        { uk: '4', us: '6', european: '37' },
+        { uk: '5', us: '7', european: '38' },
+        { uk: '6', us: '8', european: '39' },
+        { uk: '7', us: '9', european: '40' },
+        { uk: '8', us: '10', european: '41' },
+        { uk: '9', us: '11', european: '42' },
+      ],
+    };
+
+    const topsSizesBody = document.getElementById('tops-sizes-body');
+    const shoesSizesBody = document.getElementById('shoes-sizes-body');
+    const genderButtons = document.querySelectorAll('.gender-btn');
+    const unitToggles = document.querySelectorAll('.unit-toggle');
+
+    let activeGender = 'men';
+
+    function convertToMetric(inches) {
+      return inches
+        .split('-')
+        .map((val) => Math.round(val * 2.54))
+        .join('-');
+    }
+
+    function renderTopsSizesTable(gender, unit) {
+      const sizeData = topsSizeData[gender];
+
+      topsSizesBody.innerHTML = sizeData
+        .map(
+          (item) => `
+                  <tr>
+                    <td>${item.size}</td>
+                    <td data-unit="in" data-value="${item.chest}">
+                      ${unit === 'in' ? item.chest : convertToMetric(item.chest)}
+                    </td>
+                    <td data-unit="in" data-value="${item.waist}">
+                      ${unit === 'in' ? item.waist : convertToMetric(item.waist)}
+                    </td>
+                  </tr>
+                `
+        )
+        .join('');
+    }
+
+    function renderShoesSizesTable(gender, unit) {
+      const sizeData = shoesSizeData[gender];
+
+      shoesSizesBody.innerHTML = sizeData
+        .map(
+          (item) => `
+                  <tr>
+                    <td>${item.uk}</td>
+                    <td>${item.us}</td>
+                    <td>${item.european}</td>
+                  </tr>
+                `
+        )
+        .join('');
+    }
+
+    genderButtons.forEach((button) => {
+      button.addEventListener('click', function () {
+        genderButtons.forEach((btn) => btn.classList.remove('active'));
+        this.classList.add('active');
+        activeGender = this.dataset.gender;
+        const activeUnit = document.querySelector('.unit-toggle .active').dataset.unit;
+        renderTopsSizesTable(activeGender, activeUnit);
+        renderShoesSizesTable(activeGender, activeUnit);
+      });
+    });
+
+    unitToggles.forEach((toggle) => {
+      toggle.addEventListener('click', function (event) {
+        if (event.target.classList.contains('unit-btn')) {
+          const buttons = toggle.querySelectorAll('.unit-btn');
+          buttons.forEach((btn) => btn.classList.remove('active'));
+          event.target.classList.add('active');
+
+          const unit = event.target.dataset.unit;
+          const sizeTable = toggle.closest('.size-guide').querySelector('.size-table tbody');
+
+          // Update the correct table based on its ID
+          if (sizeTable.id === 'tops-sizes-body') {
+            sizeTable.querySelectorAll('td[data-unit]').forEach((cell) => {
+              const originalValue = cell.getAttribute('data-value');
+              cell.textContent = unit === 'in' ? originalValue : convertToMetric(originalValue);
+            });
+          } else if (sizeTable.id === 'shoes-sizes-body') {
+            sizeTable.querySelectorAll('td[data-unit]').forEach((cell) => {
+              const originalValue = cell.getAttribute('data-value');
+              cell.textContent = unit === 'in' ? originalValue : convertToMetric(originalValue);
+            });
+          }
+        }
+      });
+    });
+
+    renderTopsSizesTable(activeGender, 'in');
+    renderShoesSizesTable(activeGender, 'in');
+  });
+</script>
+
+{% schema %}
+{
+  "name": "Size guide section",
+  "settings": [],
+  "presets": [
+    {
+      "name": "Size guide section"
+    }
+  ]
+}
+{% endschema %}

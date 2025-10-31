@@ -1,0 +1,208 @@
+{% comment %}
+  Renders a wishlist collection header.
+  Accepts:
+  - public: {Boolean} Public / private view of wishlist individual collection. 
+    Accepts true or false, defaults to true.
+
+  Usage:
+  {% render 'wishlist-collection-header',
+    public: true,
+  %}
+{% endcomment %}
+
+
+<style>
+  .wishlist__public-header {
+    margin-bottom: 32px;
+  }
+  .wishlist__public-header .wishlist-bio {
+    text-align: center;
+    max-width: 526px;
+    margin: 0 auto 70px;
+  }
+  .wishlist__public-header .wishlist-info {
+  }
+  .wishlist__public-header .wishlist-info h1 {
+    font-size: 18px;
+    line-height: 23px;
+    font-weight: 400;
+    color: #636262;
+    letter-spacing: -.36px;
+    margin: 0;
+    margin-bottom: 24px;
+  }
+  .wishlist__public-header .wishlist-info .wishlist-title {
+    font-size: 48px;
+    line-height: 52px;
+    font-weight: 500;
+    letter-spacing: -.5px;
+    color: #000000;
+    margin: 0;
+  }
+  .wishlist__public-header .wishlist-avatar {
+    width: 84px;
+    height: 84px;
+    margin: 0 auto 12px;
+  }
+  .wishlist__public-header .wishlist-avatar img {
+    border-radius: 50%;
+  }
+  .wishlist__public-header .wishlist-owner {
+    font-size: 34px;
+    line-height: 52px;
+    font-weight: 500;
+    color: #242424;
+    margin-bottom: 18px;
+  }
+  .wishlist__public-header .wishlist-note {
+    font-size: 18px;
+    line-height: 23px;
+    font-weight: 400;
+    color: #636262;
+    margin-bottom: 18px;
+  }
+  .wishlist__public-header .wishlist-address {
+    display: flex;
+    align-items: center;
+    border: 1px solid #C7C7C7;
+    background: #FAFAFA;
+    padding: 6px 8px;
+    border-radius: 30px;
+  }
+  .wishlist__public-header .wishlist-address svg {
+    {% comment %} width: 18px;
+    height: 18px; {% endcomment %}
+    margin-right: 4px;
+  }
+  .wishlist__public-header .wishlist-address p {
+    font-size: 14px;
+    line-height: 1;
+    font-weight: 500;
+    color: #282828;
+    text-align: left;
+    flex-grow: 1;
+    margin: 0;
+  }
+  .wishlist__public-header .wishlist-address button {
+    border: 1px solid #C7C7C7;
+    border-radius: 40px;
+    padding: 12px;
+    font-size: 10px;
+    font-weight: 500;
+    line-height: 1;
+    color: #6D6C6C;
+  }
+
+
+  .wishlist__private-header {
+    margin-bottom: 32px;
+  }
+  .wishlist__private-header .wishlist-title {
+    font-size: 34px;
+    line-height: 52px;
+    font-weight: 500;
+    letter-spacing: -.5px;
+    color: #000000;
+    margin: 0;
+    margin-bottom: 14px;
+  }
+  .wishlist__private-header .wishlist-info {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 24px;
+  }
+  .wishlist__private-header .wishlist-badge {
+    border-radius: 20px;
+    padding: 8px 10px;
+    font-size: 12px;
+    line-height: 14px;
+    font-weight: 500;
+    color: #05A03E;
+    background: #CFF8DE;
+    margin: 0;
+  }
+  .wishlist__private-header .wishlist-meta {
+    font-size: 14px;
+    line-height: 1;
+    font-weight: 400;
+    color: #9F9F9F;
+    margin: 0;
+  }
+  .wishlist__private-header .wishlist-cta {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .wishlist__private-header .wishlist-cta button {
+    border: 1px solid #070707;
+    border-radius: 40px;
+    padding: 20px 30px;
+    font-size: 12px;
+    font-weight: 500;
+    line-height: 1;
+    color: #282828;
+  }
+  .wishlist__private-header .wishlist-edit-btn {
+    padding: 20px 21px !important;
+  }
+  .wishlist__private-header .wishlist-add-btn {
+    margin-left: auto;
+  }
+</style>
+
+<section class="wi-wrapper">
+    <!-- Public Header -->
+    {% if public == true %}
+      <div id="wishlist__public-header" class="wishlist__public-header">
+        {% comment %} <div class="wishlist-bio">
+          <div class="wishlist-avatar">
+            <img 
+              src="https://images.unsplash.com/photo-1541099649105-f69ad21f3246?q=80&w=800&auto=format&fit=crop" 
+              alt="Wishlist Owner Avatar" 
+              width="84" 
+              height="84"
+            >
+          </div>
+          <p class="wishlist-owner">Yinka Ash</p>
+          <p class="wishlist-note">A selection of gifts I’d truly appreciate. Thank you for being part of this moment with me xoxo...💕</p>
+          <div class="wishlist-address">
+            {{- 'icon-package.svg' | inline_asset_content -}}
+            <p>12, Osolo Way, Ikeja, Lagos | 100217</p>
+            <button>Copy Address</button>
+          </div>
+        </div>
+
+        <div class="wishlist-info">
+          <h1>Welcome to Yinka's wishlist</h1>
+          <h2 class="wishlist-title">26th Birthday</h2>
+        </div> {% endcomment %}
+      </div>
+    {% else %}
+      <div id="wishlist__private-header" class="wishlist__private-header">
+        <!-- Private header content can go here -->
+        {% comment %} <h1 class="wishlist-title">26th Birthday-April</h1>
+
+        <div class="wishlist-info">
+          <p class="wishlist-badge">Public</p>
+          <p class="wishlist-meta">15 items</p>
+          <span class="wishlist-meta">•</span>
+          <p class="wishlist-meta"> 34 Views</p>
+        </div>
+
+        <div class="wishlist-cta">
+          <button class="wishlist-share-btn">Share Wishlist</button>
+          <button class="wishlist-edit-btn">{{- 'icon-pencil.svg' | inline_asset_content -}}</button>
+          <button class="wishlist-add-btn">Add Items</button>
+        </div> {% endcomment %}
+      </div>
+    {% endif %}
+
+    <!-- Grid -->
+    <div id="wi-collection-items" class="wi-grid" aria-live="polite"></div>
+
+    <!-- Empty -->
+    <div class="wi-empty" hidden data-wi-empty>
+    <p>No items yet. Start adding your favourites.</p>
+    </div>
+</section>

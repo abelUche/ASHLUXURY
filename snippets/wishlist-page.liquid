@@ -1,0 +1,319 @@
+{%- comment -%}
+  snippets/wishlist-page.liquid
+  Wishlist page UI — pixel-perfect clone of the provided Figma/screenshot.
+
+  DATA HOOKS (optional):
+  - If you want dynamic lists, store JSON in a customer metafield:
+      namespace: "wishlist", key: "lists"
+      Example value:
+      [
+        {
+          "title":"26th Birthday - April",
+          "visibility":"public",        // "private" | "public"
+          "items_count":8,
+          "age":"3mo",
+          "images":[
+            "{{ 'wish-1.jpg' | asset_url }}",
+            "{{ 'wish-2.jpg' | asset_url }}",
+            "{{ 'wish-3.jpg' | asset_url }}",
+            "{{ 'wish-4.jpg' | asset_url }}"
+          ],
+          "url":"/pages/wishlist?list=birthday-april"
+        },
+        {
+          "title":"Photoshoot Items",
+          "visibility":"private",
+          "items_count":8,
+          "age":"3mo",
+          "images":[ "{{ 'wish-5.jpg' | asset_url }}" ],
+          "url":"/pages/wishlist?list=photoshoot"
+        },
+        {
+          "title":"Ashluxe Style",
+          "visibility":"public",
+          "items_count":12,
+          "age":"1y",
+          "images":[ "{{ 'wish-6.jpg' | asset_url }}" ],
+          "url":"/pages/wishlist?list=ashluxe-style"
+        }
+      ]
+  - Customer avatar (optional): customer.metafields.profile.avatar_url
+  - Customer display name (optional): customer.first_name / customer.name
+{%- endcomment -%}
+
+<section class="wp-wrapper">
+  <!-- Page heading row -->
+  <div class="wp-header">
+    <div class="wp-titlecol">
+      <h1 class="wp-title">Your Wishlist</h1>
+      <button class="wp-btn" type="button" data-wp-create>Create Wishlist</button>
+    </div>
+
+    <div class="wp-profile">
+      {%- assign avatar_url = customer.metafields.profile.avatar_url | default: '' -%}
+      <div class="wp-user">
+        <div class="wp-avatar" style="background-image:url('{{ avatar_url }}')"></div>
+        <div class="wp-usertext">
+          <div class="wp-username">
+            {%- if customer -%}
+              {{ customer.first_name | default: customer.name | default: 'Yinka Ash' }}
+            {%- else -%}
+              Yinka Ash
+            {%- endif -%}
+          </div>
+          <button class="wp-edit" type="button" onclick="window.location.href='/account'">Edit Profile</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Lists grid -->
+  <div id="wp-lists" class="wp-grid" aria-live="polite"></div>
+
+  <!-- Gift strip -->
+  <div class="wp-giftstrip">
+    <div class="wp-giftart" aria-hidden="true"></div>
+    <div class="wp-giftcopy">
+      <h3>Let your friends gift you</h3>
+      <p>Share wishlists with friends and family so they can pick the perfect present.</p>
+      <button class="wp-link" type="button" data-wp-create-cta>Create Wishlist</button>
+    </div>
+  </div>
+</section>
+
+<style>
+  :root{
+    --wp-max: 1240px;
+    --wp-pad: 24px;
+    --wp-text: #111;
+    --wp-muted: #928d8dff;
+    --wp-bg: #fff;
+    --wp-card: #fff;
+    --wp-border: #eaeaea;
+    --wp-shadow: 0 2px 10px rgba(0,0,0,.06), 0 1px 2px rgba(0,0,0,.04);
+    --wp-radius: 14px;
+  }
+  .wp-wrapper{
+    color:var(--wp-text);
+    background:var(--wp-bg);
+    padding:16px var(--wp-pad) 64px;
+    font-family: ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, "Apple Color Emoji","Segoe UI Emoji";
+  }
+  .wp-usertext{
+    display:flex;
+    align-items:center;
+    gap:4px;
+  }
+  .wp-topbar{
+    max-width:var(--wp-max);
+    margin:0 auto 8px;
+    display:flex; align-items:center; justify-content:space-between;
+    gap:16px;
+  }
+  .wp-brand{display:flex; align-items:center; gap:28px;}
+  .wp-logo{font-weight:800; letter-spacing:.14em; font-size:20px;}
+  .wp-nav{display:flex; gap:18px; flex-wrap:wrap}
+  .wp-nav a{font-size:13px; color:#222; text-decoration:none;}
+  .wp-nav a:hover{opacity:.75}
+  .wp-actions{display:flex; gap:12px;}
+  .wp-icon{display:inline-flex; width:28px; height:28px; align-items:center; justify-content:center; border-radius:999px; background:#f5f5f5; text-decoration:none; color:#222}
+
+  .wp-header{
+    max-width:var(--wp-max);
+    margin:18px auto 22px;
+    display:grid;
+    grid-template-columns: 1fr max-content;
+    gap:24px;
+    align-items:center;
+  }
+  .wp-title{font-size:36px; line-height:1.1; margin:0 0 12px}
+  .wp-btn{
+    appearance:none; border:1px solid var(--wp-border); background:#fff; padding:10px 16px;
+    border-radius:999px; font-size:14px; cursor:pointer; box-shadow:var(--wp-shadow)
+  }
+  .wp-btn:hover{transform:translateY(-1px)}
+  .wp-profile{display:flex; align-items:center; gap:14px}
+  .wp-user{display:flex; align-items:center; gap:12px; background:#fff; padding:8px 12px; border:1px solid var(--wp-border); border-radius:999px; box-shadow:var(--wp-shadow)}
+  .wp-avatar{width:36px; height:36px; background:#ddd center/cover no-repeat; border-radius:999px}
+  .wp-username{font-weight:600; font-size:14px}
+  .wp-edit{font-size:12px; color:var(--wp-muted); text-decoration:none; background:black; border-radius: 38px; cursor:pointer;}
+  .wp-edit:hover{text-decoration:underline}
+  .wp-badges{display:flex; align-items:center; gap:6px}
+  .wp-badge{width:20px; height:20px; opacity:.9}
+  .wp-badge-text{font-size:12px; color:var(--wp-muted)}
+
+  .wp-grid{
+    max-width:var(--wp-max);
+    margin:0 auto;
+    display:grid;
+    grid-template-columns: repeat(12, 1fr);
+    gap:22px;
+  }
+
+  /* Card */
+  .wp-card{
+    grid-column: span 4;
+    display:flex; flex-direction:column; gap:10px;
+  }
+  .wp-media{
+    position:relative;
+    aspect-ratio: 16/10;
+    border-radius:var(--wp-radius);
+    background:#f3f3f3;
+    border:1px solid var(--wp-border);
+    overflow:hidden; box-shadow:var(--wp-shadow);
+  }
+  .wp-media-inner{display:grid; grid-template-columns:repeat(2,1fr); grid-template-rows:repeat(2,1fr); height:100%;}
+  .wp-media-inner img{width:100%; height:100%; object-fit:cover}
+  .wp-media.single{display:block}
+  .wp-media.single img{width:100%; height:100%; object-fit:cover}
+  .wp-priv{
+    position:absolute; top:10px; left:10px; background:#fffbee; color:#7a5d00;
+    border:1px solid #ffe6a6; font-size:12px; padding:4px 8px; border-radius:999px; box-shadow:var(--wp-shadow)
+  }
+  .wp-card-title{font-weight:700; font-size:16px; margin:2px 0 0}
+  .wp-meta{font-size:12px; color:var(--wp-muted)}
+  .wp-link-cover{position:absolute; inset:0}
+
+  /* Gift strip */
+  .wp-giftstrip{
+    max-width:var(--wp-max);
+    margin:28px auto 0;
+    display:grid; gap:18px;
+    grid-template-columns: 1fr 1.2fr;
+    align-items:center;
+    border:1px dashed var(--wp-border);
+    border-radius:16px; padding:18px; background:#fafafa;
+  }
+  .wp-giftart{
+    aspect-ratio: 16/9;
+    border-radius:14px; background:
+      radial-gradient(120px 120px at 22% 34%, #e9e9e9, #f5f5f5 60%),
+      linear-gradient(135deg, #f0f0f0, #fafafa);
+    border:1px solid var(--wp-border);
+  }
+  .wp-giftcopy h3{margin:2px 0 6px; font-size:18px}
+  .wp-giftcopy p{margin:0 0 12px; color:var(--wp-muted); font-size:14px}
+  .wp-link{
+    background:#111; color:#fff; border:none; border-radius:999px; padding:10px 14px; font-size:14px; cursor:pointer
+  }
+  .wp-link:hover{opacity:.9}
+
+  /* Responsiveness */
+  @media (max-width: 1100px){
+    .wp-grid{grid-template-columns: repeat(8, 1fr)}
+    .wp-card{grid-column: span 4}
+  }
+  @media (max-width: 720px){
+    .wp-topbar{flex-wrap:wrap}
+    .wp-header{grid-template-columns: 1fr; justify-items:start}
+    .wp-grid{grid-template-columns: repeat(1, 1fr)}
+    .wp-card{grid-column: span 1}
+    .wp-giftstrip{grid-template-columns: 1fr}
+  }
+</style>
+
+{%- liquid
+  assign lists_json = customer.metafields.wishlist.lists | default: ''
+-%}
+
+<script>
+  (function(){
+    const el = document.getElementById('wp-lists');
+
+    // Helper to build a card
+    function cardTemplate(list){
+      const isPrivate = (list.visibility||'').toLowerCase() === 'private';
+      const multi = (list.images||[]).length >= 2;
+
+      // build media markup (either 2x2 grid or single image)
+      let media = '';
+      if(multi){
+        const imgs = list.images.slice(0,4);
+        media = `
+          <div class="wp-media">
+            ${isPrivate ? `<span class="wp-priv">Private</span>` : ``}
+            <a class="wp-link-cover" href="${list.url||'#'}" aria-label="${list.title}"></a>
+            <div class="wp-media-inner">
+              ${imgs.map(src=>`<img loading="lazy" src="${src}" alt="">`).join('')}
+            </div>
+          </div>`;
+      } else {
+        const src = (list.images && list.images[0]) || '';
+        media = `
+          <div class="wp-media single">
+            ${isPrivate ? `<span class="wp-priv">Private</span>` : ``}
+            <a class="wp-link-cover" href="${list.url||'#'}" aria-label="${list.title}"></a>
+            ${src ? `<img loading="lazy" src="${src}" alt="">` : ``}
+          </div>`;
+      }
+
+      return `
+        <article class="wp-card">
+          ${media}
+          <h3 class="wp-card-title">${list.title||''}</h3>
+          <div class="wp-meta">${(list.items_count||0)} items&nbsp;&nbsp; ${list.age||''}</div>
+        </article>
+      `;
+    }
+
+    // Pull Liquid-provided JSON (if present)
+    const liquidJSON = {{ lists_json | json }};
+    let lists = [];
+
+    try {
+      if(liquidJSON && typeof liquidJSON === 'string'){
+        lists = JSON.parse(liquidJSON);
+      } else if (Array.isArray(liquidJSON)) {
+        lists = liquidJSON;
+      }
+    } catch(e){ /* ignore */ }
+
+    // Fallback demo cards if no data yet (matches screenshot)
+    if(!lists || !lists.length){
+      lists = [
+        {
+          title: "26th Birthday - April",
+          visibility: "public",
+          items_count: 8, age: "3mo",
+          images: [
+            "https://images.unsplash.com/photo-1541099649105-f69ad21f3246?q=80&w=800&auto=format&fit=crop",
+            "https://images.unsplash.com/photo-1541099649105-f69ad21f3246?q=80&w=800&auto=format&fit=crop",
+            "https://images.unsplash.com/photo-1541099649105-f69ad21f3246?q=80&w=800&auto=format&fit=crop",
+            "https://images.unsplash.com/photo-1541099649105-f69ad21f3246?q=80&w=800&auto=format&fit=crop",
+          ],
+          url:"#"
+        },
+        {
+          title: "Photoshoot Items",
+          visibility: "private",
+          items_count: 8, age: "3mo",
+          images: [
+            "https://images.unsplash.com/photo-1512436991641-6745cdb1723f?q=80&w=1200&auto=format&fit=crop"
+          ],
+          url:"#"
+        },
+        {
+          title: "Ashluxe Style",
+          visibility: "public",
+          items_count: 12, age: "1y",
+          images: [
+            "https://images.unsplash.com/photo-1541099649105-f69ad21f3246?q=80&w=800&auto=format&fit=crop"
+          ],
+          url:"#"
+        }
+      ];
+    }
+
+    el.innerHTML = lists.map(cardTemplate).join('');
+
+    // Hook up Create buttons (emit custom event so you can catch in sections/apps)
+    function fireCreate(){
+      document.dispatchEvent(new CustomEvent('wishlist:create', {bubbles:true}));
+      // Optional: redirect or open modal here.
+    }
+    document.querySelectorAll('[data-wp-create],[data-wp-create-cta]').forEach(btn=>{
+      btn.addEventListener('click', fireCreate);
+    });
+  })();
+</script>

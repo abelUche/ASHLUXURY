@@ -1,0 +1,16 @@
+{
+  "sections": {
+    "main": {
+      "type": "main-page",
+      "custom_css": [],
+      "settings": {
+        "enable_animation": true,
+        "content_width": "custom",
+        "custom_content_width": 750
+      }
+    }
+  },
+  "order": [
+    "main"
+  ]
+}

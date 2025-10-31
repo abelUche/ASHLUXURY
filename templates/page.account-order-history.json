@@ -1,0 +1,12 @@
+{
+  "sections": {
+    "main": {
+      "type": "main-order-history",
+      "custom_css": [],
+      "settings": {}
+    }
+  },
+  "order": [
+    "main"
+  ]
+}

@@ -1,0 +1,33 @@
+{
+  "type": "custom.overlay",
+  "name": "t:groups.overlay_group.name",
+  "sections": {
+    "quick-cart": {
+      "type": "quick-cart",
+      "disabled": true,
+      "settings": {
+        "enable_quick_cart": false,
+        "show_product_currency": true,
+        "promotion_text": "<p>Check out these collections.<\/p>",
+        "collection_list": [
+          "new-arrivals"
+        ],
+        "collection_list_button_style": "btn--secondary"
+      }
+    },
+    "popup": {
+      "type": "popup",
+      "disabled": true,
+      "custom_css": [
+        ".btn {border-radius: 1000px;}",
+        ".shopify-payment-button__button {border-radius: 1000px;}",
+        ".shopify-payment-button__button {padding: 0.777em 10em; white-space: nowrap;}"
+      ],
+      "settings": {}
+    }
+  },
+  "order": [
+    "quick-cart",
+    "popup"
+  ]
+}

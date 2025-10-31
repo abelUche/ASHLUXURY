@@ -1,0 +1,1024 @@
+{
+  "sections": {
+    "split_banner_TL7VkA": {
+      "type": "split-banner",
+      "disabled": true,
+      "settings": {
+        "heading": "EXPLORE",
+        "subheading": "NEW ARRIVALS",
+        "text_position": "middle",
+        "text_color": "#ffffff",
+        "show_center_button": false,
+        "show_center_button_mobile": false,
+        "center_button_text": "Shop All",
+        "center_button_link": "shopify:\/\/collections\/new-in",
+        "center_button_color": "#ffffff",
+        "center_button_text_color": "#222222",
+        "left_image": "shopify:\/\/shop_images\/ASHLUXURYBANN1-ezgif.com-jpg-to-webp-converter.webp",
+        "left_link": "shopify:\/\/collections\/new-arrivals-women",
+        "left_button_text": "Shop Women",
+        "left_button_color": "#ffffff",
+        "left_button_text_color": "#000000",
+        "right_image": "shopify:\/\/shop_images\/ASHLUXURY_BANN2.jpg",
+        "right_link": "shopify:\/\/collections\/new-in",
+        "right_button_text": "Shop Men",
+        "right_button_color": "#ffffff",
+        "right_button_text_color": "#000000",
+        "mobile_banner_height": 575,
+        "use_single_mobile_image": true,
+        "mobile_image": "shopify:\/\/shop_images\/ASHLUXURY_BANN__mobile_1_1.webp",
+        "mobile_content_position": "bottom",
+        "mobile_banner_link": "shopify:\/\/collections\/new-in",
+        "enable_column_hover_effect": false,
+        "enable_button_hover_effect": true,
+        "banner_height": 850
+      }
+    },
+    "slideshow_HXgNkc": {
+      "type": "slideshow",
+      "blocks": {
+        "slide_CinncX": {
+          "type": "slide",
+          "settings": {
+            "image": "shopify:\/\/shop_images\/Hardkove_Banner_web.png",
+            "image_mobile": "shopify:\/\/shop_images\/Hardkove_Banner_mob.png",
+            "focal_point": "image_presentation",
+            "mobile_focal_point": "image_presentation",
+            "media_link": "",
+            "text_position": "flex-start_center",
+            "text_position_mobile": "center_flex-start",
+            "accent": "",
+            "title": "HARDKOVA <br>See it your way",
+            "heading_tag": "h2",
+            "heading_font_class": "fs-heading-display-2",
+            "subheading": "Shop the Collection",
+            "subheading_tag": "h3",
+            "subheading_font_class": "fs-heading-5-base",
+            "text": "",
+            "text_font_class": "fs-body-100",
+            "link_1": "shopify:\/\/collections\/hardkova",
+            "link_text_1": "Shop Now",
+            "button_style_1": "btn--primary",
+            "link_2": "",
+            "link_text_2": "Read more",
+            "button_style_2": "btn--primary",
+            "text_color": "#ffffff",
+            "button_background_color": "#ffffff",
+            "button_text_color": "#000000",
+            "color_overlay": "#000000",
+            "color_overlay_gradient": "",
+            "overlay_opacity": 0
+          }
+        },
+        "slide_zkr6Ey": {
+          "type": "slide",
+          "settings": {
+            "image": "shopify:\/\/shop_images\/Final_days_of_the_sale_banner_2.png",
+            "image_mobile": "shopify:\/\/shop_images\/Final_days_of_the_sale_banner_mobile.png",
+            "focal_point": "image_presentation",
+            "mobile_focal_point": "image_presentation",
+            "media_link": "shopify:\/\/collections\/women",
+            "text_position": "flex-start_center",
+            "text_position_mobile": "center_flex-end",
+            "accent": "",
+            "title": "Shop Her Favorite Styles",
+            "heading_tag": "h2",
+            "heading_font_class": "fs-heading-display-2",
+            "subheading": "Special Gift Inside",
+            "subheading_tag": "h3",
+            "subheading_font_class": "fs-heading-5-base",
+            "text": "",
+            "text_font_class": "fs-body-100",
+            "link_1": "shopify:\/\/collections\/women",
+            "link_text_1": "Shop Now",
+            "button_style_1": "btn--primary",
+            "link_2": "",
+            "link_text_2": "Read more",
+            "button_style_2": "btn--primary",
+            "text_color": "#ffffff",
+            "button_background_color": "#ffffff",
+            "button_text_color": "#000000",
+            "color_overlay": "#000000",
+            "color_overlay_gradient": "linear-gradient(85deg, rgba(0, 0, 0, 1), rgba(0, 0, 0, 0) 64%)",
+            "overlay_opacity": 16
+          }
+        },
+        "slide_tkEYcm": {
+          "type": "slide",
+          "settings": {
+            "image": "shopify:\/\/shop_images\/KSUBI_WEB_BANNER.webp",
+            "image_mobile": "shopify:\/\/shop_images\/KSUBI_WEB_BANNER_mobile.webp",
+            "focal_point": "image_presentation",
+            "mobile_focal_point": "image_presentation",
+            "media_link": "",
+            "text_position": "flex-start_center",
+            "text_position_mobile": "center_flex-end",
+            "accent": "",
+            "title": "Wardrobe Essentials",
+            "heading_tag": "h2",
+            "heading_font_class": "fs-heading-display-2",
+            "subheading": "Must-Have Staples For Effortless Style",
+            "subheading_tag": "h3",
+            "subheading_font_class": "fs-heading-5-base",
+            "text": "",
+            "text_font_class": "fs-body-100",
+            "link_1": "shopify:\/\/collections\/women",
+            "link_text_1": "Shop Women",
+            "button_style_1": "btn--primary",
+            "link_2": "shopify:\/\/collections\/men",
+            "link_text_2": "Shop Men",
+            "button_style_2": "btn--primary",
+            "text_color": "#ffffff",
+            "button_background_color": "#ffffff",
+            "button_text_color": "#000000",
+            "color_overlay": "#000000",
+            "color_overlay_gradient": "",
+            "overlay_opacity": 0
+          }
+        },
+        "slide_tqCCNt": {
+          "type": "slide",
+          "disabled": true,
+          "settings": {
+            "image": "shopify:\/\/shop_images\/Casablanca_1.webp",
+            "image_mobile": "shopify:\/\/shop_images\/Casablanca_mobile.webp",
+            "focal_point": "image_presentation",
+            "mobile_focal_point": "image_presentation",
+            "media_link": "shopify:\/\/collections\/casablanca",
+            "text_position": "flex-start_center",
+            "text_position_mobile": "center_flex-end",
+            "accent": "",
+            "title": "New Arrivals",
+            "heading_tag": "h2",
+            "heading_font_class": "fs-heading-display-2",
+            "subheading": "Fresh Drops From Casablanca",
+            "subheading_tag": "h3",
+            "subheading_font_class": "fs-heading-5-base",
+            "text": "",
+            "text_font_class": "fs-body-100",
+            "link_1": "shopify:\/\/collections\/casablanca",
+            "link_text_1": "Shop Now",
+            "button_style_1": "btn--primary",
+            "link_2": "",
+            "link_text_2": "",
+            "button_style_2": "btn--primary",
+            "text_color": "#ffffff",
+            "button_background_color": "#ffffff",
+            "button_text_color": "#000000",
+            "color_overlay": "#000000",
+            "color_overlay_gradient": "",
+            "overlay_opacity": 0
+          }
+        }
+      },
+      "block_order": [
+        "slide_CinncX",
+        "slide_zkr6Ey",
+        "slide_tkEYcm",
+        "slide_tqCCNt"
+      ],
+      "settings": {
+        "image_aspect": "custom",
+        "desktop_height": 85,
+        "mobile_height": 80,
+        "enable_autoplay": true,
+        "duration_autoplay": 6,
+        "navigation_alignment": "center",
+        "navigation_color_foreground": "#ffffff",
+        "navigation_color_background": "",
+        "navigation_background_opacity": 100,
+        "enable_animation": true,
+        "section_padding": "none"
+      }
+    },
+    "gallery_carousel_ciNTWR": {
+      "type": "gallery-carousel",
+      "blocks": {
+        "image_3azyeH": {
+          "type": "image",
+          "settings": {
+            "image": "shopify:\/\/shop_images\/Artboard_3.png",
+            "focal_point": "image_presentation",
+            "title": "Men",
+            "text": "<p>Step into sophistication.<\/p>",
+            "show_button": true,
+            "button_text": "Shop Now",
+            "button_link": "shopify:\/\/collections\/men"
+          }
+        },
+        "image_E4EVVV": {
+          "type": "image",
+          "settings": {
+            "image": "shopify:\/\/shop_images\/Artboard_2.png",
+            "focal_point": "image_presentation",
+            "title": "Women",
+            "text": "<p>Confidence you can wear.<\/p>",
+            "show_button": true,
+            "button_text": "Shop Now",
+            "button_link": "shopify:\/\/collections\/women"
+          }
+        },
+        "image_nj8KLJ": {
+          "type": "image",
+          "settings": {
+            "image": "shopify:\/\/shop_images\/Artboard_1.png",
+            "focal_point": "image_presentation",
+            "title": "Shoes",
+            "text": "<p>Walk in comfort and style.<\/p>",
+            "show_button": true,
+            "button_text": "Shop Now",
+            "button_link": "shopify:\/\/collections\/sneakers"
+          }
+        }
+      },
+      "block_order": [
+        "image_3azyeH",
+        "image_E4EVVV",
+        "image_nj8KLJ"
+      ],
+      "custom_css": [
+        "div p {color: rgba(0, 0, 0, 0.7);}",
+        "div p a {color: rgb(0, 0, 0);}",
+        "@media (max-width: 768px) {.swiper-wrapper {flex-direction: column; gap: 1.5rem; }}"
+      ],
+      "settings": {
+        "heading": "",
+        "heading_tag": "h2",
+        "subheading": "",
+        "link": "",
+        "link_text": "",
+        "columns": "3",
+        "mobile_columns": "1",
+        "loop_carousel": false,
+        "aspect_ratio": "square",
+        "image_caption_style": "beneath",
+        "image_caption_size": "fs-body-75",
+        "overlay_text_background_style": "gradient",
+        "overlay_text_color": "#ffffff",
+        "overlay_text_background": "#000000",
+        "enable_animation": true,
+        "divider_style": "none",
+        "section_padding": "section--vertical-padding-top-bottom"
+      }
+    },
+    "featured_collection_slider_cnieY9": {
+      "type": "featured-collection-slider",
+      "blocks": {
+        "collection_tjDbiK": {
+          "type": "collection",
+          "settings": {
+            "show_view_all": true,
+            "collection": "ashluxe-essentials",
+            "collection_name": "Ashluxe"
+          }
+        },
+        "collection_ehBBMC": {
+          "type": "collection",
+          "settings": {
+            "show_view_all": true,
+            "collection": "bbcsummer25",
+            "collection_name": "BBC"
+          }
+        },
+        "collection_8LUxeW": {
+          "type": "collection",
+          "settings": {
+            "show_view_all": true,
+            "collection": "artesummer25",
+            "collection_name": "Arte"
+          }
+        }
+      },
+      "block_order": [
+        "collection_tjDbiK",
+        "collection_ehBBMC",
+        "collection_8LUxeW"
+      ],
+      "settings": {
+        "heading": "SHOP BY BRANDS",
+        "heading_tag": "h2",
+        "subheading": "",
+        "link": "",
+        "link_text": "",
+        "maximum_products": 15,
+        "columns": "5",
+        "mobile_columns": "2",
+        "enable_animation": true,
+        "divider_style": "none",
+        "section_padding": "section--vertical-padding-top-bottom",
+        "static_image": "shopify:\/\/shop_images\/Valentine_Banner.png",
+        "show_static_image": false,
+        "image_link": ""
+      }
+    },
+    "featured_collection_slider_3yCkgN": {
+      "type": "featured-collection-slider",
+      "blocks": {
+        "collection_RGUDtd": {
+          "type": "collection",
+          "settings": {
+            "show_view_all": true,
+            "collection": "balmain",
+            "collection_name": "Balmain"
+          }
+        },
+        "collection_bEPNPa": {
+          "type": "collection",
+          "settings": {
+            "show_view_all": true,
+            "collection": "represent",
+            "collection_name": "Represent"
+          }
+        },
+        "collection_w7jBNp": {
+          "type": "collection",
+          "settings": {
+            "show_view_all": true,
+            "collection": "acwsummer25-1",
+            "collection_name": "ACW"
+          }
+        }
+      },
+      "block_order": [
+        "collection_RGUDtd",
+        "collection_bEPNPa",
+        "collection_w7jBNp"
+      ],
+      "settings": {
+        "heading": "",
+        "heading_tag": "h2",
+        "subheading": "",
+        "link": "",
+        "link_text": "",
+        "maximum_products": 8,
+        "columns": "5",
+        "mobile_columns": "2",
+        "enable_animation": true,
+        "divider_style": "none",
+        "section_padding": "section--vertical-padding-top-bottom",
+        "static_image": "shopify:\/\/shop_images\/Valentine_Banner.png",
+        "show_static_image": false,
+        "image_link": ""
+      }
+    },
+    "featured_collection_slider_ELfbJJ": {
+      "type": "featured-collection-slider",
+      "blocks": {
+        "collection_Uiab4p": {
+          "type": "collection",
+          "settings": {
+            "show_view_all": true,
+            "collection": "new-arrivals",
+            "collection_name": ""
+          }
+        }
+      },
+      "block_order": [
+        "collection_Uiab4p"
+      ],
+      "custom_css": [],
+      "settings": {
+        "heading": "New Arrivals",
+        "heading_tag": "h2",
+        "subheading": "",
+        "link": "shopify:\/\/collections\/new-arrivals",
+        "link_text": "",
+        "maximum_products": 8,
+        "columns": "5",
+        "mobile_columns": "2",
+        "enable_animation": true,
+        "divider_style": "none",
+        "section_padding": "section--vertical-padding-top-bottom",
+        "static_image": "shopify:\/\/shop_images\/Valentine_Banner.png",
+        "show_static_image": false,
+        "image_link": ""
+      }
+    },
+    "featured_collection_slider_XmTh97": {
+      "type": "featured-collection-slider",
+      "blocks": {
+        "collection_n6GGwV": {
+          "type": "collection",
+          "settings": {
+            "show_view_all": true,
+            "collection": "sunglasses",
+            "collection_name": "Sunglasses"
+          }
+        },
+        "collection_TFbM8b": {
+          "type": "collection",
+          "settings": {
+            "show_view_all": true,
+            "collection": "perfumes-colognes",
+            "collection_name": "Perfumes"
+          }
+        },
+        "collection_DUknhd": {
+          "type": "collection",
+          "settings": {
+            "show_view_all": true,
+            "collection": "slides",
+            "collection_name": "Slides"
+          }
+        }
+      },
+      "block_order": [
+        "collection_n6GGwV",
+        "collection_TFbM8b",
+        "collection_DUknhd"
+      ],
+      "settings": {
+        "heading": "Trending",
+        "heading_tag": "h2",
+        "subheading": "",
+        "link": "",
+        "link_text": "",
+        "maximum_products": 8,
+        "columns": "5",
+        "mobile_columns": "2",
+        "enable_animation": true,
+        "divider_style": "none",
+        "section_padding": "section--vertical-padding-top-bottom",
+        "static_image": "shopify:\/\/shop_images\/Valentine_Banner.png",
+        "show_static_image": false,
+        "image_link": ""
+      }
+    },
+    "image_hero_T38GgQ": {
+      "type": "image-hero",
+      "blocks": {
+        "heading_tVYVwh": {
+          "type": "heading",
+          "settings": {
+            "title": "Effortless Elegance",
+            "heading_tag": "h2",
+            "heading_font_class": "fs-heading-display-2"
+          }
+        },
+        "text_tMHqXY": {
+          "type": "text",
+          "settings": {
+            "text": "<p>True style doesn’t seek attention—it commands it<\/p>",
+            "text_font_class": "fs-body-100"
+          }
+        },
+        "button_pQXw7j": {
+          "type": "button",
+          "settings": {
+            "link": "shopify:\/\/collections\/women",
+            "link_text": "Shop Now",
+            "button_style": "btn--primary"
+          }
+        }
+      },
+      "block_order": [
+        "heading_tVYVwh",
+        "text_tMHqXY",
+        "button_pQXw7j"
+      ],
+      "disabled": true,
+      "custom_css": [
+        ".btn {border-radius: 1000px; font-weight: 500; letter-spacing: -0.3px;}",
+        "p {opacity: 70%;}"
+      ],
+      "settings": {
+        "image_aspect": "custom",
+        "desktop_height": 70,
+        "mobile_height": 100,
+        "image": "shopify:\/\/shop_images\/Frame_484-min.png",
+        "image_mobile": "shopify:\/\/shop_images\/image_3_-min.png",
+        "focal_point": "image_presentation",
+        "mobile_focal_point": "image_presentation",
+        "media_link": "shopify:\/\/collections\/women",
+        "text_position": "flex-start_center",
+        "text_position_mobile": "flex-start_flex-end",
+        "text_color": "#ffffff",
+        "button_background_color": "#ffffff",
+        "button_text_color": "#000000",
+        "color_overlay": "#000000",
+        "color_overlay_gradient": "",
+        "overlay_opacity": 0,
+        "enable_animation": true,
+        "section_padding": "section--vertical-padding-none"
+      }
+    },
+    "mid_small_RycEka": {
+      "type": "Mid-small",
+      "disabled": true,
+      "name": "Customizable Mid Banner",
+      "settings": {
+        "banner_layout": "split",
+        "banner_height": 325,
+        "section_height": 300,
+        "border_radius": 8,
+        "banner_gap": 20,
+        "enable_shadow": true,
+        "enable_hover_effect": true,
+        "top_bg_type": "image",
+        "top_bg_color": "#f8f9fa",
+        "top_bg_image": "shopify:\/\/shop_images\/1214.png",
+        "bottom_bg_type": "image",
+        "bottom_bg_color": "#e9ecef",
+        "bottom_bg_image": "shopify:\/\/shop_images\/1214_f.png",
+        "enable_overlay": false,
+        "overlay_color": "#000000",
+        "overlay_opacity": 30,
+        "top_content_position": "center",
+        "top_headline": "MEN",
+        "top_subtext": "Sale Up to 50%",
+        "top_button1_text": "ALL",
+        "top_button1_link": "shopify:\/\/collections\/summer25",
+        "top_button2_text": "T-SHIRTS",
+        "top_button2_link": "shopify:\/\/collections\/t-shirtssummer25",
+        "top_button3_text": "PANTS",
+        "top_button3_link": "shopify:\/\/collections\/pantsummer25",
+        "top_button4_text": "SNEAKERS",
+        "top_button4_link": "shopify:\/\/collections\/sneakerssummer25",
+        "bottom_content_position": "center",
+        "bottom_headline": "WOMEN",
+        "bottom_subtext": "Sale Up to 50%",
+        "bottom_button1_text": "ALL",
+        "bottom_button1_link": "shopify:\/\/collections\/summer25",
+        "bottom_button2_text": "TOPS",
+        "bottom_button2_link": "shopify:\/\/collections\/topssummer25",
+        "bottom_button3_text": "PANTS",
+        "bottom_button3_link": "shopify:\/\/collections\/summer25-1",
+        "bottom_button4_text": "BAGS",
+        "bottom_button4_link": "shopify:\/\/collections\/bagssummer25",
+        "text_color": "#ffffff",
+        "subtext_color": "#ffffff",
+        "headline_size": 36,
+        "subtext_size": 20,
+        "headline_weight": "600",
+        "enable_text_shadow": false,
+        "headline_spacing": 5,
+        "button_style": "filled",
+        "button_bg_color": "#ffffff",
+        "button_text_color": "#000000",
+        "secondary_button_bg": "#ffffff",
+        "secondary_button_text": "#000000",
+        "secondary_button_border": "#ffffff",
+        "tertiary_button_bg": "#ffffff",
+        "tertiary_button_text": "#000000",
+        "quaternary_button_bg": "#ffffff",
+        "quaternary_button_text": "#000000",
+        "button_text_size": 14,
+        "button_font_weight": "500",
+        "button_padding_vertical": 12,
+        "button_padding_horizontal": 24,
+        "button_border_radius": 4,
+        "button_border_width": 1,
+        "button_border_color": "rgba(0,0,0,0)",
+        "mobile_banner_gap": 15,
+        "mobile_section_height": 350,
+        "mobile_headline_size": 28,
+        "mobile_subtext_size": 18,
+        "mobile_button_size": 14,
+        "mobile_button_padding": 12,
+        "mobile_headline_spacing": 15
+      }
+    },
+    "image_with_text_mNaHrw": {
+      "type": "image-with-text",
+      "blocks": {
+        "heading_3qbx9x": {
+          "type": "heading",
+          "settings": {
+            "title": "Casablanca",
+            "heading_tag": "h2",
+            "heading_font_class": "fs-heading-display-3"
+          }
+        },
+        "subheading_zY4ihB": {
+          "type": "subheading",
+          "settings": {
+            "subheading": "Sophistication with a touch of boldness.",
+            "subheading_tag": "h3",
+            "subheading_font_class": "fs-heading-5-base"
+          }
+        },
+        "button_iNFU4w": {
+          "type": "button",
+          "settings": {
+            "link": "shopify:\/\/collections\/casablanca",
+            "link_text": "Shop Now",
+            "button_style": "btn--secondary"
+          }
+        }
+      },
+      "block_order": [
+        "heading_3qbx9x",
+        "subheading_zY4ihB",
+        "button_iNFU4w"
+      ],
+      "disabled": true,
+      "custom_css": [
+        ".image__img {border-radius: 1rem;}",
+        ".btn {border-radius: 1000px; font-weight: 500; letter-spacing: -0.3px;}",
+        "h2 {font-weight: 500; letter-spacing: -2px;}",
+        "h3 {opacity: 70%;}"
+      ],
+      "settings": {
+        "image_url": "shopify:\/\/collections\/casablanca",
+        "image_position": "right",
+        "text_alignment": "left",
+        "image": "shopify:\/\/shop_images\/image_10.png",
+        "aspect_ratio": "natural",
+        "focal_point": "image_presentation",
+        "image_caption": "",
+        "show_small_image": true,
+        "image_small": "shopify:\/\/shop_images\/image_11.png",
+        "image_small_aspect_ratio": "square",
+        "image_small_focal_point": "image_presentation",
+        "background_color": "",
+        "text_color": "#000000",
+        "button_background_color": "#000000",
+        "button_text_color": "#ffffff",
+        "enable_animation": true,
+        "divider_style": "none",
+        "section_padding": "section--vertical-padding-top-bottom"
+      }
+    },
+    "slideshow_EL3fJf": {
+      "type": "slideshow",
+      "blocks": {
+        "slide_QTn64m": {
+          "type": "slide",
+          "settings": {
+            "image": "shopify:\/\/shop_images\/hero-banner_UK.png",
+            "image_mobile": "shopify:\/\/shop_images\/New_2_6fe91d34-6f4f-49cb-95b3-ad1f0c17203a.png",
+            "focal_point": "image_presentation",
+            "mobile_focal_point": "image_presentation",
+            "media_link": "shopify:\/\/collections\/new-in",
+            "text_position": "center_center",
+            "text_position_mobile": "center_flex-end",
+            "accent": "",
+            "title": "New Arrivals",
+            "heading_tag": "h2",
+            "heading_font_class": "fs-heading-display-2",
+            "subheading": "",
+            "subheading_tag": "h3",
+            "subheading_font_class": "fs-heading-5-base",
+            "text": "",
+            "text_font_class": "fs-body-100",
+            "link_1": "shopify:\/\/collections\/new-in",
+            "link_text_1": "Shop Now",
+            "button_style_1": "btn--primary",
+            "link_2": "",
+            "link_text_2": "Read more",
+            "button_style_2": "btn--primary",
+            "text_color": "#ffffff",
+            "button_background_color": "#ffffff",
+            "button_text_color": "#000000",
+            "color_overlay": "#000000",
+            "color_overlay_gradient": "",
+            "overlay_opacity": 10
+          }
+        }
+      },
+      "block_order": [
+        "slide_QTn64m"
+      ],
+      "name": "t:sections.slideshow.presets.name",
+      "settings": {
+        "image_aspect": "custom",
+        "desktop_height": 50,
+        "mobile_height": 50,
+        "enable_autoplay": true,
+        "duration_autoplay": 6,
+        "navigation_alignment": "center",
+        "navigation_color_foreground": "#ffffff",
+        "navigation_color_background": "",
+        "navigation_background_opacity": 100,
+        "enable_animation": true,
+        "section_padding": "none"
+      }
+    },
+    "featured_collection_slider_wRLVPW": {
+      "type": "featured-collection-slider",
+      "blocks": {
+        "collection_GBYNpK": {
+          "type": "collection",
+          "settings": {
+            "show_view_all": true,
+            "collection": "shirtssummer25",
+            "collection_name": "Shirts"
+          }
+        },
+        "collection_Xk7fkQ": {
+          "type": "collection",
+          "settings": {
+            "show_view_all": true,
+            "collection": "t-shirts-1",
+            "collection_name": "T-Shirts"
+          }
+        },
+        "collection_EinANQ": {
+          "type": "collection",
+          "settings": {
+            "show_view_all": true,
+            "collection": "shorts_swimwear",
+            "collection_name": "Shorts"
+          }
+        }
+      },
+      "block_order": [
+        "collection_GBYNpK",
+        "collection_Xk7fkQ",
+        "collection_EinANQ"
+      ],
+      "settings": {
+        "heading": "Best Sellers",
+        "heading_tag": "h2",
+        "subheading": "",
+        "link": "",
+        "link_text": "",
+        "maximum_products": 8,
+        "columns": "5",
+        "mobile_columns": "2",
+        "enable_animation": true,
+        "divider_style": "none",
+        "section_padding": "section--vertical-padding-top-bottom",
+        "static_image": "shopify:\/\/shop_images\/Valentine_Banner.png",
+        "show_static_image": false,
+        "image_link": ""
+      }
+    },
+    "featured_collection_slider_4hJAjY": {
+      "type": "featured-collection-slider",
+      "blocks": {
+        "collection_MKPmWH": {
+          "type": "collection",
+          "settings": {
+            "show_view_all": true,
+            "collection": "234labs",
+            "collection_name": "Perfumes"
+          }
+        }
+      },
+      "block_order": [
+        "collection_MKPmWH"
+      ],
+      "custom_css": [
+        ".flex {align-items: start;}"
+      ],
+      "settings": {
+        "heading": "",
+        "heading_tag": "h2",
+        "subheading": "<h4>234Labs<\/h4>",
+        "link": "",
+        "link_text": "",
+        "maximum_products": 8,
+        "columns": "5",
+        "mobile_columns": "2",
+        "enable_animation": true,
+        "divider_style": "none",
+        "section_padding": "section--vertical-padding-top-bottom",
+        "static_image": "shopify:\/\/shop_images\/Valentine_Banner.png",
+        "show_static_image": false,
+        "image_link": ""
+      }
+    },
+    "image_hero_y3g44D": {
+      "type": "image-hero",
+      "blocks": {
+        "accent_CxJftp": {
+          "type": "accent",
+          "disabled": true,
+          "settings": {
+            "accent": ""
+          }
+        },
+        "heading_nqaTNq": {
+          "type": "heading",
+          "settings": {
+            "title": "Design Your Legacy",
+            "heading_tag": "h2",
+            "heading_font_class": "fs-heading-display-2"
+          }
+        },
+        "text_i88MrF": {
+          "type": "text",
+          "settings": {
+            "text": "<p>A jersey as unique as you—customize it, wear it, own it go for it.<\/p>",
+            "text_font_class": "fs-body-200"
+          }
+        },
+        "button_MzaCTD": {
+          "type": "button",
+          "settings": {
+            "link": "shopify:\/\/collections\/customized-jersey",
+            "link_text": "Customize Now",
+            "button_style": "btn--secondary"
+          }
+        }
+      },
+      "block_order": [
+        "accent_CxJftp",
+        "heading_nqaTNq",
+        "text_i88MrF",
+        "button_MzaCTD"
+      ],
+      "custom_css": [
+        "h2 {font-weight: 700;}",
+        "p {color: #000;}",
+        ".image-hero__text-container {max-width: 40%; text-align: left;}",
+        ".button-block__button {display: flex; justify-content: flex-start;}",
+        "@media (max-width: 768px) {.image-hero__text-container {max-width: 100%; }}",
+        ".btn {border-radius: 1000px; font-weight: 500; letter-spacing: -0.3px; background: #000 !important; color: white;}"
+      ],
+      "settings": {
+        "image_aspect": "custom",
+        "desktop_height": 50,
+        "mobile_height": 75,
+        "image": "shopify:\/\/shop_images\/ASHLUXE_WEB.gif",
+        "image_mobile": "shopify:\/\/shop_images\/ASHLUXE-MOBILE-2.gif",
+        "focal_point": "image_presentation",
+        "mobile_focal_point": "image_presentation",
+        "media_link": "shopify:\/\/collections\/customized-jersey",
+        "text_position": "flex-start_center",
+        "text_position_mobile": "flex-start_flex-end",
+        "text_color": "#000000",
+        "button_background_color": "#000000",
+        "button_text_color": "#000000",
+        "color_overlay": "#000000",
+        "color_overlay_gradient": "",
+        "overlay_opacity": 10,
+        "enable_animation": true,
+        "section_padding": "section--vertical-padding-none"
+      }
+    },
+    "featured_collection_slider_W8YUtd": {
+      "type": "featured-collection-slider",
+      "blocks": {
+        "collection_DxkgzV": {
+          "type": "collection",
+          "settings": {
+            "show_view_all": true,
+            "collection": "jw-anderson",
+            "collection_name": "JW Anderson"
+          }
+        },
+        "collection_kcDU6G": {
+          "type": "collection",
+          "settings": {
+            "show_view_all": true,
+            "collection": "wood-wood",
+            "collection_name": "Wood Wood"
+          }
+        },
+        "collection_9mEDye": {
+          "type": "collection",
+          "settings": {
+            "show_view_all": true,
+            "collection": "maison-margela",
+            "collection_name": "Mason Margiela"
+          }
+        }
+      },
+      "block_order": [
+        "collection_DxkgzV",
+        "collection_kcDU6G",
+        "collection_9mEDye"
+      ],
+      "custom_css": [],
+      "settings": {
+        "heading": "",
+        "heading_tag": "h2",
+        "subheading": "",
+        "link": "",
+        "link_text": "",
+        "maximum_products": 8,
+        "columns": "5",
+        "mobile_columns": "2",
+        "enable_animation": true,
+        "divider_style": "none",
+        "section_padding": "section--vertical-padding-top-bottom",
+        "static_image": "shopify:\/\/shop_images\/Valentine_Banner.png",
+        "show_static_image": false,
+        "image_link": "shopify:\/\/collections\/black-friday-90"
+      }
+    },
+    "featured_collection_slider_pMdrTE": {
+      "type": "featured-collection-slider",
+      "blocks": {
+        "collection_arU7BT": {
+          "type": "collection",
+          "disabled": true,
+          "settings": {
+            "show_view_all": true,
+            "collection": "daily-papersummer25",
+            "collection_name": ""
+          }
+        }
+      },
+      "block_order": [
+        "collection_arU7BT"
+      ],
+      "disabled": true,
+      "settings": {
+        "heading": "Hottest Deals",
+        "heading_tag": "h2",
+        "subheading": "<h4>Daily Paper<\/h4>",
+        "link": "",
+        "link_text": "",
+        "maximum_products": 8,
+        "columns": "5",
+        "mobile_columns": "2",
+        "enable_animation": true,
+        "divider_style": "none",
+        "section_padding": "section--vertical-padding-top-bottom",
+        "static_image": "shopify:\/\/shop_images\/Valentine_Banner.png",
+        "show_static_image": false,
+        "image_link": ""
+      }
+    },
+    "d71df2af-ba99-428a-9772-57ebe99ef94d": {
+      "type": "newsletter-compact",
+      "blocks": {
+        "template--15305459073231__d71df2af-ba99-428a-9772-57ebe99ef94d-1668035253c173f759-0": {
+          "type": "text_content",
+          "settings": {
+            "width": "unconstrained",
+            "title": "Sign up and get 10% off your first order!",
+            "heading_tag": "h2",
+            "heading_font_class": "fs-heading-2-base",
+            "subheading": "",
+            "subheading_tag": "h3",
+            "subheading_font_class": "fs-heading-6-base",
+            "text": "<p><strong>Get 10% off your first order. \u2028Subscribe for exclusive updates.<\/strong><\/p>",
+            "text_font_class": "fs-body-75"
+          }
+        },
+        "template--15305459073231__d71df2af-ba99-428a-9772-57ebe99ef94d-1668035253c173f759-1": {
+          "type": "newsletter_signup",
+          "settings": {
+            "signup_link_text": "Subscribe",
+            "footer_text": ""
+          }
+        }
+      },
+      "block_order": [
+        "template--15305459073231__d71df2af-ba99-428a-9772-57ebe99ef94d-1668035253c173f759-0",
+        "template--15305459073231__d71df2af-ba99-428a-9772-57ebe99ef94d-1668035253c173f759-1"
+      ],
+      "custom_css": [
+        ".newsletter-compact {height: 30rem; display: flex; align-items: center;}",
+        "h2 {font-weight: 600; width: 70%;}",
+        "p {color: #b7b7b7; width: 60%;}",
+        ".btn {border-radius: 1000px; font-weight: 600; margin-top: 0px; font-size: 0.8rem; \/* box-shadow: 0px 0px 10px 5px rgba(0, 0, 0, 0.2); *\/}",
+        "@media (max-width: 768px) {h2, p {width: 100%; } .btn {width: max-content; margin-top: -10px; font-size: 0.65rem !important; padding: 0rem 1.5rem; }}"
+      ],
+      "settings": {
+        "spacing_mode": "evenly",
+        "alignment": "left",
+        "background_image": "shopify:\/\/shop_images\/Sign_up.png",
+        "background_image_mobile": "shopify:\/\/shop_images\/Sign_up.png",
+        "focal_point": "image_presentation",
+        "focal_point_mobile": "image_presentation",
+        "background_color": "#f9f9f9",
+        "text_color": "#000000",
+        "input_color": "#000000",
+        "input_background": "#ffffff",
+        "button_background_color": "#000000",
+        "button_text_color": "#ffffff",
+        "color_overlay": "#000000",
+        "color_overlay_gradient": "",
+        "overlay_opacity": 0,
+        "enable_animation": true,
+        "divider_style": "none",
+        "section_padding": "section--vertical-padding-top-bottom"
+      }
+    },
+    "1726154719ccab1611": {
+      "type": "apps",
+      "disabled": true,
+      "settings": {
+        "heading": "",
+        "enable_animation": true,
+        "divider_style": "none",
+        "section_padding": "section--vertical-padding-top-only"
+      }
+    }
+  },
+  "order": [
+    "split_banner_TL7VkA",
+    "slideshow_HXgNkc",
+    "gallery_carousel_ciNTWR",
+    "featured_collection_slider_cnieY9",
+    "featured_collection_slider_3yCkgN",
+    "featured_collection_slider_ELfbJJ",
+    "image_hero_T38GgQ",
+    "mid_small_RycEka",
+    "image_with_text_mNaHrw",
+    "slideshow_EL3fJf",
+    "featured_collection_slider_XmTh97",
+    "featured_collection_slider_wRLVPW",
+    "featured_collection_slider_4hJAjY",
+    "image_hero_y3g44D",
+    "featured_collection_slider_W8YUtd",
+    "featured_collection_slider_pMdrTE",
+    "d71df2af-ba99-428a-9772-57ebe99ef94d",
+    "1726154719ccab1611"
+  ]
+}

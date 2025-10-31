@@ -1,0 +1,21 @@
+{
+  "sections": {
+    "main": {
+      "type": "main-blog",
+      "settings": {
+        "show_tag_nav": false,
+        "article_per_page": 12,
+        "show_tags": false,
+        "show_author": true,
+        "show_date": true,
+        "show_excerpt": false,
+        "show_featured_image": true,
+        "aspect_ratio": "square",
+        "enable_animation": true
+      }
+    }
+  },
+  "order": [
+    "main"
+  ]
+}

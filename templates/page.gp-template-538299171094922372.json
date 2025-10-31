@@ -1,0 +1,42 @@
+{
+  "sections": {
+    "gp_section_538299433658352787": {
+      "type": "gp-section-538299433658352787",
+      "settings": {
+        "section_preload": "true",
+        "checksum": "_1_1"
+      }
+    },
+    "gp_section_538302740749616124": {
+      "type": "gp-section-538302740749616124",
+      "settings": {
+        "checksum": "_1_1"
+      }
+    },
+    "gp_section_538310725714576531": {
+      "type": "gp-section-538310725714576531",
+      "settings": {
+        "checksum": "_1_1"
+      }
+    },
+    "gp_section_538315724418974506": {
+      "type": "gp-section-538315724418974506",
+      "settings": {
+        "checksum": "_1_1"
+      }
+    },
+    "gp_section_538303853011928196": {
+      "type": "gp-section-538303853011928196",
+      "settings": {
+        "checksum": "_1_1"
+      }
+    }
+  },
+  "order": [
+    "gp_section_538299433658352787",
+    "gp_section_538302740749616124",
+    "gp_section_538310725714576531",
+    "gp_section_538315724418974506",
+    "gp_section_538303853011928196"
+  ]
+}

@@ -1,0 +1,36 @@
+{% comment %}
+  Optimized image loading with WebP support
+  Usage: {% render 'optimized-image', image: product.featured_image, alt: product.title, sizes: "100vw", class: "product-image" %}
+{% endcomment %}
+
+{% if image != blank %}
+  <picture>
+    <!-- WebP format for supported browsers -->
+    <source
+      srcset="
+        {{ settings.speedsize_url_pfx_https -}}{{ image | image_url: width: 400, format: 'webp' }} 400w,
+        {{ settings.speedsize_url_pfx_https -}}{{ image | image_url: width: 600, format: 'webp' }} 600w,
+        {{ settings.speedsize_url_pfx_https -}}{{ image | image_url: width: 800, format: 'webp' }} 800w,
+        {{ settings.speedsize_url_pfx_https -}}{{ image | image_url: width: 1200, format: 'webp' }} 1200w
+      "
+      sizes="{{ sizes | default: '(max-width: 768px) 100vw, 50vw' }}"
+      type="image/webp"
+    >
+    <!-- Fallback for browsers that don't support WebP -->
+    <img
+      src="{{ settings.speedsize_url_pfx_https -}}{{ image | image_url: width: 800 }}"
+      srcset="
+        {{ settings.speedsize_url_pfx_https -}}{{ image | image_url: width: 400 }} 400w,
+        {{ settings.speedsize_url_pfx_https -}}{{ image | image_url: width: 600 }} 600w,
+        {{ settings.speedsize_url_pfx_https -}}{{ image | image_url: width: 800 }} 800w,
+        {{ settings.speedsize_url_pfx_https -}}{{ image | image_url: width: 1200 }} 1200w
+      "
+      sizes="{{ sizes | default: '(max-width: 768px) 100vw, 50vw' }}"
+      alt="{{ alt | escape }}"
+      loading="lazy"
+      {% if class != blank %}class="{{ class }}"{% endif %}
+      width="800"
+      height="800"
+    >
+  </picture>
+{% endif %}

@@ -1,0 +1,789 @@
+{% comment %}
+  File: sections/new-shop-the-look.liquid
+  Description: Shop the Look section with multiple blocks, main image, product carousel,
+               add-to-cart functionality, scroll snapping.
+{% endcomment %}
+
+<div class="shop-the-look-section">
+  <div class="shop-the-look-wrapper">
+    <div class="shop-the-look-header">
+      <h2>{{ section.settings.heading }}</h2>
+      <div class="shop-the-look-nav">
+        <button class="stl-prev">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <polyline points="15,18 9,12 15,6"></polyline>
+          </svg>
+        </button>
+        <button class="stl-next">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <polyline points="9,18 15,12 9,6"></polyline>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <div class="shop-the-look-slider">
+      {% for block in section.blocks %}
+        <div class="shop-the-look-slide" data-index="{{ forloop.index0 }}" data-block-id="{{ block.id }}">
+          <div class="shop-look-main">
+            {% if block.settings.main_image != blank %}
+              {% if block.settings.mobile_main_image != blank %}
+                <img 
+                  src="{{ settings.speedsize_url_pfx_https -}}{{ block.settings.mobile_main_image | image_url: width: 600 }}" 
+                  alt="Shop the Look" 
+                  class="shop-look-main-image mobile-only"
+                  width="600"
+                  height="600"
+                  />
+                <img 
+                  src="{{ settings.speedsize_url_pfx_https -}}{{ block.settings.main_image | image_url: width: 600 }}" 
+                  alt="Shop the Look" 
+                  class="shop-look-main-image desktop-only" 
+                  width="600"
+                  height="600"
+                  />
+                <style>
+                  @media (max-width: 768px) {
+                  .shop-look-main-image.desktop-only { display: none !important; }
+                  .shop-look-main-image.mobile-only { display: block !important; }
+                  }
+                  @media (min-width: 769px) {
+                  .shop-look-main-image.desktop-only { display: block !important; }
+                  .shop-look-main-image.mobile-only { display: none !important; }
+                  }
+                </style>
+              {% else %}
+                <img 
+                  src="{{ settings.speedsize_url_pfx_https -}}{{ block.settings.main_image | image_url: width: 600 }}" 
+                  alt="Shop the Look" 
+                  class="shop-look-main-image" 
+                  width="600"
+                  height="600"
+                  />
+              {% endif %}
+            {% endif %}
+            <button class="add-all-btn-desktop" data-block="{{ forloop.index0 }}">Add to Cart</button>
+          </div>
+
+          {% comment %} GET THE NUMBER OF PRODUCT PER BLOCK {% endcomment %}
+          {% assign product_count = 0 %}
+          {% for i in (1..6) %}
+            {% capture product_key %}product_{{ i }}{% endcapture %}
+            {% if block.settings[product_key] != blank %}
+            {% assign product_count = product_count | plus: 1 %}
+            {% endif %}
+          {% endfor %}
+          {% comment %} END {% endcomment %}
+
+          <div class="shop-the-look-products-carousel {% if product_count < 3 %}product-center{% endif %}">
+            {% for i in (1..6) %}
+                {% capture product_key %}product_{{ i }}{% endcapture %}
+                {% assign product_handle = block.settings[product_key] %}
+                {% if product_handle != blank %}
+                    {% assign product = all_products[product_handle] %}
+                    {% if product %}
+                    <div class="shop-the-look-product-card" data-product-id="{{ product.id }}">
+                        <div class="shop-the-look-product-card-img-container">
+                            <img src="{{ settings.speedsize_url_pfx_https -}}{{ product.featured_image | image_url: width: 300 }}" alt="{{ product.title }}" class="product-img"/>
+                            <button class="add-single-btn" data-variant="{{ product.variants.first.id }}">+</button>
+                        </div>
+
+                        <div class="shop-the-look-product-card-description">
+                            <h4>{{ product.title }}</h4>
+                            <select class="size-select">
+                            <option value="">Select Size</option>
+                            {% for variant in product.variants %}
+                                <option value="{{ variant.id }}">{{ variant.title }}</option>
+                            {% endfor %}
+                            </select>
+                            
+                            <p class="price">{{ product.price | money }}</p>
+                        </div>
+                    </div>
+                    {% endif %}
+                {% endif %}
+            {% endfor %}
+
+          </div>
+          
+          <button class="add-all-btn-mobile" data-block="{{ forloop.index0 }}">Add to Cart</button>
+        </div>
+      {% endfor %}
+    </div>
+  </div>
+
+  <style>
+    .shop-the-look-section {
+      padding: {{ section.settings.padding_vertical_desktop }}px {{ section.settings.padding_horizontal_desktop }}px;
+    }
+
+    .shop-the-look-wrapper {
+      {% comment %} max-width: 1400px; {% endcomment %}
+      margin: 0 auto;
+      position: relative;
+      overflow: hidden;
+    }
+    .shop-the-look-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 42px;
+    }
+    .shop-the-look-header h2 {
+      margin: 0;
+      font-size: 32px;
+      line-height: 1.2;
+      font-weight: 500;
+    }
+    .shop-the-look-nav button {
+      background: none;
+      border: 1px solid #ccc;
+      border-radius: 50%;
+      width: 40px;
+      height: 40px;
+      font-size: 24px;
+      padding: 0;
+      cursor: pointer;
+      margin-left: 0.5rem;
+      background: #fff;
+      color: #000;
+    }
+    .shop-the-look-nav button:hover {
+      background: #000;
+      color: #fff;
+      border-color: #000;
+    }
+    .shop-the-look-slider {
+      display: flex;
+      transition: transform 0.4s ease;
+    }
+    .shop-the-look-slide {
+      min-width: 100%;
+      display: flex;
+      gap: 60px;
+      {% comment %} height: 476px; {% endcomment %}
+      align-items: flex-start;
+    }
+    .shop-look-main {
+      {% comment %} flex: 0 0 40%; {% endcomment %}
+      width: 100%;
+      max-width: 33%;
+      {% comment %} max-height: 476px; {% endcomment %}
+      height: 100%;
+      position: relative;
+      border-radius: 24px;
+    }
+    .shop-look-main img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      aspect-ratio: 1 / 1.3;
+      border-radius: 12px;
+      border-radius: 24px;
+    }
+    .add-all-btn-mobile {
+      display: none;
+    }
+    .add-all-btn-desktop {
+      position: absolute;
+      bottom: 24px;
+      left: 24px;
+      padding: 0.5rem 1rem;
+      background: #FFF;
+      font-size: 16px;
+      font-weight: 500;
+      padding: 15px 40px;
+      {% comment %} text-transform: uppercase; {% endcomment %}
+      color: #000;
+      border: none;
+      border-radius: 30px;
+      cursor: pointer;
+    }
+    .shop-the-look-products-carousel {
+      margin: auto 0;
+      {% comment %} flex: 0 0 60%; {% endcomment %}
+      display: flex;
+      overflow-x: auto;
+      scroll-snap-type: x mandatory;
+      scrollbar-width: none;
+      gap: 24px;
+      padding: 14px 0;
+    }
+    .shop-the-look-product-card {
+      display: flex;
+      flex-direction: column;
+      gap: 22px;
+      flex: 0 0 30%; /* 3 visible, 4th peeking */
+      scroll-snap-align: start;
+      {% comment %} background: #fff; {% endcomment %}
+      {% comment %} border-radius: 12px; {% endcomment %}
+      padding: 0;
+      position: relative;
+      {% comment %} box-shadow: 0 1px 4px rgba(0,0,0,0.1); {% endcomment %}
+    }
+    .shop-the-look-product-card-description {
+        display: flex;
+        flex-direction: column;
+        flex-grow: 1;
+    }
+    .shop-the-look-product-card h4 {
+        margin-top: 0;
+        margin-bottom: 12px;
+        flex-grow: 1;
+        font-size: 16px;
+        font-weight: 500;
+        color: #000;
+        line-height: 1.2;
+        display: -webkit-box;        /* Enables flexbox for text */
+        -webkit-line-clamp: 2;       /* Limit to 2 lines */
+        -webkit-box-orient: vertical;/* Set vertical orientation */
+        overflow: hidden;            /* Hide overflowing text */
+        text-overflow: ellipsis;     /* Add "..." at the end */
+    }
+    .shop-the-look-product-card-img-container {
+        position: relative;
+        border-radius: 24px;
+        background: #EFEFEF;
+        padding: 10%;
+    }
+    .shop-the-look-product-card img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      border-radius: 8px;
+      aspect-ratio: 1 / 1.4;
+    }
+    .add-single-btn {
+      position: absolute;
+      bottom: 10px;
+      right: 10px;
+      background: black;
+      color: white;
+      border: none;
+      border-radius: 50%;
+      width: 40px;
+      height: 40px;
+      font-size: 24px;
+      line-height: 24px;
+      padding: 0;
+      cursor: pointer;
+    }
+    .shop-the-look-product-card .size-select {
+      width: 100%;
+      margin: 0;
+      padding: 12px;
+      border: 1px solid #D6D6D6;
+      background: #EFEFEF;
+      border-radius: 30px;
+      font-size: 14px;
+      font-weight: 400;
+      color: #696969;
+    }
+    .shop-the-look-product-card .price {
+        margin-top: 18px;
+        margin-bottom: 0;
+        font-weight: bold;
+        font-size: 20px;
+        color: #000;
+    }
+    @media(max-width: 768px) {
+      .shop-the-look-section {
+        padding: {{ section.settings.padding_vertical_mobile }}px {{ section.settings.padding_horizontal_mobile }}px;
+      }
+      .shop-the-look-header {
+        font-size: 24px;
+        margin-bottom: 24px;
+      }
+      .shop-the-look-slider {
+        {% comment %} max-height: 750px; {% endcomment %}
+      }
+      .shop-the-look-slide {
+        display: block;
+        height: auto;
+      }
+      .shop-look-main {
+        {% comment %} flex: 0 0 40%; {% endcomment %}
+        {% comment %} flex: 0; {% endcomment %}
+        margin-bottom: 12px;
+        min-width: 100%;
+        height: auto;
+      }
+      .shop-the-look-nav {
+        position: absolute;
+        width: 100%;
+        display: flex;
+        top: calc(38px + 48vw);
+        z-index: 999;
+        padding: 0 12px;
+        justify-content: space-between;
+      }
+      .shop-the-look-nav button {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background-color: rgba(255, 255, 255, 0.27);
+        color: #fff;
+        margin: 0;
+        border: none;
+      }
+      .shop-the-look-nav button:hover {
+        background-color: initial;
+        color: white;
+        border-color: initial;
+      }
+      .shop-the-look-nav button svg {
+        {% comment %} width: 26px;
+        height: 26px; {% endcomment %}
+      }
+      .shop-the-look-product-card h4 {
+        font-size: 12px;
+        margin: 0;
+      }
+      .shop-the-look-product-card img {
+        aspect-ratio: 1 / 1.2;
+      }
+      .shop-the-look-product-card .size-select {
+        padding: 6px;
+      }
+      .shop-the-look-product-card .price {
+        margin: 0;
+        font-size: 12px;
+      }
+      .shop-the-look-product-card-description {
+        gap: 8px;
+      }
+      .shop-look-main img {
+        aspect-ratio: 1 / 1;
+      }
+      .add-single-btn {
+        width: 24px;
+        height: 24px;
+        font-size: 16px;
+        line-height: 16px;
+      }
+      .add-all-btn-desktop {
+        display: none;
+      }
+      .add-all-btn-mobile {
+        display: block;
+        margin-top: 20px;
+        display: block;
+        position: static;
+        padding: 15px 25px;
+        background: #000;
+        font-size: 16px;
+        font-weight: 500;
+        {% comment %} text-transform: uppercase; {% endcomment %}
+        color: #FFF;
+        border-radius: 30px;
+        cursor: pointer;
+        width: 100%;
+      }
+      .shop-the-look-product-card-img-container {
+        border-radius: 12px;
+        padding: 0;
+        aspect-ratio: 1.2 / 1.6;
+      }
+      .shop-the-look-products-carousel {
+        {% comment %} flex: 1 1 100%; {% endcomment %}
+        width: 100%;
+        gap: 12px;
+        padding: 0;
+      }
+      .shop-the-look-products-carousel.product-center {
+        justify-content: center;
+      }
+      .shop-the-look-product-card {
+        {% comment %} flex: 0 0 31%; /* 1 visible per view */
+        gap: 8px; {% endcomment %}
+      }
+      .shop-the-look-products-carousel {
+        margin: 0;
+      }
+    }
+  </style>
+  
+  <script>
+    class ShopTheLook {
+      constructor(container) {
+        this.container = container;
+        this.container._shopTheLookInstance = this; // 🔑 save reference
+        this.slider = container.querySelector(".shop-the-look-slider");
+        this.slides = container.querySelectorAll(".shop-the-look-slide");
+        this.prevBtn = container.querySelector(".stl-prev");
+        this.nextBtn = container.querySelector(".stl-next");
+        this.index = 0;
+        this.init();
+      }
+
+      init() {
+        // Slider nav (scoped)
+        if (this.prevBtn) this.prevBtn.addEventListener("click", () => this.prevSlide());
+        if (this.nextBtn) this.nextBtn.addEventListener("click", () => this.nextSlide());
+
+        // Single add buttons (no text change)
+        this.container.querySelectorAll(".add-single-btn").forEach(btn => {
+          btn.addEventListener("click", () => this.handleSingleAdd(btn));
+        });
+
+        // Add All (bundle) buttons
+        this.container.querySelectorAll(".add-all-btn-desktop, .add-all-btn-mobile").forEach(btn => {
+          btn.addEventListener("click", () => this.handleAddAll(btn));
+        });
+        
+        this.observeSlides();
+      }
+
+      observeSlides() {
+        const observer = new MutationObserver(() => {
+          this.slides = this.container.querySelectorAll(".shop-the-look-slide");
+        });
+
+        observer.observe(this.container, {
+          childList: true,
+          subtree: true
+        });
+      }
+
+      updateSlider() {
+        if (!this.slider) return;
+        this.slider.style.transform = `translateX(-${this.index * 100}%)`;
+      }
+
+      prevSlide() {
+        this.index = (this.index > 0) ? this.index - 1 : this.slides.length - 1;
+        this.updateSlider();
+      }
+
+      nextSlide() {
+        this.index = (this.index < this.slides.length - 1) ? this.index + 1 : 0;
+        this.updateSlider();
+      }
+
+      // Utility: sanitize/parse variant id
+      parseVariantId(raw) {
+        if (!raw && raw !== 0) return null;
+        const s = String(raw).trim();
+        if (!s) return null;
+        const n = Number(s);
+        return Number.isFinite(n) && n > 0 ? n : null;
+      }
+
+      async handleSingleAdd(btn) {
+        const productCard = btn.closest(".shop-the-look-product-card");
+        if (!productCard) return;
+
+        // Try size select, then hidden input [name="variant"], then data-variant attr
+        const select = productCard.querySelector(".size-select, select[name='variant']");
+        const rawVariant = select ? select.value : (btn.dataset.variant || null);
+        const variantId = this.parseVariantId(rawVariant);
+        const qtyInput = productCard.querySelector(".quantity__input");
+        const quantity = Math.max(1, parseInt(qtyInput?.value || "1", 10));
+
+        if (!variantId) {
+          this.showNotification("error", "Select a size.");
+          return;
+        }
+
+        try {
+          const r = await fetch("/cart/add.js", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ id: variantId, quantity })
+          });
+
+          if (!r.ok) {
+            // try to parse error message
+            let errText = `Failed to add product (status ${r.status})`;
+            try {
+              const json = await r.json();
+              errText = json && json.message ? json.message : errText;
+            } catch (e) {}
+            this.showNotification("error", errText);
+            return;
+          }
+
+          this.showNotification("success", "Product added to cart!");
+          // Update cart count if available
+          this.updateCartCountSafe();
+        } catch (err) {
+          console.error("Single add error:", err);
+          this.showNotification("error", "Failed to add product. Try again.");
+        }
+      }
+
+      async handleAddAll(btn) {
+        const block = btn.dataset.block;
+        const slide = this.container.querySelector(`.shop-the-look-slide[data-index='${block}']`);
+        if (!slide) return;
+
+        const cards = Array.from(slide.querySelectorAll(".shop-the-look-product-card"));
+        const items = [];
+
+        for (const card of cards) {
+          // only include those that have a variant and (optionally) are selected — adapt if you use checkboxes
+          // If you have checkboxes, uncomment the next two lines and only add checked ones
+          // const checkbox = card.querySelector('input[type="checkbox"]');
+          // if (checkbox && !checkbox.checked) continue;
+
+          const select = card.querySelector(".size-select, select[name='variant']");
+          const rawVariant = select ? select.value : (card.querySelector(".add-single-btn")?.dataset.variant || null);
+          const variantId = this.parseVariantId(rawVariant);
+          const qtyInput = card.querySelector(".quantity__input");
+          const quantity = Math.max(1, parseInt(qtyInput?.value || "1", 10));
+
+          if (variantId) items.push({ id: variantId, quantity });
+          else {
+            // if variant missing, we skip it (will be reported later)
+          }
+        }
+
+        if (items.length === 0) {
+          this.showNotification("error", "Please select at least one size.");
+          return;
+        }
+
+        // disable button while processing
+        const originalText = btn.textContent;
+        btn.disabled = true;
+        btn.textContent = "Adding...";
+
+        let addedCount = 0;
+        const failed = [];
+
+        for (const item of items) {
+          try {
+            // Use single-add payload per item (more robust / easier to detect which failed)
+            const r = await fetch("/cart/add.js", {
+              method: "POST",
+              headers: { "Content-Type": "application/json" },
+              body: JSON.stringify({ id: Number(item.id), quantity: Number(item.quantity) })
+            });
+
+            if (!r.ok) {
+              // read error message if possible
+              let errMsg = `Failed (status ${r.status})`;
+              try {
+                const json = await r.json();
+                errMsg = json && json.message ? json.message : errMsg;
+              } catch (e) {}
+              failed.push({ item, error: errMsg });
+              console.warn(`Failed to add variant ${item.id}: ${errMsg}`);
+              continue; // continue adding remaining items
+            }
+
+            addedCount++;
+          } catch (err) {
+            failed.push({ item, error: err.message || "Network error" });
+            console.error(`Add item error for ${item.id}`, err);
+          }
+        }
+
+        // result handling
+        if (addedCount === 0) {
+          // none added
+          const firstErr = failed[0]?.error || "All selected products could not be added.";
+          this.showNotification("error", firstErr);
+        } else if (failed.length > 0) {
+          // partial success - all items selected, but some failed
+          this.showNotification("error", `${addedCount} of ${items.length} added. Some products could not be added.`);
+        } else if (addedCount < cards.length) {
+          // partial success - only some of the items was initially selected
+          this.showNotification("success", `${addedCount} of ${cards.length} products added. Select size for others.`);
+        } else {
+          // all success
+          this.showNotification("success", "All products added to cart!");
+        }
+
+        // restore button
+        btn.disabled = false;
+        btn.textContent = originalText;
+
+        // update cart count if any item added
+        if (addedCount > 0) {
+          this.updateCartCountSafe();
+        }
+      }
+
+      async updateCartCountSafe() {
+        try {
+          const res = await fetch("/cart.js", { cache: "no-store" });
+          if (!res.ok) return;
+          const data = await res.json();
+          const cartCount = document.querySelector("[data-js-cart-count]");
+          if (cartCount) cartCount.textContent = data.item_count;
+        } catch (err) {
+          console.warn("Could not update cart count", err);
+        }
+      }
+
+      // Toast notification (top-right)
+      showNotification(type, message) {
+        let container = document.querySelector(".toast-container");
+        if (!container) {
+          container = document.createElement("div");
+          container.className = "toast-container";
+          Object.assign(container.style, {
+            position: "fixed",
+            top: "20px",
+            right: "20px",
+            zIndex: 99999,
+            display: "flex",
+            flexDirection: "column",
+            gap: "8px",
+            alignItems: "flex-end",
+          });
+          document.body.appendChild(container);
+        }
+
+        const toast = document.createElement("div");
+        toast.className = `toast ${type}`;
+        Object.assign(toast.style, {
+          background: type === "success" ? "#28a745" : "#e53935",
+          color: "#fff",
+          padding: "10px 14px",
+          borderRadius: "6px",
+          boxShadow: "0 6px 18px rgba(0,0,0,0.12)",
+          maxWidth: "320px",
+          fontSize: "14px",
+        });
+        toast.textContent = message;
+        container.appendChild(toast);
+
+        setTimeout(() => {
+          toast.style.opacity = "0";
+          toast.style.transform = "translateY(-6px)";
+          setTimeout(() => toast.remove(), 450);
+        }, 3500);
+      }
+    }
+
+    // Initialize all sections (scoped)
+    document.addEventListener("DOMContentLoaded", () => {
+      document.querySelectorAll(".shop-the-look-section").forEach(section => {
+        new ShopTheLook(section);
+      });
+    });
+    
+    // Reinitialize when Shopify editor loads/updates sections
+    document.addEventListener("shopify:section:load", (event) => {
+      const section = event.target.querySelector(".shop-the-look-section");
+      if (section) {
+        new ShopTheLook(section);
+      }
+    });
+
+    // When a block is selected in the editor
+    {% comment %} document.addEventListener("shopify:block:select", (event) => {
+      const blockId = event.detail.blockId;
+      const block = document.getElementById(blockId);
+
+      if (block && block.classList.contains("shop-the-look-slide")) {
+        const section = block.closest(".shop-the-look-section");
+        if (section && section._shopTheLookInstance) {
+          const instance = section._shopTheLookInstance;
+          const slides = Array.from(instance.slides);
+          const idx = slides.indexOf(block);
+          if (idx >= 0) {
+            instance.index = idx;
+            instance.updateSlider();
+          }
+        }
+      }
+    }); {% endcomment %}
+  </script>
+
+  
+ 
+
+  
+
+</div>
+
+{% schema %}
+{
+  "name": "New Shop the Look",
+  "tag": "section",
+  "class": "section",
+  "disabled_on": {
+    "groups": ["header", "footer"]
+  },
+  "settings": [
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Styling Ideas"
+    },
+    {
+      "type": "header",
+      "content": "Padding"
+    },
+    {
+      "type": "range",
+      "id": "padding_horizontal_desktop",
+      "label": "Horizontal padding (desktop)",
+      "min": 0,
+      "max": 100,
+      "step": 2,
+      "default": 0,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "padding_vertical_desktop",
+      "label": "Vertical padding (desktop)",
+      "min": 0,
+      "max": 100,
+      "step": 2,
+      "default": 0,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "padding_horizontal_mobile",
+      "label": "Horizontal padding (mobile)",
+      "min": 0,
+      "max": 40,
+      "step": 2,
+      "default": 0,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "padding_vertical_mobile",
+      "label": "Vertical padding (mobile)",
+      "min": 0,
+      "max": 40,
+      "step": 2,
+      "default": 0,
+      "unit": "px"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "look",
+      "name": "Shop the Look Block",
+      "settings": [
+        { "type": "header", "content": "Collection image"},
+        { "type": "image_picker", "id": "main_image", "label": "Main Image" },
+        { "type": "header", "content": "Mobile image (optional) - defaults to main image" },
+        { "type": "image_picker", "id": "mobile_main_image", "label": "Mobile Main Image" },
+        { "type": "header", "content": "Products (up to 6)"},
+        { "type": "product", "id": "product_1", "label": "Product 1" },
+        { "type": "product", "id": "product_2", "label": "Product 2" },
+        { "type": "product", "id": "product_3", "label": "Product 3" },
+        { "type": "product", "id": "product_4", "label": "Product 4" },
+        { "type": "product", "id": "product_5", "label": "Product 5" },
+        { "type": "product", "id": "product_6", "label": "Product 6" }
+      ]
+    }
+  ],
+  "max_blocks": 5,
+  "presets": [
+    {
+      "name": "New Shop the Look"
+    }
+  ]
+}
+{% endschema %}

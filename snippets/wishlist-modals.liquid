@@ -1,0 +1,824 @@
+{%- comment -%}
+  SNIPPET: wishlist-modals.liquid
+  PURPOSE: Reusable snippet for displaying a wishlist heart icon.
+  USAGE: {% render 'wishlist-modals', product: product %}
+{%- endcomment -%}
+
+{% comment %} {%- if product -%}
+  <span
+    class="svg-wrapper {% if product.id in customer.tags %}is-active{% endif %}"
+    data-product-id="{{ product.id }}"
+    data-product-handle="{{ product.handle }}"
+    role="button"
+    aria-label="Add to Wishlist"
+  >
+    {{ 'icon-heart.svg' | inline_asset_content }}
+  </span>
+{%- else -%}
+  <!-- Fallback: if no product is passed -->
+  <span class="svg-wrapper">
+    {{ 'icon-heart.svg' | inline_asset_content }}
+  </span>
+{%- endif -%} {% endcomment %}
+
+<style>
+  .wishlist__modals-container {
+    display: none;
+    position: fixed;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    height: 100%;
+    padding: 16px;
+    inset: 0;
+    z-index: 99999;
+    background: rgba(0, 0, 0, 0.5);
+  }
+  .wishlist__modals-container.active {
+    display: flex;
+  }
+
+  /*
+    Create Modal 
+  **/
+  .wishlist__modals-create-content {
+    position: relative;
+    width: 100%;
+    max-width: 500px;
+    min-height: 100px;
+    margin: auto;
+    text-align: center;
+    padding: 65px 38px;
+    background: #fff;
+    border-radius: 13px;
+  }
+  .wishlist__modals-create-content img {
+    margin: 18px;
+  }
+  .wishlist__modals-create-content h2 {
+    font-size: 28px;
+    letter-spacing: -.5px;
+    font-weight: 500;
+    color: #070707;
+    margin: 0;
+    margin-bottom: 10px;
+  }
+  .wishlist__modals-create-content p {
+    font-size: 14px;
+    font-weight: 400;
+    color: #6F6F6F;
+    margin: 0;
+    margin-bottom: 24px;
+  }
+  .wishlist__modals-create-content form {
+    display: flex;
+    align-items: stretch;
+    gap: 12px;
+    justify-content: center;
+
+  }
+  .wishlist__modals-create-content form input {
+    padding: 12px 16px;
+    border: 1px solid #949494;
+    border-radius: 12px;
+    font-size: 14px;
+    font-weight: 400;
+    color: #484848;
+  }
+  .wishlist__modals-create-content form button {
+    border: 1px solid #070707;
+    border-radius: 40px;
+    height: auto;
+    padding-left: 30px;
+    padding-right: 30px;
+    font-size: 12px;
+    font-weight: 500;
+    line-height: 1;
+    color: #282828;
+  }
+
+
+  /*
+    Created Modal 
+  **/
+  .wishlist__modals-created-content {
+    position: relative;
+    width: 100%;
+    max-width: 480px;
+    min-height: 100px;
+    margin: auto;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 40px;
+    background: #fff;
+    border-radius: 13px;
+  }
+  .wishlist__modals-created-content .wishlist-congrats-img {
+    margin-bottom: 16px;
+  }
+  .wishlist__modals-created-content h2 {
+    font-size: 28px;
+    letter-spacing: -.5px;
+    font-weight: 500;
+    max-width: 300px;
+    color: #070707;
+    text-align: center;
+    margin: 0;
+    margin-bottom: 36px;
+  }
+  .wishlist__modals-created-content .wishlist-created-img {
+    {% comment %} margin: 16px; {% endcomment %}
+  }
+
+  
+  /*
+    Signup Modal 
+  **/
+  .wishlist__modals-signup-content {
+    position: relative;
+    width: 100%;
+    max-width: 500px;
+    min-height: 100px;
+    margin: auto;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 40px;
+    background: #fff;
+    border-radius: 13px;
+  }
+  .wishlist__modals-signup-content .wishlist-congrats-img {
+    margin-bottom: 16px;
+  }
+  .wishlist__modals-signup-content h2 {
+    font-size: 28px;
+    letter-spacing: -.5px;
+    font-weight: 500;
+    max-width: 300px;
+    color: #070707;
+    text-align: center;
+    margin: 0;
+    margin-bottom: 36px;
+  }
+  .wishlist__modals-signup-content p {
+    font-size: 19px;
+    font-weight: 400;
+    color: #686868;
+    margin-bottom: 16px;
+  }
+  .wishlist__modals-signup-content .wishlist-signup-img {
+    margin-bottom: 36px;
+  }
+  .wishlist__modals-signup-content a {
+    border: 1px solid #070707;
+    background: #070707;
+    border-radius: 40px;
+    height: auto;
+    padding: 15px 50px;
+    font-size: 12px;
+    font-weight: 500;
+    line-height: 1;
+    color: #FFFFFF;
+  }
+
+  /*
+    Share Modal 
+  **/
+  .wishlist__modals-share-content {
+    position: relative;
+    width: 100%;
+    max-width: 640px;
+    padding: 48px 38px 72px;
+    background: #fff;
+    border-radius: 13px;
+  }
+  .wishlist__modals-share-content h2 {
+    font-size: 28px;
+    letter-spacing: -.5px;
+    font-weight: 500;
+    color: #070707;
+    margin: 0;
+    margin-bottom: 34px;
+  }
+  .wishlist__modals-share-content .wishlist-share-linkrow {
+    display: grid;
+    grid-template-columns: 1fr max-content;
+    gap: 12px;
+    align-items: center;
+    margin-bottom: 14px;
+    padding: 6px;
+    border-radius: 999px;
+    border: 1px solid #EFEFEF;
+    margin-bottom: 12px;
+  }
+  .wishlist__modals-share-content .wishlist-share-linkrow .wishlist-share-input {
+    width: 100%;
+    padding: 0px 16px;
+    font-size: 14px;
+    font-weight: 400;
+    color: #070707;
+    border: none;
+    box-shadow: none;
+  }
+  .wishlist__modals-share-content .wishlist-share-linkrow button {
+    border: 1px solid #D6D6D6;
+    border-radius: 32px;
+    height: auto;
+    padding: 18px;
+    font-size: 12px;
+    font-weight: 500;
+    line-height: 1;
+    color: #434343;
+  }
+  .wishlist__modals-share-content .wishlist-share-social {
+    display: flex;
+    gap: 6px;
+    margin-bottom: 32px;
+  }
+  .wishlist__modals-share-content .wishlist-share-social button {
+    width: 34px;
+    height: 34px;
+    border: none;
+    padding: 0;
+    background: none;
+  }
+  .wishlist__modals-share-content .wishlist-share-actions {
+    display: flex;
+    gap: 6px;
+  }
+  .wishlist__modals-share-content .wishlist-edit-btn {
+    border: 1px solid #D6D6D6;
+    border-radius: 30px;
+    padding: 16px 38px;
+    font-size: 12px;
+    font-weight: 500;
+    line-height: 1;
+    color: #434343;
+  }
+  .wishlist__modals-share-content .wishlist-view-btn {
+    border: 1px solid #070707;
+    background: #070707;
+    border-radius: 30px;
+    padding: 16px 38px;
+    font-size: 12px;
+    font-weight: 500;
+    line-height: 1;
+    color: #FFFFFF;
+  }
+
+  .wishlist__modals-choose-content {
+    position: relative;
+    width: 100%;
+    max-width: 440px;
+    max-height: 80%;
+    overflow-y: auto;
+    scrollbar-width: thin;
+    padding: 48px 56px;
+    background: #fff;
+    border-radius: 13px;
+  }
+  .wishlist__modals-choose-content h2 {
+    font-size: 28px;
+    letter-spacing: -.5px;
+    font-weight: 500;
+    color: #070707;
+    margin: 0;
+    margin-bottom: 38px;
+  }
+  .wishlist__modals-choose-content .wishlist-choose-item {
+    display: flex;
+    border: 1px solid #E3E3E3;
+    background: #FAFAFA;
+    border-radius: 12px;
+    padding: 14px; 12px;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 8px;
+    cursor: pointer;
+  }
+  .wishlist__modals-choose-content .wishlist-choose-item img {
+    border-radius: 50%;
+    width: 60px;
+    height: 60px;
+  }
+  .wishlist__modals-choose-content .wishlist-item-info h3 {
+    font-size: 15px;
+    font-weight: 500;
+    color: #101010;
+    margin: 0;
+    margin-bottom: 10px;
+  }
+  .wishlist__modals-choose-content .wishlist-item-info .wishlist-quantity {
+    border: .5px solid #E7E7E7;
+    border-radius: 20px;
+    padding: 4px 7px;
+    color: #9F9F9F;
+    font-size: 8px;
+    font-weight: 500;
+  }
+  .wishlist__modals-choose-content .wishlist-item-info .wishlist-badge {
+    border-radius: 20px;
+    padding: 4px 7px;
+    color: #05A03E;
+    font-size: 8px;
+    font-weight: 500;
+    background: #CFF8DE;
+    margin-left: 3px;
+  }
+  {% comment %} .wishlist__modals-choose-content .wishlist-choose-item input {
+    margin-left: auto;
+    width: 22px;
+    height: 22px;
+  } {% endcomment %}
+  
+  .wishlist__modals-choose-content .wishlist-choose-item input {
+    margin-left: auto;
+    width: 22px;
+    height: 22px;
+    -webkit-appearance: none;
+    appearance: none;
+    border: 2px solid #E5E5E5; /* radio border color */
+    border-radius: 50%;
+    display: inline-grid;
+    place-content: center;
+    background-color: transparent;
+    cursor: pointer;
+  }
+  /* inner dot (shown when checked) */
+  .wishlist__modals-choose-content .wishlist-choose-item input::before {
+    content: "";
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    background: #070707; /* selected dot color */
+    transform: scale(0);
+    transition: transform 0.12s ease-in-out;
+  }
+  .wishlist__modals-choose-content .wishlist-choose-item input:checked::before {
+    transform: scale(1);
+  }
+  /* ensure border color remains as requested on active/focus/checked */
+  .wishlist__modals-choose-content .wishlist-choose-item input:checked,
+  .wishlist__modals-choose-content .wishlist-choose-item input:active,
+  .wishlist__modals-choose-content .wishlist-choose-item input:focus {
+    border-color: #E5E5E5;
+    outline: none;
+  }
+  .wishlist__modals-choose-content .wishlist-actions {
+    display: flex;
+    gap: 8px;
+  }
+  .wishlist__modals-choose-content .wishlist-cancel-btn {
+    width: -webkit-fill-available;
+    border: 1px solid #070707;
+    border-radius: 30px;
+    padding: 16px 38px;
+    font-size: 12px;
+    font-weight: 500;
+    line-height: 1;
+    color: #434343;
+  }
+  .wishlist__modals-choose-content .wishlist-pdp-add-btn {
+    width: -webkit-fill-available;
+    border: 1px solid #070707;
+    background: #070707;
+    border-radius: 30px;
+    padding: 16px 38px;
+    font-size: 12px;
+    font-weight: 500;
+    line-height: 1;
+    color: #FFFFFF;
+  }
+
+  .wishlist__modals-choose-content .wishlist-add-content {
+    display: flex;
+    width: 100%;
+    flex-direction: column;
+    align-items: center;
+    padding: 45px 8px;
+    border: 1px dashed #BFBFBF;
+    background: #FCFCFC;
+    border-radius: 14px;
+    margin: 16px 0 38px;
+    cursor: pointer;
+  }
+  .wishlist__modals-choose-content .wishlist-add-content img {
+    width: 24px;
+    height: 24px;
+    margin-bottom: 12px;
+  }
+  .wishlist__modals-choose-content .wishlist-add-content h4 {
+    font-size: 14px;
+    font-weight: 500;
+    color: #3D3D3D;
+    margin: 0;
+    margin-bottom: 8px;
+  }
+  .wishlist__modals-choose-content .wishlist-add-content p {
+    font-size: 12px;
+    font-weight: 400;
+    color: #B8B8B8;
+    margin: 0;
+  }
+  
+  .wishlist__modals-edit-content {
+    position: relative;
+    width: 100%;
+    max-width: 900px;
+    max-height: 90%;
+    padding: 48px 56px;
+    background: #fff;
+    border-radius: 13px;
+    overflow-y: scroll;
+    scrollbar-width: thin;
+  }
+  .wishlist__modals-edit-content h2 {
+    font-size: 28px;
+    letter-spacing: -.5px;
+    font-weight: 500;
+    color: #070707;
+    margin: 0;
+    margin-bottom: 38px;
+  }
+  .wishlist__modals-edit-content .wishlist-edit-form {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 64px;
+  }
+  .wishlist__modals-edit-content .wishlist-info label {
+    font-size: 16px;
+    font-weight: 500;
+    color: #101010;
+    margin: 0;
+    margin-bottom: 8px;
+  }
+  .wishlist__modals-edit-content .wishlist-info input[type="text"],
+  .wishlist__modals-edit-content .wishlist-info input[type="date"],
+  .wishlist__modals-edit-content .wishlist-info textarea {
+    font-size: 14px;
+    font-weight: 400;
+    color: #4C4C4C;
+    margin: 0;
+    margin-bottom: 16px;
+    padding: 16px 16px;
+    border: 1px solid #EFEFEF;
+    border-radius: 12px;
+  }
+  .wishlist__modals-edit-content .wishlist-info input[type="text"],
+  .wishlist__modals-edit-content .wishlist-info input[type="date"],
+  .wishlist__modals-edit-content .wishlist-info textarea {
+    width: 100%;
+  }
+  .wishlist__modals-edit-content .wishlist-info p {
+    font-size: 14px;
+    font-weight: 400;
+    color: #6F6F6F;
+  }
+  .wishlist__modals-edit-content .wishlist-info .checkbox-container {
+    display: flex;
+    align-items: flex-start;
+    justify-content: flex-start;
+    gap: 8px;
+  }
+  .wishlist__modals-edit-content .wishlist-info .checkbox-container input[type="checkbox"] {
+    margin-top: 3px;
+  }
+  .wishlist__modals-edit-content .wishlist-info .checkbox-container label {
+    font-size: 14px;
+  }
+  .wishlist__modals-edit-content .wishlist-info .checkbox-container span {
+    display: block;
+    font-size: 10px;
+    color: #B8B8B8;
+  }
+
+  
+  .wishlist__modals-edit-content .accordion {
+    background: #FFFFFF;
+    border: 1px solid #E3E3E3;
+    border-radius: 12px;
+    padding: 14px 12px;
+    margin-bottom: 10px;
+    overflow: hidden;
+    transition: background 0.3s ease;
+  }
+
+  .wishlist__modals-edit-content .wishlist-shipping .accordion.active {
+    background: #FAFAFA;
+    {% comment %} box-shadow: 0 0 10px rgba(0,0,0,0.1); {% endcomment %}
+  }
+
+  .wishlist__modals-edit-content .wishlist-shipping .accordion-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    cursor: pointer;
+    padding: 0;
+  }
+  .wishlist__modals-edit-content .wishlist-shipping .accordion-header label {
+    font-size: 14px;
+    font-weight: 400;
+    color: #101010;
+    margin: 0;
+  }
+
+  .wishlist__modals-edit-content .wishlist-shipping .accordion-header input[type="radio"] {
+    accent-color: black;
+    transform: scale(1.2);
+  }
+
+  .wishlist__modals-edit-content .wishlist-shipping .accordion-content {
+    max-height: 0;
+    overflow: hidden;
+    {% comment %} transition: max-height 0.4s ease, padding 0.3s ease; {% endcomment %}
+    padding: 0 20px;
+  }
+
+  .wishlist__modals-edit-content .wishlist-shipping .accordion-content.open {
+    padding: 18px 0 6px;
+    max-height: 500px; /* enough for content */
+  }
+
+  .wishlist__modals-edit-content .wishlist-shipping .address-input {
+    width: 100%;
+    padding: 10px 16px;
+    background: transparent;
+    color: #BDBDBD;
+    margin-bottom: 5px;
+    font-size: 14px;
+    border: 1px solid #EFEFEF;
+    border-radius: 12px;
+  }
+
+  .wishlist__modals-edit-content .wishlist-shipping .ship-text {
+    font-size: 12px;
+    color: #676767;
+    margin-bottom: 0;
+    {% comment %} line-height: 1.4; {% endcomment %}
+  }
+  .wishlist__modals-edit-content .wishlist-shipping .ash-addr {
+    width: 70%;
+    font-size: 14px;
+    color: #3B3B3B;
+    margin: 0;
+    margin-bottom: 18px;
+    {% comment %} line-height: 1.4; {% endcomment %}
+  }
+  .wishlist__modals-edit-content .wishlist-shipping .del-address {
+    font-size: 14px;
+    font-weight: 400;
+    color: #6F6F6F;
+    margin-bottom: 14px;
+  }
+
+  .wishlist__modals-edit-content .wishlist-shipping .notice {
+    font-size: 12px;
+    color: #F50000;
+    font-size: 500;
+    margin: 10px 0;
+  }
+  
+  .wishlist__modals-edit-content .wishlist-shipping .consent-container {
+    margin: 28px 0 20px;
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+  }
+  .wishlist__modals-edit-content .wishlist-shipping .consent-container input[type="radio"] {
+    accent-color: black;
+    transform: scale(1.2);
+    margin-top: 3px;
+  }
+  .wishlist__modals-edit-content .wishlist-shipping .consent-container label {
+    font-size: 14px;
+  }
+  .wishlist__modals-edit-content .wishlist-shipping button {
+    font-size: 12px;
+    font-weight: 500;
+    color: #434343;
+    border: 1px solid #434343;
+    padding: 15px 30px;
+    border-radius: 30px;
+  }
+  
+  .wishlist__modals-products-content {
+    position: relative;
+    width: 100%;
+    max-width: 1200px;
+    height: 90%;
+    padding: 48px 56px;
+    background: #fff;
+    border-radius: 13px;
+    overflow-y: scroll;
+    scrollbar-width: thin;
+  }
+
+  .wishlist__modals-products-content .wishlist-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 24px;
+    margin-bottom: 24px;
+  }
+    
+  .wishlist__modals-products-content .wishlist-search {
+    border: 1px solid #F0F0F0;
+    background: #FCFCFC;
+    padding: 15px;
+    border-radius: 74px;
+    max-width: 300px;
+    width: 100%;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    cursor: text;
+  }
+  .wishlist__modals-products-content .wishlist-search input {
+    font-size: 12px;
+    color: #A3A3A3;
+    font-weight: 400;
+    padding: 0;
+    background: transparent;
+    border: none;
+    box-shadow: none;
+  }
+  .wishlist__modals-products-content .wishlist-search input:not(:placeholder-shown) {
+    color: #070707;
+    font-size: 16px;
+    font-weight: 400;
+  }
+    
+  .wishlist__modals-products-content .wishlist-filter-btns {
+    display: flex;
+    gap: 8px;
+  }
+  .wishlist__modals-products-content .wishlist-filter-btns .wishlist-action-btn {
+    color: #070707;
+    font-size: 14px;
+    font-weight: 400;
+    padding: 8px 16px;
+    border: none;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+</style>
+
+<div id="wishlist__modal" class="wishlist__modals-container">
+    {% comment %} <div class="wishlist__modals-choose-content">
+      <h2>Add to Wishlist</h2>
+      <div class="wishlist-choose-item">
+        <img 
+          src="{{ 'Banners.png' | asset_url }}" 
+          alt="avatar" 
+          width="44"
+          height="44"
+        />
+        <div class="wishlist-item-info">
+          <h3>My Birthday Wishlist</h3>
+          <span class="wishlist-quantity">12 items</span>
+          <span class="wishlist-badge">Public</span>
+        </div>
+        <input type="radio" name="wishlist-select" value="birthday-wishlist" />
+      </div>
+
+      <div class="wishlist-add-content">
+        {{ 'icon-plus.svg' | inline_asset_content }}
+        <h4>Create Wishlist</h4>
+        <p>Start a new wishlist for this item</p>
+      </div>
+
+      <div class="wishlist-actions">
+        <button class="wishlist-cancel-btn">Cancel</button>
+        <button class="wishlist-add-btn">Add to Wishlist</button>
+      </div>
+    </div> {% endcomment %}
+
+    {% comment %} <div class="wishlist__modals-create-content">
+      <img 
+        src="{{ 'Banners.png' | asset_url }}" 
+        alt="Wishlist Icon" 
+        width="116"
+        height="120"
+      />
+      <h2>Create Wishlist</h2>
+      <p>Create and share your dream list of gifts with friends and loved ones.</p>
+      <form id="wishlist-create-form">
+        <input 
+          type="text" 
+          id="collection-title" 
+          name="collection-title"
+          placeholder="Enter Wishlist Title*"
+          required 
+        />
+        <button type="submit">Create</button>
+      </form>
+    </div> {% endcomment %}
+    
+    {% comment %} <div class="wishlist__modals-created-content">
+      <img 
+        src="{{ 'confetti.png' | asset_url }}" 
+        class="wishlist-congrats-img"
+        alt="Congrats" 
+        width="63"
+        height="63"
+      />
+      <h2>Item has been added to your Wishlist!</h2>
+      <img 
+        src="{{ 'Banners.png' | asset_url }}" 
+        class="wishlist-created-img"
+        alt="Wishlist Icon" 
+        width="186"
+        height="194"
+      />
+    </div> {% endcomment %}
+
+    {% comment %} <div class="wishlist__modals-signup-content">
+      <p>Almost there! 😉</p>
+      <h2>Sign up to add items to your Wishlist.</h2>
+      <img 
+        src="{{ 'Banners.png' | asset_url }}" 
+        class="wishlist-signup-img"
+        alt="Wishlist Icon" 
+        width="116"
+        height="120"
+      />
+      <a href="/account/register">Sign Up</a>
+    </div> {% endcomment %}
+    
+    {% comment %} <div class="wishlist__modals-share-content">
+        <h2>Your Wishlist is All Set<br>to Share!</h2>
+
+        <div class="wishlist-share-linkrow">
+          <input class="wishlist-share-input" type="text" value="https://ashluxury.com/wishlist/share_3342" readonly>
+          <button type="button">Copy Link</button>
+        </div>
+
+        <div class="wishlist-share-social">
+          <button
+            type="button"
+          >
+            <img 
+              src="{{ 'share-facebook.png' | asset_url }}"
+              alt="facebook" 
+              width="34"
+              height="34"
+            />
+          </button>
+
+          <button
+            type="button"
+          >
+            <img 
+              src="{{ 'share-snapchat.png' | asset_url }}"
+              alt="snapchat" 
+              width="34"
+              height="34"
+            />
+          </button>
+
+          <button
+            type="button"
+          >
+            <img 
+              src="{{ 'share-whatsapp.png' | asset_url }}"
+              alt="whatsapp" 
+              width="34"
+              height="34"
+            />
+          </button>
+
+          <button
+            type="button"
+          >
+            <img 
+              src="{{ 'share-instagram.png' | asset_url }}"
+              alt="instagram" 
+              width="34"
+              height="34"
+            />
+          </button>
+
+          <button
+            type="button"
+          >
+            <img 
+              src="{{ 'share-tiktok.png' | asset_url }}"
+              alt="tiktok" 
+              width="34"
+              height="34"
+            />
+          </button>
+        </div>
+
+        <div class="wishlist-share-actions">
+          <button class="wishlist-edit-btn">Edit Wishlist</button>
+          <a class="wishlist-view-btn" href="/wishlist/share_3342">View Public Wishlist</a>
+        </div>
+    </div> {% endcomment %}
+</div>
+
+
+
+          

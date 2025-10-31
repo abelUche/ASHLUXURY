@@ -1,0 +1,895 @@
+{% comment %}
+  Customizable Mid Banner for Shopify - Updated Liquid Template
+  - Side-by-side banners with spacing control
+  - Button style options (filled/border)
+  - Content positioning options
+  - Mobile responsive stacking
+  - No hover effects
+{% endcomment %}
+
+<!-- Link external CSS file -->
+{{ 'mid-banner.css' | asset_url | stylesheet_tag }}
+
+<!-- Link external JavaScript file -->
+{{ 'mid-banner.js' | asset_url | script_tag }}
+
+<div class="mid-banner-wrapper">
+  <div class="mid-banner-container" data-layout="{{ section.settings.banner_layout }}">
+    
+    <!-- Top/First Section (always shows) -->
+    <div class="mid-banner-section top-section" 
+         data-bg-type="{{ section.settings.top_bg_type }}"
+         {% if section.settings.top_bg_type == 'image' and section.settings.top_bg_image %}
+         style="background-image: url('{{ settings.speedsize_url_pfx_https -}}{{ section.settings.top_bg_image | img_url: '1600x' }}');"
+         {% else %}
+         style="background-color: {{ section.settings.top_bg_color | default: '#f8f9fa' }};"
+         {% endif %}>
+      
+      {% if section.settings.enable_overlay %}
+      <div class="mid-banner-overlay" 
+           style="background-color: {{ section.settings.overlay_color | color_modify: 'alpha', section.settings.overlay_opacity | divided_by: 100.0 }};"></div>
+      {% endif %}
+      
+      <div class="mid-banner-content" data-position="{{ section.settings.top_content_position | default: 'center' }}">
+        {% if section.settings.top_headline != blank %}
+        <h2 class="mid-banner-headline">{{ section.settings.top_headline }}</h2>
+        {% endif %}
+        
+        {% if section.settings.top_subtext != blank %}
+        <p class="mid-banner-subtext">{{ section.settings.top_subtext }}</p>
+        {% endif %}
+        
+        <div class="mid-banner-buttons">
+          {% if section.settings.top_button1_text != blank %}
+          <a href="{{ section.settings.top_button1_link | default: '#' }}" 
+             class="mid-banner-button {{ section.settings.button_style }} primary"
+             data-button-type="primary">
+            {{ section.settings.top_button1_text }}
+          </a>
+          {% endif %}
+          
+          {% if section.settings.top_button2_text != blank %}
+          <a href="{{ section.settings.top_button2_link | default: '#' }}" 
+             class="mid-banner-button {{ section.settings.button_style }} secondary"
+             data-button-type="secondary">
+            {{ section.settings.top_button2_text }}
+          </a>
+          {% endif %}
+          
+          {% if section.settings.top_button3_text != blank %}
+          <a href="{{ section.settings.top_button3_link | default: '#' }}" 
+             class="mid-banner-button {{ section.settings.button_style }} tertiary"
+             data-button-type="tertiary">
+            {{ section.settings.top_button3_text }}
+          </a>
+          {% endif %}
+          
+          {% if section.settings.top_button4_text != blank %}
+          <a href="{{ section.settings.top_button4_link | default: '#' }}" 
+             class="mid-banner-button {{ section.settings.button_style }} quaternary"
+             data-button-type="quaternary">
+            {{ section.settings.top_button4_text }}
+          </a>
+          {% endif %}
+        </div>
+      </div>
+    </div>
+    
+    <!-- Bottom/Second Section (shows when split layout is enabled) -->
+    {% if section.settings.banner_layout == 'split' %}
+    <div class="mid-banner-section bottom-section" 
+         data-bg-type="{{ section.settings.bottom_bg_type }}"
+         {% if section.settings.bottom_bg_type == 'image' and section.settings.bottom_bg_image %}
+         style="background-image: url('{{ settings.speedsize_url_pfx_https -}}{{ section.settings.bottom_bg_image | img_url: '1600x' }}');"
+         {% else %}
+         style="background-color: {{ section.settings.bottom_bg_color | default: '#e9ecef' }};"
+         {% endif %}>
+      
+      {% if section.settings.enable_overlay %}
+      <div class="mid-banner-overlay" 
+           style="background-color: {{ section.settings.overlay_color | color_modify: 'alpha', section.settings.overlay_opacity | divided_by: 100.0 }};"></div>
+      {% endif %}
+      
+      <div class="mid-banner-content" data-position="{{ section.settings.bottom_content_position | default: 'center' }}">
+        {% if section.settings.bottom_headline != blank %}
+        <h2 class="mid-banner-headline">{{ section.settings.bottom_headline }}</h2>
+        {% endif %}
+        
+        {% if section.settings.bottom_subtext != blank %}
+        <p class="mid-banner-subtext">{{ section.settings.bottom_subtext }}</p>
+        {% endif %}
+        
+        <div class="mid-banner-buttons">
+          {% if section.settings.bottom_button1_text != blank %}
+          <a href="{{ section.settings.bottom_button1_link | default: '#' }}" 
+             class="mid-banner-button {{ section.settings.button_style }} primary"
+             data-button-type="primary">
+            {{ section.settings.bottom_button1_text }}
+          </a>
+          {% endif %}
+          
+          {% if section.settings.bottom_button2_text != blank %}
+          <a href="{{ section.settings.bottom_button2_link | default: '#' }}" 
+             class="mid-banner-button {{ section.settings.button_style }} secondary"
+             data-button-type="secondary">
+            {{ section.settings.bottom_button2_text }}
+          </a>
+          {% endif %}
+          
+          {% if section.settings.bottom_button3_text != blank %}
+          <a href="{{ section.settings.bottom_button3_link | default: '#' }}" 
+             class="mid-banner-button {{ section.settings.button_style }} tertiary"
+             data-button-type="tertiary">
+            {{ section.settings.bottom_button3_text }}
+          </a>
+          {% endif %}
+          
+          {% if section.settings.bottom_button4_text != blank %}
+          <a href="{{ section.settings.bottom_button4_link | default: '#' }}" 
+             class="mid-banner-button {{ section.settings.button_style }} quaternary"
+             data-button-type="quaternary">
+            {{ section.settings.bottom_button4_text }}
+          </a>
+          {% endif %}
+        </div>
+      </div>
+    </div>
+    {% endif %}
+    
+  </div>
+</div>
+
+<!-- Include CSS Variables for Dynamic Styling -->
+<style>
+  :root {
+    --mid-banner-height: {{ section.settings.banner_height }}px;
+    --mid-banner-section-height: {{ section.settings.section_height }}px;
+    --mid-banner-border-radius: {{ section.settings.border_radius }}px;
+    --mid-banner-text-color: {{ section.settings.text_color | default: '#000000' }};
+    --mid-banner-subtext-color: {{ section.settings.subtext_color | default: '#666666' }};
+    --mid-banner-headline-size: {{ section.settings.headline_size | default: 36 }}px;
+    --mid-banner-subtext-size: {{ section.settings.subtext_size | default: 16 }}px;
+    --mid-banner-headline-weight: {{ section.settings.headline_weight | default: '600' }};
+    --mid-banner-headline-spacing: {{ section.settings.headline_spacing | default: 15 }}px;
+    --mid-banner-mobile-headline-spacing: {{ section.settings.mobile_headline_spacing | default: 15 }}px;
+    
+    /* Button Variables */
+    --mid-banner-button-bg: {{ section.settings.button_bg_color | default: '#000000' }};
+    --mid-banner-button-text: {{ section.settings.button_text_color | default: '#ffffff' }};
+    --mid-banner-button-size: {{ section.settings.button_text_size | default: 14 }}px;
+    --mid-banner-button-weight: {{ section.settings.button_font_weight | default: '500' }};
+    --mid-banner-button-padding-v: {{ section.settings.button_padding_vertical | default: 12 }}px;
+    --mid-banner-button-padding-h: {{ section.settings.button_padding_horizontal | default: 24 }}px;
+    --mid-banner-button-radius: {{ section.settings.button_border_radius | default: 4 }}px;
+    --mid-banner-button-border-width: {{ section.settings.button_border_width | default: 1 }}px;
+    --mid-banner-button-border-color: {{ section.settings.button_border_color | default: 'transparent' }};
+    
+    /* Secondary Button Variables */
+    --mid-banner-secondary-bg: {{ section.settings.secondary_button_bg | default: 'transparent' }};
+    --mid-banner-secondary-text: {{ section.settings.secondary_button_text | default: '#000000' }};
+    --mid-banner-secondary-border: {{ section.settings.secondary_button_border | default: '#000000' }};
+    
+    /* Tertiary Button Variables */
+    --mid-banner-tertiary-bg: {{ section.settings.tertiary_button_bg | default: '#6c757d' }};
+    --mid-banner-tertiary-text: {{ section.settings.tertiary_button_text | default: '#ffffff' }};
+    
+    /* Quaternary Button Variables */
+    --mid-banner-quaternary-bg: {{ section.settings.quaternary_button_bg | default: '#28a745' }};
+    --mid-banner-quaternary-text: {{ section.settings.quaternary_button_text | default: '#ffffff' }};
+    
+    /* Mobile Variables */
+    --mid-banner-mobile-section-height: {{ section.settings.mobile_section_height | default: 350 }}px;
+    --mid-banner-mobile-headline-size: {{ section.settings.mobile_headline_size | default: 28 }}px;
+    --mid-banner-mobile-subtext-size: {{ section.settings.mobile_subtext_size | default: 14 }}px;
+    --mid-banner-mobile-button-size: {{ section.settings.mobile_button_size | default: 13 }}px;
+    --mid-banner-mobile-button-padding: {{ section.settings.mobile_button_padding | default: 12 }}px;
+    
+    /* Banner spacing */
+    --mid-banner-gap: {{ section.settings.banner_gap | default: 20 }}px;
+    --mid-banner-mobile-gap: {{ section.settings.mobile_banner_gap | default: 15 }}px;
+    --mid-banner-shadow: {{ section.settings.enable_shadow | default: false | ternary: '0 8px 32px rgba(0,0,0,0.1)', 'none' }};
+    --mid-banner-text-shadow: {{ section.settings.enable_text_shadow | default: false | ternary: '0 2px 4px rgba(0,0,0,0.3)', 'none' }};
+    --mid-banner-subtext-shadow: {{ section.settings.enable_text_shadow | default: false | ternary: '0 1px 2px rgba(0,0,0,0.2)', 'none' }};
+    --mid-banner-hover-enabled: {{ section.settings.enable_hover_effect | default: true | ternary: '1', '0' }};
+  }
+</style>
+
+<!-- Include CSS Variables for Dynamic Styling -->
+<style>
+  :root {
+    --mid-banner-height: {{ section.settings.banner_height }}px;
+    --mid-banner-section-height: {{ section.settings.section_height }}px;
+    --mid-banner-border-radius: {{ section.settings.border_radius }}px;
+    --mid-banner-text-color: {{ section.settings.text_color | default: '#000000' }};
+    --mid-banner-subtext-color: {{ section.settings.subtext_color | default: '#666666' }};
+    --mid-banner-headline-size: {{ section.settings.headline_size }}px;
+    --mid-banner-subtext-size: {{ section.settings.subtext_size }}px;
+    --mid-banner-headline-weight: {{ section.settings.headline_weight | default: '600' }};
+    
+    /* Button Variables */
+    --mid-banner-button-bg: {{ section.settings.button_bg_color | default: '#000000' }};
+    --mid-banner-button-text: {{ section.settings.button_text_color | default: '#ffffff' }};
+    --mid-banner-button-hover-bg: {{ section.settings.button_hover_bg | default: '#333333' }};
+    --mid-banner-button-hover-text: {{ section.settings.button_hover_text | default: '#ffffff' }};
+    --mid-banner-button-size: {{ section.settings.button_text_size }}px;
+    --mid-banner-button-weight: {{ section.settings.button_font_weight | default: '500' }};
+    --mid-banner-button-padding-v: {{ section.settings.button_padding_vertical }}px;
+    --mid-banner-button-padding-h: {{ section.settings.button_padding_horizontal }}px;
+    --mid-banner-button-radius: {{ section.settings.button_border_radius }}px;
+    --mid-banner-button-border-width: {{ section.settings.button_border_width }}px;
+    --mid-banner-button-border-color: {{ section.settings.button_border_color | default: 'transparent' }};
+    
+    /* Secondary Button Variables */
+    --mid-banner-secondary-bg: {{ section.settings.secondary_button_bg | default: 'transparent' }};
+    --mid-banner-secondary-text: {{ section.settings.secondary_button_text | default: '#000000' }};
+    --mid-banner-secondary-border: {{ section.settings.secondary_button_border | default: '#000000' }};
+    --mid-banner-secondary-hover-bg: {{ section.settings.secondary_button_hover_bg | default: '#000000' }};
+    --mid-banner-secondary-hover-text: {{ section.settings.secondary_button_hover_text | default: '#ffffff' }};
+    
+    /* Tertiary Button Variables */
+    --mid-banner-tertiary-bg: {{ section.settings.tertiary_button_bg | default: '#6c757d' }};
+    --mid-banner-tertiary-text: {{ section.settings.tertiary_button_text | default: '#ffffff' }};
+    --mid-banner-tertiary-hover-bg: {{ section.settings.tertiary_button_hover_bg | default: '#495057' }};
+    --mid-banner-tertiary-hover-text: {{ section.settings.tertiary_button_hover_text | default: '#ffffff' }};
+    
+    /* Mobile Variables */
+    --mid-banner-mobile-section-height: {{ section.settings.mobile_section_height }}px;
+    --mid-banner-mobile-headline-size: {{ section.settings.mobile_headline_size }}px;
+    --mid-banner-mobile-subtext-size: {{ section.settings.mobile_subtext_size }}px;
+    --mid-banner-mobile-button-size: {{ section.settings.mobile_button_size }}px;
+    --mid-banner-mobile-button-padding: {{ section.settings.mobile_button_padding }}px;
+    
+    /* Feature Flags */
+    --mid-banner-shadow: {{ section.settings.enable_shadow | default: false | ternary: '0 8px 32px rgba(0,0,0,0.1)', 'none' }};
+    --mid-banner-text-shadow: {{ section.settings.enable_text_shadow | default: false | ternary: '0 2px 4px rgba(0,0,0,0.3)', 'none' }};
+    --mid-banner-subtext-shadow: {{ section.settings.enable_text_shadow | default: false | ternary: '0 1px 2px rgba(0,0,0,0.2)', 'none' }};
+    --mid-banner-hover-enabled: {{ section.settings.enable_hover_effect | default: true | ternary: '1', '0' }};
+  }
+</style>
+
+{% schema %}
+{
+  "name": "Customizable Mid Banner",
+  "settings": [
+    {
+      "type": "header",
+      "content": "Layout Settings"
+    },
+    {
+      "type": "select",
+      "id": "banner_layout",
+      "label": "Banner Layout",
+      "options": [
+        {
+          "value": "single",
+          "label": "Single Banner"
+        },
+        {
+          "value": "split",
+          "label": "Split Horizontal Banners"
+        }
+      ],
+      "default": "split"
+    },
+    {
+      "type": "range",
+      "id": "banner_height",
+      "min": 200,
+      "max": 800,
+      "step": 25,
+      "unit": "px",
+      "label": "Banner Height",
+      "default": 500
+    },
+    {
+      "type": "range",
+      "id": "section_height",
+      "min": 200,
+      "max": 600,
+      "step": 25,
+      "unit": "px",
+      "label": "Individual Section Height",
+      "default": 300
+    },
+    {
+      "type": "range",
+      "id": "border_radius",
+      "min": 0,
+      "max": 30,
+      "step": 2,
+      "unit": "px",
+      "label": "Border Radius",
+      "default": 8
+    },
+    {
+      "type": "range",
+      "id": "banner_gap",
+      "min": 0,
+      "max": 50,
+      "step": 5,
+      "unit": "px",
+      "label": "Space Between Banners",
+      "default": 20,
+      "info": "Gap between left and right banners when split layout is enabled"
+    },
+    {
+      "type": "checkbox",
+      "id": "enable_shadow",
+      "label": "Enable Drop Shadow",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "enable_hover_effect",
+      "label": "Enable Hover Effects",
+      "default": true
+    },
+    {
+      "type": "header",
+      "content": "Top Section Background"
+    },
+    {
+      "type": "select",
+      "id": "top_bg_type",
+      "label": "Background Type",
+      "options": [
+        {
+          "value": "color",
+          "label": "Solid Color"
+        },
+        {
+          "value": "image",
+          "label": "Background Image"
+        }
+      ],
+      "default": "color"
+    },
+    {
+      "type": "color",
+      "id": "top_bg_color",
+      "label": "Top Background Color",
+      "default": "#f8f9fa"
+    },
+    {
+      "type": "image_picker",
+      "id": "top_bg_image",
+      "label": "Top Background Image"
+    },
+    {
+      "type": "header",
+      "content": "Bottom Section Background"
+    },
+    {
+      "type": "select",
+      "id": "bottom_bg_type",
+      "label": "Background Type",
+      "options": [
+        {
+          "value": "color",
+          "label": "Solid Color"
+        },
+        {
+          "value": "image",
+          "label": "Background Image"
+        }
+      ],
+      "default": "color"
+    },
+    {
+      "type": "color",
+      "id": "bottom_bg_color",
+      "label": "Bottom Background Color",
+      "default": "#e9ecef"
+    },
+    {
+      "type": "image_picker",
+      "id": "bottom_bg_image",
+      "label": "Bottom Background Image"
+    },
+    {
+      "type": "header",
+      "content": "Overlay Settings"
+    },
+    {
+      "type": "checkbox",
+      "id": "enable_overlay",
+      "label": "Enable Background Overlay",
+      "default": false
+    },
+    {
+      "type": "color",
+      "id": "overlay_color",
+      "label": "Overlay Color",
+      "default": "#000000"
+    },
+    {
+      "type": "range",
+      "id": "overlay_opacity",
+      "min": 0,
+      "max": 80,
+      "step": 5,
+      "unit": "%",
+      "label": "Overlay Opacity",
+      "default": 30
+    },
+    {
+      "type": "header",
+      "content": "Top Section Content"
+    },
+    {
+      "type": "select",
+      "id": "top_content_position",
+      "label": "Top Content Position",
+      "options": [
+        {
+          "value": "top",
+          "label": "Top"
+        },
+        {
+          "value": "center",
+          "label": "Center"
+        },
+        {
+          "value": "bottom",
+          "label": "Bottom"
+        }
+      ],
+      "default": "center"
+    },
+    {
+      "type": "text",
+      "id": "top_headline",
+      "label": "Top Headline",
+      "default": "SUMMER COLLECTION"
+    },
+    {
+      "type": "textarea",
+      "id": "top_subtext",
+      "label": "Top Subtext",
+      "default": "Discover our latest summer styles with up to 50% off selected items"
+    },
+    {
+      "type": "text",
+      "id": "top_button1_text",
+      "label": "Button 1 Text",
+      "default": "SHOP NOW"
+    },
+    {
+      "type": "url",
+      "id": "top_button1_link",
+      "label": "Button 1 Link"
+    },
+    {
+      "type": "text",
+      "id": "top_button2_text",
+      "label": "Button 2 Text",
+      "default": "VIEW SALE"
+    },
+    {
+      "type": "url",
+      "id": "top_button2_link",
+      "label": "Button 2 Link"
+    },
+    {
+      "type": "text",
+      "id": "top_button3_text",
+      "label": "Button 3 Text",
+      "default": "LEARN MORE"
+    },
+    {
+      "type": "url",
+      "id": "top_button3_link",
+      "label": "Button 3 Link"
+    },
+    {
+      "type": "text",
+      "id": "top_button4_text",
+      "label": "Button 4 Text",
+      "default": "CONTACT US"
+    },
+    {
+      "type": "url",
+      "id": "top_button4_link",
+      "label": "Button 4 Link"
+    },
+    {
+      "type": "header",
+      "content": "Bottom Section Content"
+    },
+    {
+      "type": "select",
+      "id": "bottom_content_position",
+      "label": "Bottom Content Position",
+      "options": [
+        {
+          "value": "top",
+          "label": "Top"
+        },
+        {
+          "value": "center",
+          "label": "Center"
+        },
+        {
+          "value": "bottom",
+          "label": "Bottom"
+        }
+      ],
+      "default": "center"
+    },
+    {
+      "type": "text",
+      "id": "bottom_headline",
+      "label": "Bottom Headline",
+      "default": "NEW ARRIVALS"
+    },
+    {
+      "type": "textarea",
+      "id": "bottom_subtext",
+      "label": "Bottom Subtext",
+      "default": "Be the first to shop our newest products and exclusive designs"
+    },
+    {
+      "type": "text",
+      "id": "bottom_button1_text",
+      "label": "Button 1 Text",
+      "default": "EXPLORE"
+    },
+    {
+      "type": "url",
+      "id": "bottom_button1_link",
+      "label": "Button 1 Link"
+    },
+    {
+      "type": "text",
+      "id": "bottom_button2_text",
+      "label": "Button 2 Text",
+      "default": "COLLECTIONS"
+    },
+    {
+      "type": "url",
+      "id": "bottom_button2_link",
+      "label": "Button 2 Link"
+    },
+    {
+      "type": "text",
+      "id": "bottom_button3_text",
+      "label": "Button 3 Text",
+      "default": "LOOKBOOK"
+    },
+    {
+      "type": "url",
+      "id": "bottom_button3_link",
+      "label": "Button 3 Link"
+    },
+    {
+      "type": "text",
+      "id": "bottom_button4_text",
+      "label": "Button 4 Text",
+      "default": "NEWSLETTER"
+    },
+    {
+      "type": "url",
+      "id": "bottom_button4_link",
+      "label": "Button 4 Link"
+    },
+    {
+      "type": "header",
+      "content": "Typography Settings"
+    },
+    {
+      "type": "color",
+      "id": "text_color",
+      "label": "Headline Color",
+      "default": "#000000"
+    },
+    {
+      "type": "color",
+      "id": "subtext_color",
+      "label": "Subtext Color",
+      "default": "#666666"
+    },
+    {
+      "type": "range",
+      "id": "headline_size",
+      "min": 24,
+      "max": 72,
+      "step": 2,
+      "unit": "px",
+      "label": "Headline Size",
+      "default": 36
+    },
+    {
+      "type": "range",
+      "id": "subtext_size",
+      "min": 12,
+      "max": 24,
+      "step": 1,
+      "unit": "px",
+      "label": "Subtext Size",
+      "default": 16
+    },
+    {
+      "type": "select",
+      "id": "headline_weight",
+      "label": "Headline Font Weight",
+      "options": [
+        {
+          "value": "300",
+          "label": "Light"
+        },
+        {
+          "value": "400",
+          "label": "Normal"
+        },
+        {
+          "value": "500",
+          "label": "Medium"
+        },
+        {
+          "value": "600",
+          "label": "Semi Bold"
+        },
+        {
+          "value": "700",
+          "label": "Bold"
+        },
+        {
+          "value": "800",
+          "label": "Extra Bold"
+        }
+      ],
+      "default": "600"
+    },
+    {
+      "type": "checkbox",
+      "id": "enable_text_shadow",
+      "label": "Enable Text Shadow",
+      "default": false
+    },
+    {
+      "type": "range",
+      "id": "headline_spacing",
+      "min": 5,
+      "max": 50,
+      "step": 5,
+      "unit": "px",
+      "label": "Space Between Headline and Subtext",
+      "default": 15
+    },
+    {
+      "type": "header",
+      "content": "Button Styling"
+    },
+    {
+      "type": "select",
+      "id": "button_style",
+      "label": "Button Style",
+      "options": [
+        {
+          "value": "filled",
+          "label": "Filled"
+        },
+        {
+          "value": "border",
+          "label": "Border Only"
+        }
+      ],
+      "default": "border"
+    },
+    {
+      "type": "color",
+      "id": "button_bg_color",
+      "label": "Primary Button Background",
+      "default": "#000000"
+    },
+    {
+      "type": "color",
+      "id": "button_text_color",
+      "label": "Primary Button Text",
+      "default": "#ffffff"
+    },
+    {
+      "type": "color",
+      "id": "secondary_button_bg",
+      "label": "Secondary Button Background",
+      "default": "transparent"
+    },
+    {
+      "type": "color",
+      "id": "secondary_button_text",
+      "label": "Secondary Button Text",
+      "default": "#000000"
+    },
+    {
+      "type": "color",
+      "id": "secondary_button_border",
+      "label": "Secondary Button Border",
+      "default": "#000000"
+    },
+    {
+      "type": "color",
+      "id": "tertiary_button_bg",
+      "label": "Tertiary Button Background",
+      "default": "#6c757d"
+    },
+    {
+      "type": "color",
+      "id": "tertiary_button_text",
+      "label": "Tertiary Button Text",
+      "default": "#ffffff"
+    },
+    {
+      "type": "color",
+      "id": "quaternary_button_bg",
+      "label": "Quaternary Button Background",
+      "default": "#28a745"
+    },
+    {
+      "type": "color",
+      "id": "quaternary_button_text",
+      "label": "Quaternary Button Text",
+      "default": "#ffffff"
+    },
+    {
+      "type": "range",
+      "id": "button_text_size",
+      "min": 12,
+      "max": 20,
+      "step": 1,
+      "unit": "px",
+      "label": "Button Text Size",
+      "default": 14
+    },
+    {
+      "type": "select",
+      "id": "button_font_weight",
+      "label": "Button Font Weight",
+      "options": [
+        {
+          "value": "400",
+          "label": "Normal"
+        },
+        {
+          "value": "500",
+          "label": "Medium"
+        },
+        {
+          "value": "600",
+          "label": "Semi Bold"
+        },
+        {
+          "value": "700",
+          "label": "Bold"
+        }
+      ],
+      "default": "500"
+    },
+    {
+      "type": "range",
+      "id": "button_padding_vertical",
+      "min": 8,
+      "max": 24,
+      "step": 2,
+      "unit": "px",
+      "label": "Button Vertical Padding",
+      "default": 12
+    },
+    {
+      "type": "range",
+      "id": "button_padding_horizontal",
+      "min": 16,
+      "max": 48,
+      "step": 2,
+      "unit": "px",
+      "label": "Button Horizontal Padding",
+      "default": 24
+    },
+    {
+      "type": "range",
+      "id": "button_border_radius",
+      "min": 0,
+      "max": 30,
+      "step": 2,
+      "unit": "px",
+      "label": "Button Border Radius",
+      "default": 4
+    },
+    {
+      "type": "range",
+      "id": "button_border_width",
+      "min": 0,
+      "max": 4,
+      "step": 1,
+      "unit": "px",
+      "label": "Button Border Width",
+      "default": 1
+    },
+    {
+      "type": "color",
+      "id": "button_border_color",
+      "label": "Button Border Color",
+      "default": "transparent"
+    },
+    {
+      "type": "header",
+      "content": "Mobile Settings"
+    },
+    {
+      "type": "range",
+      "id": "mobile_banner_gap",
+      "min": 0,
+      "max": 30,
+      "step": 5,
+      "unit": "px",
+      "label": "Mobile Space Between Banners",
+      "default": 15
+    },
+    {
+      "type": "range",
+      "id": "mobile_section_height",
+      "min": 200,
+      "max": 450,
+      "step": 25,
+      "unit": "px",
+      "label": "Mobile Section Height",
+      "default": 350
+    },
+    {
+      "type": "range",
+      "id": "mobile_headline_size",
+      "min": 18,
+      "max": 40,
+      "step": 2,
+      "unit": "px",
+      "label": "Mobile Headline Size",
+      "default": 28
+    },
+    {
+      "type": "range",
+      "id": "mobile_subtext_size",
+      "min": 12,
+      "max": 18,
+      "step": 1,
+      "unit": "px",
+      "label": "Mobile Subtext Size",
+      "default": 14
+    },
+    {
+      "type": "range",
+      "id": "mobile_button_size",
+      "min": 12,
+      "max": 16,
+      "step": 1,
+      "unit": "px",
+      "label": "Mobile Button Text Size",
+      "default": 13
+    },
+    {
+      "type": "range",
+      "id": "mobile_button_padding",
+      "min": 8,
+      "max": 16,
+      "step": 1,
+      "unit": "px",
+      "label": "Mobile Button Padding",
+      "default": 12
+    },
+    {
+      "type": "range",
+      "id": "mobile_headline_spacing",
+      "min": 5,
+      "max": 40,
+      "step": 5,
+      "unit": "px",
+      "label": "Mobile Space Between Headline and Subtext",
+      "default": 15
+    }
+  ],
+  "presets": [
+    {
+      "name": "Customizable Mid Banner",
+      "category": "Promotional"
+    }
+  ]
+}
+{% endschema %}

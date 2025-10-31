@@ -1,0 +1,663 @@
+{
+  "sections": {
+    "main": {
+      "type": "main-page",
+      "disabled": true,
+      "settings": {
+        "enable_animation": true,
+        "content_width": "custom",
+        "custom_content_width": 700
+      }
+    },
+    "slideshow_43U8eR": {
+      "type": "slideshow",
+      "blocks": {
+        "slide_RJmY6M": {
+          "type": "slide",
+          "settings": {
+            "image": "shopify:\/\/shop_images\/Desktop_view_-_2024-12-06T164723.117.png",
+            "image_mobile": "shopify:\/\/shop_images\/Ashluxury_Mobile_71_2.png",
+            "focal_point": "image_presentation",
+            "mobile_focal_point": "image_presentation",
+            "media_link": "shopify:\/\/collections\/all-gifting",
+            "text_position": "flex-start_center",
+            "text_position_mobile": "flex-start_center",
+            "accent": "",
+            "title": "The Art of Giving",
+            "heading_tag": "h2",
+            "heading_font_class": "fs-heading-display-2",
+            "subheading": "Shop Curated Gifts for Everyone.",
+            "subheading_tag": "h3",
+            "subheading_font_class": "fs-heading-5-base",
+            "text": "",
+            "text_font_class": "fs-body-100",
+            "link_1": "shopify:\/\/collections\/all-gifting",
+            "link_text_1": "Shop Now",
+            "button_style_1": "btn--primary",
+            "link_2": "",
+            "link_text_2": "",
+            "button_style_2": "btn--primary",
+            "text_color": "#000000",
+            "button_background_color": "#ffffff",
+            "button_text_color": "#000000",
+            "color_overlay": "#000000",
+            "color_overlay_gradient": "",
+            "overlay_opacity": 7
+          }
+        }
+      },
+      "block_order": [
+        "slide_RJmY6M"
+      ],
+      "settings": {
+        "image_aspect": "custom",
+        "desktop_height": 75,
+        "mobile_height": 75,
+        "enable_autoplay": true,
+        "duration_autoplay": 6,
+        "navigation_alignment": "center",
+        "navigation_color_foreground": "#ffffff",
+        "navigation_color_background": "",
+        "navigation_background_opacity": 100,
+        "enable_animation": true,
+        "section_padding": "none"
+      }
+    },
+    "rich_text_fEyiAc": {
+      "type": "rich-text",
+      "blocks": {
+        "heading_tVC3q6": {
+          "type": "heading",
+          "settings": {
+            "title": "Gift Shop",
+            "heading_tag": "h2",
+            "heading_font_class": "fs-heading-2-base"
+          }
+        },
+        "text_fyjE3z": {
+          "type": "text",
+          "settings": {
+            "text": "<p>Need help picking the perfect gift for someone special—or even for yourself? We've curated a collection of handpicked styles to make your shopping easier. Explore our collections to find the ideal gift for every occasion and personality. Start shopping now and find the perfect match.<\/p><p><\/p>",
+            "text_font_class": "fs-body-100"
+          }
+        },
+        "button_4nLrKg": {
+          "type": "button",
+          "settings": {
+            "link": "shopify:\/\/collections\/all-gifting",
+            "link_text": "Shop All Gift",
+            "button_style": "btn--callout"
+          }
+        },
+        "spacer_gUx3Xh": {
+          "type": "spacer",
+          "settings": {
+            "space": 12
+          }
+        },
+        "border_LifTqD": {
+          "type": "border",
+          "settings": {}
+        }
+      },
+      "block_order": [
+        "heading_tVC3q6",
+        "text_fyjE3z",
+        "button_4nLrKg",
+        "spacer_gUx3Xh",
+        "border_LifTqD"
+      ],
+      "disabled": true,
+      "settings": {
+        "alignment": "center_center",
+        "enable_animation": true,
+        "divider_style": "none",
+        "section_padding": "section--vertical-padding-top-bottom",
+        "content_width": "custom",
+        "custom_content_width": 650
+      }
+    },
+    "countdown_bar_H8G8kq": {
+      "type": "countdown-bar",
+      "disabled": true,
+      "settings": {
+        "min_height": 300,
+        "min_height_mobile": 135,
+        "year": 2023,
+        "month": "january",
+        "day": "1",
+        "hour": "0",
+        "minute": "0",
+        "time_zone_selection": "shop",
+        "hide_timer_on_complete": true,
+        "timer_complete_message": "",
+        "heading": "",
+        "heading_tag": "h4",
+        "text": "",
+        "link": "",
+        "link_text": "Button",
+        "button_style": "btn--secondary",
+        "image": "shopify:\/\/shop_images\/Collection_image_9.png",
+        "mobile_image": "shopify:\/\/shop_images\/Collection_image_8.png",
+        "focal_point": "image_presentation",
+        "mobile_focal_point": "image_presentation",
+        "text_color": "#ffffff",
+        "button_background_color": "#ffffff",
+        "button_text_color": "#000000",
+        "background_color": "#c51c26",
+        "color_overlay": "#000000",
+        "color_overlay_gradient": "",
+        "overlay_opacity": 0,
+        "enable_animation": true,
+        "full_width": false,
+        "section_padding": "section--vertical-padding-top-bottom"
+      }
+    },
+    "rich_text_bEFT7L": {
+      "type": "rich-text",
+      "blocks": {
+        "heading_PeFCMk": {
+          "type": "heading",
+          "settings": {
+            "title": "Hearts and Hues",
+            "heading_tag": "h2",
+            "heading_font_class": "fs-heading-2-base"
+          }
+        },
+        "text_EqtdrJ": {
+          "type": "text",
+          "settings": {
+            "text": "<p>The perfect finishing touch to your Valentine's look. Elevate your outfit with accessories that add a pop of romance, from bold reds to soft blush tones. Because <strong>LOVE <\/strong>is in the details.<\/p>",
+            "text_font_class": "fs-body-200"
+          }
+        },
+        "button_LBJrcV": {
+          "type": "button",
+          "disabled": true,
+          "settings": {
+            "link": "shopify:\/\/collections\/hues-and-hearts",
+            "link_text": "Shop All Gift",
+            "button_style": "btn--callout"
+          }
+        },
+        "spacer_BqQtWz": {
+          "type": "spacer",
+          "settings": {
+            "space": 12
+          }
+        },
+        "border_mgKGcr": {
+          "type": "border",
+          "settings": {}
+        }
+      },
+      "block_order": [
+        "heading_PeFCMk",
+        "text_EqtdrJ",
+        "button_LBJrcV",
+        "spacer_BqQtWz",
+        "border_mgKGcr"
+      ],
+      "settings": {
+        "alignment": "center_center",
+        "enable_animation": true,
+        "divider_style": "none",
+        "section_padding": "section--vertical-padding-top-bottom",
+        "content_width": "custom",
+        "custom_content_width": 650
+      }
+    },
+    "featured_collection_slider_XfC6D7": {
+      "type": "featured-collection-slider",
+      "blocks": {
+        "collection_xm4KQY": {
+          "type": "collection",
+          "settings": {
+            "show_view_all": true,
+            "collection": "hues-and-hearts",
+            "collection_name": "Hearts and Hues"
+          }
+        }
+      },
+      "block_order": [
+        "collection_xm4KQY"
+      ],
+      "custom_css": [
+        ".flex {align-items: start}"
+      ],
+      "settings": {
+        "heading": "",
+        "heading_tag": "h2",
+        "subheading": "",
+        "link": "",
+        "link_text": "",
+        "maximum_products": 8,
+        "columns": "4",
+        "mobile_columns": "2",
+        "enable_animation": true,
+        "divider_style": "none",
+        "section_padding": "section--vertical-padding-none",
+        "show_static_image": false,
+        "image_link": ""
+      }
+    },
+    "rich_text_BmXyqp": {
+      "type": "rich-text",
+      "blocks": {
+        "button_NgfEKF": {
+          "type": "button",
+          "settings": {
+            "link": "shopify:\/\/collections\/hues-and-hearts",
+            "link_text": "Shop Now",
+            "button_style": "btn--primary"
+          }
+        }
+      },
+      "block_order": [
+        "button_NgfEKF"
+      ],
+      "settings": {
+        "alignment": "center_center",
+        "enable_animation": true,
+        "divider_style": "none",
+        "section_padding": "section--vertical-padding-bottom-only",
+        "content_width": "custom",
+        "custom_content_width": 700
+      }
+    },
+    "image_hero_split_XBFriC": {
+      "type": "image-hero-split",
+      "blocks": {
+        "image_xGxtk9": {
+          "type": "image",
+          "settings": {
+            "image": "shopify:\/\/shop_images\/DSC01619-transformed.jpg",
+            "focal_point": "center",
+            "mobile_focal_point": "image_presentation",
+            "title": "Gifts For Him",
+            "heading_tag": "h2",
+            "text": "",
+            "link": "shopify:\/\/collections\/gift-ideas",
+            "link_text": "Shop Now",
+            "button_style": "btn--secondary"
+          }
+        },
+        "image_A8zHak": {
+          "type": "image",
+          "settings": {
+            "image": "shopify:\/\/shop_images\/DSC01386-transformed.jpg",
+            "focal_point": "center",
+            "mobile_focal_point": "image_presentation",
+            "title": "Gifts For Her",
+            "heading_tag": "h2",
+            "text": "",
+            "link": "shopify:\/\/collections\/for-her",
+            "link_text": "Shop Now",
+            "button_style": "btn--secondary"
+          }
+        }
+      },
+      "block_order": [
+        "image_xGxtk9",
+        "image_A8zHak"
+      ],
+      "settings": {
+        "image_aspect": "custom",
+        "desktop_height": 65,
+        "mobile_height": 70,
+        "text_position": "center",
+        "text_color": "#ffffff",
+        "button_background_color": "#ffffff",
+        "button_text_color": "#000000",
+        "color_overlay": "#000000",
+        "color_overlay_gradient": "",
+        "overlay_opacity": 30,
+        "enable_animation": true,
+        "section_padding": "section--vertical-padding-top-bottom"
+      }
+    },
+    "rich_text_Bx4LLi": {
+      "type": "rich-text",
+      "blocks": {
+        "spacer_k3fiGJ": {
+          "type": "spacer",
+          "settings": {
+            "space": 12
+          }
+        },
+        "heading_wM4nke": {
+          "type": "heading",
+          "settings": {
+            "title": "The Luxe Edit",
+            "heading_tag": "h2",
+            "heading_font_class": "fs-heading-2-base"
+          }
+        },
+        "text_nPNcHw": {
+          "type": "text",
+          "settings": {
+            "text": "<p>For the ones who deserve the <strong>Extraordinary<\/strong>. Indulge in high-end designer pieces, from limited-edition bags to bespoke treasures. Elevate your gifting with the ultimate statement of luxury.<\/p><p><\/p>",
+            "text_font_class": "fs-body-200"
+          }
+        },
+        "button_TwnqY3": {
+          "type": "button",
+          "disabled": true,
+          "settings": {
+            "link": "shopify:\/\/pages\/gifting",
+            "link_text": "Shop All Gift",
+            "button_style": "btn--callout"
+          }
+        },
+        "border_JijAdy": {
+          "type": "border",
+          "settings": {}
+        }
+      },
+      "block_order": [
+        "spacer_k3fiGJ",
+        "heading_wM4nke",
+        "text_nPNcHw",
+        "button_TwnqY3",
+        "border_JijAdy"
+      ],
+      "settings": {
+        "alignment": "center_center",
+        "enable_animation": true,
+        "divider_style": "none",
+        "section_padding": "section--vertical-padding-top-bottom",
+        "content_width": "custom",
+        "custom_content_width": 650
+      }
+    },
+    "featured_collection_slider_9X4aiU": {
+      "type": "featured-collection-slider",
+      "blocks": {
+        "collection_igr6tt": {
+          "type": "collection",
+          "settings": {
+            "show_view_all": true,
+            "collection": "elevated-elegance",
+            "collection_name": "The Luxe Edit"
+          }
+        }
+      },
+      "block_order": [
+        "collection_igr6tt"
+      ],
+      "settings": {
+        "heading": "",
+        "heading_tag": "h2",
+        "subheading": "",
+        "link": "",
+        "link_text": "",
+        "maximum_products": 8,
+        "columns": "4",
+        "mobile_columns": "2",
+        "enable_animation": true,
+        "divider_style": "none",
+        "section_padding": "section--vertical-padding-none",
+        "show_static_image": false,
+        "image_link": ""
+      }
+    },
+    "rich_text_w686KU": {
+      "type": "rich-text",
+      "blocks": {
+        "button_gUqJ9g": {
+          "type": "button",
+          "settings": {
+            "link": "shopify:\/\/collections\/elevated-elegance",
+            "link_text": "Shop Now",
+            "button_style": "btn--primary"
+          }
+        }
+      },
+      "block_order": [
+        "button_gUqJ9g"
+      ],
+      "settings": {
+        "alignment": "center_center",
+        "enable_animation": true,
+        "divider_style": "none",
+        "section_padding": "section--vertical-padding-bottom-only",
+        "content_width": "custom",
+        "custom_content_width": 700
+      }
+    },
+    "image_hero_whmwTR": {
+      "type": "image-hero",
+      "blocks": {
+        "text_kweLbB": {
+          "type": "text",
+          "settings": {
+            "text": "<h1><strong>Use these sections to promote a particular feature with editorial photography.<\/strong><\/h1>",
+            "text_font_class": "fs-body-200"
+          }
+        },
+        "heading_BwtJda": {
+          "type": "heading",
+          "settings": {
+            "title": "This Valentine’s, celebrate your love for yourself. Indulge in luxury and treat yourself",
+            "heading_tag": "h2",
+            "heading_font_class": "fs-heading-display-1"
+          }
+        },
+        "button_A3Hf8C": {
+          "type": "button",
+          "disabled": true,
+          "settings": {
+            "link": "shopify:\/\/collections\/female-bags",
+            "link_text": "Shop Now",
+            "button_style": "btn--secondary"
+          }
+        }
+      },
+      "block_order": [
+        "text_kweLbB",
+        "heading_BwtJda",
+        "button_A3Hf8C"
+      ],
+      "disabled": true,
+      "settings": {
+        "image_aspect": "original",
+        "desktop_height": 50,
+        "mobile_height": 50,
+        "image": "shopify:\/\/shop_images\/ashluxury-ecommerce-graphic-assetsArtboard-5.png",
+        "focal_point": "image_presentation",
+        "mobile_focal_point": "image_presentation",
+        "media_link": "",
+        "text_position": "center_center",
+        "text_position_mobile": "center_center",
+        "text_color": "#ffffff",
+        "button_background_color": "#ffffff",
+        "button_text_color": "#000000",
+        "color_overlay": "#000000",
+        "color_overlay_gradient": "",
+        "overlay_opacity": 6,
+        "enable_animation": true,
+        "section_padding": "section--vertical-padding-none"
+      }
+    },
+    "image_hero_tBDQqP": {
+      "type": "image-hero",
+      "blocks": {
+        "text_jTUjCF": {
+          "type": "text",
+          "settings": {
+            "text": "<h1><strong>Celebrate yourself this Valentine’s. <\/strong><br\/>Indulge in luxury-Because you deserve it. <\/h1>",
+            "text_font_class": "fs-body-200"
+          }
+        }
+      },
+      "block_order": [
+        "text_jTUjCF"
+      ],
+      "settings": {
+        "image_aspect": "custom",
+        "desktop_height": 50,
+        "mobile_height": 50,
+        "image": "shopify:\/\/shop_images\/ashluxury-ecommerce-graphic-assetsArtboard-5.png",
+        "focal_point": "image_presentation",
+        "mobile_focal_point": "image_presentation",
+        "media_link": "",
+        "text_position": "center_center",
+        "text_position_mobile": "center_center",
+        "text_color": "#ffffff",
+        "button_background_color": "#ffffff",
+        "button_text_color": "#000000",
+        "color_overlay": "#000000",
+        "color_overlay_gradient": "",
+        "overlay_opacity": 40,
+        "enable_animation": true,
+        "section_padding": "section--vertical-padding-none"
+      }
+    },
+    "rich_text_HJ6ejx": {
+      "type": "rich-text",
+      "blocks": {
+        "spacer_7JrD3A": {
+          "type": "spacer",
+          "settings": {
+            "space": 12
+          }
+        },
+        "heading_Kh9hxH": {
+          "type": "heading",
+          "settings": {
+            "title": "Made For You",
+            "heading_tag": "h2",
+            "heading_font_class": "fs-heading-2-base"
+          }
+        },
+        "text_WLG6jA": {
+          "type": "text",
+          "settings": {
+            "text": "<p>Make it personal with <strong>Made for You <\/strong>– a collection of Customized tees and engraved perfumes, crafted to tell your love story. Because the best gifts are the ones with meaning.<\/p><p><\/p>",
+            "text_font_class": "fs-body-100"
+          }
+        },
+        "button_KcGrY8": {
+          "type": "button",
+          "disabled": true,
+          "settings": {
+            "link": "shopify:\/\/pages\/gifting",
+            "link_text": "Shop All Gift",
+            "button_style": "btn--callout"
+          }
+        },
+        "border_n3BjXy": {
+          "type": "border",
+          "settings": {}
+        }
+      },
+      "block_order": [
+        "spacer_7JrD3A",
+        "heading_Kh9hxH",
+        "text_WLG6jA",
+        "button_KcGrY8",
+        "border_n3BjXy"
+      ],
+      "settings": {
+        "alignment": "center_center",
+        "enable_animation": true,
+        "divider_style": "none",
+        "section_padding": "section--vertical-padding-top-bottom",
+        "content_width": "custom",
+        "custom_content_width": 650
+      }
+    },
+    "featured_collection_slider_NqPaka": {
+      "type": "featured-collection-slider",
+      "blocks": {
+        "collection_WR3pDd": {
+          "type": "collection",
+          "settings": {
+            "show_view_all": true,
+            "collection": "made-for-you",
+            "collection_name": "Second collection"
+          }
+        }
+      },
+      "block_order": [
+        "collection_WR3pDd"
+      ],
+      "settings": {
+        "heading": "",
+        "heading_tag": "h2",
+        "subheading": "",
+        "link": "",
+        "link_text": "",
+        "maximum_products": 8,
+        "columns": "4",
+        "mobile_columns": "2",
+        "enable_animation": true,
+        "divider_style": "none",
+        "section_padding": "section--vertical-padding-top-bottom",
+        "show_static_image": false,
+        "image_link": ""
+      }
+    },
+    "rich_text_canUt3": {
+      "type": "rich-text",
+      "blocks": {
+        "heading_zn97Qq": {
+          "type": "heading",
+          "disabled": true,
+          "settings": {
+            "title": "Rich text",
+            "heading_tag": "h4",
+            "heading_font_class": "fs-heading-2-base"
+          }
+        },
+        "button_jhTdHc": {
+          "type": "button",
+          "settings": {
+            "link": "shopify:\/\/collections\/made-for-you",
+            "link_text": "Shop Now",
+            "button_style": "btn--primary"
+          }
+        },
+        "text_J4pLex": {
+          "type": "text",
+          "disabled": true,
+          "settings": {
+            "text": "<p>Use this text area to share information about your brand with your customers. Describe a product, share announcements, or welcome customers to your store.<\/p>",
+            "text_font_class": "fs-body-100"
+          }
+        }
+      },
+      "block_order": [
+        "heading_zn97Qq",
+        "button_jhTdHc",
+        "text_J4pLex"
+      ],
+      "settings": {
+        "alignment": "center_center",
+        "enable_animation": true,
+        "divider_style": "none",
+        "section_padding": "section--vertical-padding-top-bottom",
+        "content_width": "custom",
+        "custom_content_width": 700
+      }
+    }
+  },
+  "order": [
+    "main",
+    "slideshow_43U8eR",
+    "rich_text_fEyiAc",
+    "countdown_bar_H8G8kq",
+    "rich_text_bEFT7L",
+    "featured_collection_slider_XfC6D7",
+    "rich_text_BmXyqp",
+    "image_hero_split_XBFriC",
+    "rich_text_Bx4LLi",
+    "featured_collection_slider_9X4aiU",
+    "rich_text_w686KU",
+    "image_hero_whmwTR",
+    "image_hero_tBDQqP",
+    "rich_text_HJ6ejx",
+    "featured_collection_slider_NqPaka",
+    "rich_text_canUt3"
+  ]
+}

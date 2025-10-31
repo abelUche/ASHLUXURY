@@ -1,0 +1,227 @@
+/**
+ * Responsive Navbar Fix
+ * =====================
+ * This file fixes the navbar to be properly responsive across all screen sizes.
+ * Instead of hiding menu items in a scroll container, we show the mobile menu
+ * (hamburger) at an earlier breakpoint to ensure all items are accessible.
+ */
+
+/* Increase the mobile menu breakpoint from 960px to 1280px */
+/* This ensures the hamburger menu appears when there's not enough space */
+
+@media (max-width: 1279px) {
+  /* Hide desktop header rows */
+  .header__row.header__row-desktop {
+    display: none !important;
+  }
+  
+  /* Show mobile header row */
+  .header__row.header__row-mobile {
+    display: flex !important;
+  }
+  
+  /* Hide desktop navigation links */
+  .header__links {
+    display: none !important;
+  }
+  
+  /* Show hamburger menu icon */
+  .header__menu-icon {
+    display: flex !important;
+  }
+  
+  /* Ensure drawer menu is available */
+  .drawer-menu {
+    display: block;
+  }
+  
+  /* Hide account icon on smaller screens for cleaner UI */
+  .header__icon-touch.header__icon-touch--account {
+    display: none !important;
+  }
+}
+
+@media (min-width: 1280px) {
+  /* Show desktop header rows */
+  .header__row.header__row-desktop {
+    display: flex !important;
+  }
+  
+  /* Hide mobile header row */
+  .header__row.header__row-mobile {
+    display: none !important;
+  }
+  
+  /* Hide hamburger menu on desktop */
+  .header__menu-icon {
+    display: none !important;
+  }
+  
+  /* Show desktop navigation */
+  .header__links {
+    display: flex !important;
+  }
+}
+
+/* Optimize scroll container for larger screens */
+@media (min-width: 1280px) {
+  .header__links-primary-scroll-container {
+    /* Remove scroll container on large screens where we have space */
+    overflow: visible;
+  }
+  
+  /* Hide scroll arrows on large screens */
+  .header__links-primary-scroll-container .scroll-button {
+    display: none;
+  }
+  
+  .header__links-primary-scroll-container .scroll-overflow-indicator-wrap {
+    display: none;
+  }
+}
+
+/* Ensure header space is calculated correctly */
+@media (max-width: 1279px) {
+  .header__space {
+    height: var(--height-header, 60px);
+  }
+}
+
+@media (min-width: 1280px) {
+  .header__space {
+    height: calc(
+      var(--height-header) + var(--height-sticky-offset, 0px) - 1px
+    );
+  }
+}
+
+/* Sticky header adjustments */
+@media (max-width: 1279px) {
+  html.sticky-header-enabled .shopify-section.header__outer-wrapper {
+    position: sticky;
+    top: 0;
+    z-index: 500;
+  }
+  
+  html.sticky-header-enabled[data-enable-sticky-announcement-bar*="mobile"]
+    .shopify-section.header__outer-wrapper {
+    top: var(--announcement-height, 0);
+  }
+}
+
+/* Logo sizing adjustments for responsive behavior */
+@media (max-width: 1279px) {
+  .header__logo-text {
+    max-width: calc(100vw - 170px);
+  }
+  
+  .header__logo {
+    padding-top: calc(4px * 2);
+    padding-bottom: calc(4px * 2);
+  }
+  
+  .header--has-logo .header__logo-link {
+    width: auto;
+  }
+  
+  .header__logo-link {
+    display: flex;
+  }
+}
+
+/* Ensure cart and search icons are properly sized */
+@media (max-width: 1279px) {
+  .header .icon-button__icon .icon {
+    width: 26px;
+    height: 26px;
+  }
+  
+  .header__icon-touch,
+  .header__icon-touch .icon-button,
+  .header__icon-touch .icon-button__icon {
+    height: 44px;
+  }
+}
+
+/* Mobile menu segment adjustments */
+@media (max-width: 1279px) {
+  .header__row .header__row-segment {
+    flex-shrink: 1;
+    display: flex;
+    align-items: center;
+  }
+  
+  .header__row .header__row-segment.left .header__icon-touch:first-child {
+    margin-left: -10px;
+  }
+  
+  .header__row .header__row-segment.right .header__icon-touch:last-child {
+    margin-right: -10px;
+  }
+}
+
+/* Tablet-specific optimizations (768px - 1279px) */
+@media (min-width: 768px) and (max-width: 1279px) {
+  /* Optimize header for tablet sizes */
+  .header__row.header__row-mobile {
+    min-height: 70px;
+  }
+  
+  /* Make icons slightly larger on tablets */
+  .header .icon-button__icon .icon {
+    width: 28px;
+    height: 28px;
+  }
+  
+  /* Better logo sizing on tablets */
+  .header__logo-text {
+    max-width: calc(100vw - 200px);
+  }
+}
+
+/* Handle header inner max-width responsively */
+@media (max-width: 1500px) {
+  .header__inner {
+    max-width: calc(100vw - 3.3vw - 3.3vw);
+  }
+}
+
+@media (min-width: 1501px) {
+  .header__inner {
+    max-width: 100%;
+  }
+}
+
+/* Ensure drawer menu works properly at new breakpoint */
+.drawer-menu {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 1000;
+  visibility: hidden;
+  opacity: 0;
+  transition: visibility 0.3s, opacity 0.3s;
+}
+
+body[mobile-menu-open="true"] .drawer-menu {
+  visibility: visible;
+  opacity: 1;
+}
+
+/* Responsive font sizing for navigation */
+@media (min-width: 1280px) and (max-width: 1440px) {
+  .header__links-list .link {
+    font-size: 0.9em;
+    padding: 0 12px;
+  }
+}
+
+@media (min-width: 1441px) {
+  .header__links-list .link {
+    font-size: 1em;
+    padding: 0 15px;
+  }
+}
+

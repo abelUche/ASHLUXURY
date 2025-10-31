@@ -1,0 +1,467 @@
+{
+  "sections": {
+    "slideshow_EUhekY": {
+      "type": "slideshow",
+      "blocks": {
+        "slide_kRFAa4": {
+          "type": "slide",
+          "disabled": true,
+          "settings": {
+            "focal_point": "image_presentation",
+            "mobile_focal_point": "image_presentation",
+            "media_link": "",
+            "text_position": "center_center",
+            "text_position_mobile": "center_center",
+            "accent": "",
+            "title": "Slide",
+            "heading_tag": "h2",
+            "heading_font_class": "fs-heading-display-2",
+            "subheading": "",
+            "subheading_tag": "h3",
+            "subheading_font_class": "fs-heading-5-base",
+            "text": "<p>Use this section to make a bold statement<\/p>",
+            "text_font_class": "fs-body-100",
+            "link_1": "",
+            "link_text_1": "Read more",
+            "button_style_1": "btn--primary",
+            "link_2": "",
+            "link_text_2": "Read more",
+            "button_style_2": "btn--primary",
+            "text_color": "#ffffff",
+            "button_background_color": "#ffffff",
+            "button_text_color": "#000000",
+            "color_overlay": "#000000",
+            "color_overlay_gradient": "",
+            "overlay_opacity": 40
+          }
+        },
+        "slide_akALqM": {
+          "type": "slide",
+          "settings": {
+            "image": "shopify:\/\/shop_images\/BBc_Banner_1.png",
+            "image_mobile": "shopify:\/\/shop_images\/BBc_Banner_2.png",
+            "focal_point": "image_presentation",
+            "mobile_focal_point": "image_presentation",
+            "media_link": "shopify:\/\/collections\/effortless-luxe",
+            "text_position": "flex-start_center",
+            "text_position_mobile": "flex-start_center",
+            "accent": "",
+            "title": "BBC NEW DROP",
+            "heading_tag": "h2",
+            "heading_font_class": "fs-heading-display-2",
+            "subheading": "Elevate Your Streetwear Game with BBC - Where Bold Meets Classic. Shop Now and Stand Out!",
+            "subheading_tag": "h3",
+            "subheading_font_class": "fs-heading-5-base",
+            "text": "<p><a href=\"\/collections\/bbc\" title=\"BBC\">Shop Now<\/a><\/p>",
+            "text_font_class": "fs-body-100",
+            "link_1": "",
+            "link_text_1": "Read more",
+            "button_style_1": "btn--primary",
+            "link_2": "",
+            "link_text_2": "Read more",
+            "button_style_2": "btn--primary",
+            "text_color": "#ffffff",
+            "button_background_color": "#ffffff",
+            "button_text_color": "#000000",
+            "color_overlay": "#000000",
+            "color_overlay_gradient": "",
+            "overlay_opacity": 40
+          }
+        }
+      },
+      "block_order": [
+        "slide_kRFAa4",
+        "slide_akALqM"
+      ],
+      "settings": {
+        "image_aspect": "custom",
+        "desktop_height": 100,
+        "mobile_height": 100,
+        "enable_autoplay": true,
+        "duration_autoplay": 6,
+        "navigation_alignment": "center",
+        "navigation_color_foreground": "#ffffff",
+        "navigation_color_background": "",
+        "navigation_background_opacity": 100,
+        "enable_animation": true,
+        "section_padding": "none"
+      }
+    },
+    "featured_collection_grid_r9H4Fw": {
+      "type": "featured-collection-grid",
+      "blocks": {
+        "collection_nUAy3n": {
+          "type": "collection",
+          "settings": {
+            "collection": "new-in"
+          }
+        }
+      },
+      "block_order": [
+        "collection_nUAy3n"
+      ],
+      "settings": {
+        "heading": "New Arrivals",
+        "heading_tag": "h2",
+        "subheading": "",
+        "link": "shopify:\/\/collections\/new-in",
+        "link_text": "Shop Now",
+        "maximum_collections": 4,
+        "columns": "4",
+        "mobile_columns": "1",
+        "enable_animation": true,
+        "divider_style": "none",
+        "section_padding": "section--vertical-padding-top-bottom"
+      }
+    },
+    "image_with_text_CEbnAA": {
+      "type": "image-with-text",
+      "blocks": {
+        "heading_GihDzC": {
+          "type": "heading",
+          "settings": {
+            "title": "Step into Refined Style – Discover the World of Ashluxe",
+            "heading_tag": "h2",
+            "heading_font_class": "fs-heading-display-3"
+          }
+        },
+        "button_VXXznt": {
+          "type": "button",
+          "settings": {
+            "link": "shopify:\/\/collections\/ashluxe-essentials",
+            "link_text": "Shop Now",
+            "button_style": "btn--callout"
+          }
+        }
+      },
+      "block_order": [
+        "heading_GihDzC",
+        "button_VXXznt"
+      ],
+      "settings": {
+        "image_position": "right",
+        "text_alignment": "left",
+        "image": "shopify:\/\/shop_images\/Image_Card_1.png",
+        "aspect_ratio": "natural",
+        "focal_point": "image_presentation",
+        "image_caption": "",
+        "show_small_image": true,
+        "image_small": "shopify:\/\/shop_images\/Ashluxe_24_Puff_Tee_Black2.png",
+        "image_small_aspect_ratio": "square",
+        "image_small_focal_point": "image_presentation",
+        "background_color": "",
+        "text_color": "#000000",
+        "button_background_color": "#000000",
+        "button_text_color": "#ffffff",
+        "enable_animation": true,
+        "divider_style": "none",
+        "section_padding": "section--vertical-padding-top-bottom"
+      }
+    },
+    "featured_collection_grid_DAeCNX": {
+      "type": "featured-collection-grid",
+      "blocks": {
+        "collection_pMCFEa": {
+          "type": "collection",
+          "settings": {
+            "collection": "daily-paper"
+          }
+        }
+      },
+      "block_order": [
+        "collection_pMCFEa"
+      ],
+      "settings": {
+        "heading": "Daily Paper",
+        "heading_tag": "h2",
+        "subheading": "",
+        "link": "shopify:\/\/collections\/daily-paper",
+        "link_text": "Shop Now",
+        "maximum_collections": 4,
+        "columns": "4",
+        "mobile_columns": "1",
+        "enable_animation": true,
+        "divider_style": "none",
+        "section_padding": "section--vertical-padding-top-bottom"
+      }
+    },
+    "featured_collection_grid_cT3AFG": {
+      "type": "featured-collection-grid",
+      "blocks": {
+        "collection_gqjy6L": {
+          "type": "collection",
+          "settings": {
+            "collection": "bbc"
+          }
+        }
+      },
+      "block_order": [
+        "collection_gqjy6L"
+      ],
+      "settings": {
+        "heading": "BBC",
+        "heading_tag": "h2",
+        "subheading": "",
+        "link": "shopify:\/\/collections\/bbc",
+        "link_text": "Shop Now",
+        "maximum_collections": 4,
+        "columns": "4",
+        "mobile_columns": "1",
+        "enable_animation": true,
+        "divider_style": "none",
+        "section_padding": "section--vertical-padding-top-bottom"
+      }
+    },
+    "shoppable_feature_Gd997i": {
+      "type": "shoppable-feature",
+      "blocks": {
+        "hotspot_tRB3hr": {
+          "type": "hotspot",
+          "settings": {
+            "product_item": "air-force-1-07-white-black",
+            "horizontal_position": 40,
+            "vertical_position": 5
+          }
+        },
+        "hotspot_3t4aNK": {
+          "type": "hotspot",
+          "settings": {
+            "product_item": "bbc-multi-graphic-ls-t-shirt-black",
+            "horizontal_position": 55,
+            "vertical_position": 82
+          }
+        },
+        "hotspot_GGqzRE": {
+          "type": "hotspot",
+          "settings": {
+            "product_item": "represent-r3ca-cargo-denim-black",
+            "horizontal_position": 42,
+            "vertical_position": 48
+          }
+        }
+      },
+      "block_order": [
+        "hotspot_tRB3hr",
+        "hotspot_3t4aNK",
+        "hotspot_GGqzRE"
+      ],
+      "settings": {
+        "image": "shopify:\/\/shop_images\/BBCCC_1_copy.png",
+        "image_position": "left",
+        "image_size": 54,
+        "aspect_ratio": "natural",
+        "heading": "Shop The Look",
+        "heading_tag": "h2",
+        "subheading": "",
+        "link": "",
+        "link_text": "",
+        "button_style": "btn--callout",
+        "enable_animation": true,
+        "divider_style": "none",
+        "section_padding": "section--vertical-padding-top-bottom",
+        "content_position_desktop": "inside"
+      }
+    },
+    "featured_collection_grid_NPwKfb": {
+      "type": "featured-collection-grid",
+      "blocks": {
+        "collection_zq9hUk": {
+          "type": "collection",
+          "settings": {
+            "collection": "the-street-scent"
+          }
+        }
+      },
+      "block_order": [
+        "collection_zq9hUk"
+      ],
+      "settings": {
+        "heading": "The Street Scent",
+        "heading_tag": "h2",
+        "subheading": "",
+        "link": "shopify:\/\/collections\/the-street-scent",
+        "link_text": "Shop Now",
+        "maximum_collections": 4,
+        "columns": "4",
+        "mobile_columns": "1",
+        "enable_animation": true,
+        "divider_style": "none",
+        "section_padding": "section--vertical-padding-top-bottom"
+      }
+    },
+    "featured_collection_grid_KkieAG": {
+      "type": "featured-collection-grid",
+      "blocks": {
+        "collection_MnwF4L": {
+          "type": "collection",
+          "settings": {
+            "collection": "shorts"
+          }
+        }
+      },
+      "block_order": [
+        "collection_MnwF4L"
+      ],
+      "settings": {
+        "heading": "Shorts",
+        "heading_tag": "h2",
+        "subheading": "",
+        "link": "shopify:\/\/collections\/shorts",
+        "link_text": "Shop Now",
+        "maximum_collections": 4,
+        "columns": "4",
+        "mobile_columns": "1",
+        "enable_animation": true,
+        "divider_style": "none",
+        "section_padding": "section--vertical-padding-top-bottom"
+      }
+    },
+    "gallery_carousel_K99TGp": {
+      "type": "gallery-carousel",
+      "blocks": {
+        "image_6LwXpg": {
+          "type": "image",
+          "settings": {
+            "image": "shopify:\/\/shop_images\/Card_10.png",
+            "focal_point": "image_presentation",
+            "title": "Giftings",
+            "text": "<h5>Give your loved ones the joy of choice with a gift card they'll adore<strong>.  <\/strong><a href=\"https:\/\/ashluxury.com\/pages\/gifting\" title=\"https:\/\/ashluxury.com\/pages\/gifting\"><strong>Shop Now<\/strong><\/a><\/h5>"
+          }
+        },
+        "image_keeKGx": {
+          "type": "image",
+          "settings": {
+            "image": "shopify:\/\/shop_images\/Card_35.png",
+            "focal_point": "image_presentation",
+            "title": "Jerseys",
+            "text": "<h5>Discover unique designs that speak your style  <a href=\"\/collections\/jerseys\" title=\"Jerseys\"><strong>Shop Now<\/strong><\/a><\/h5>"
+          }
+        },
+        "image_HaBE6A": {
+          "type": "image",
+          "settings": {
+            "image": "shopify:\/\/shop_images\/Card_31_copy.png",
+            "focal_point": "image_presentation",
+            "title": "Men's Pants",
+            "text": "<h5>Comfort, style, and versatility for every occasion.<strong> <\/strong><a href=\"\/collections\/pants\" target=\"_blank\" title=\"Pants & Trousers\"><strong>Shop Now<\/strong><\/a><\/h5>"
+          }
+        },
+        "image_Tmkc6E": {
+          "type": "image",
+          "settings": {
+            "image": "shopify:\/\/shop_images\/Card_33.png",
+            "focal_point": "image_presentation",
+            "title": "T-Shirts",
+            "text": "<h5>Step Up Your Style Game with Our Premium T-shirts  <a href=\"\/collections\/t-shirts-1\" title=\"T-Shirts\"> <strong>Shop Now<\/strong><\/a><\/h5>"
+          }
+        }
+      },
+      "block_order": [
+        "image_6LwXpg",
+        "image_keeKGx",
+        "image_HaBE6A",
+        "image_Tmkc6E"
+      ],
+      "settings": {
+        "heading": "Curated Style & Collections",
+        "heading_tag": "h2",
+        "subheading": "",
+        "link": "",
+        "link_text": "",
+        "columns": "3",
+        "mobile_columns": "1",
+        "loop_carousel": false,
+        "aspect_ratio": "square",
+        "image_caption_style": "overlay",
+        "image_caption_size": "fs-body-150",
+        "overlay_text_background_style": "gradient",
+        "overlay_text_color": "#ffffff",
+        "overlay_text_background": "#000000",
+        "enable_animation": true,
+        "divider_style": "none",
+        "section_padding": "section--vertical-padding-top-bottom"
+      }
+    },
+    "d71df2af-ba99-428a-9772-57ebe99ef94d": {
+      "type": "newsletter-compact",
+      "blocks": {
+        "template--15305459073231__d71df2af-ba99-428a-9772-57ebe99ef94d-1668035253c173f759-0": {
+          "type": "text_content",
+          "settings": {
+            "width": "600",
+            "title": "SIGN UP TO STAY AHEAD",
+            "heading_tag": "h2",
+            "heading_font_class": "fs-heading-4-base",
+            "subheading": "",
+            "subheading_tag": "h3",
+            "subheading_font_class": "fs-heading-6-base",
+            "text": "<p>Get 10% off your first order. Subscribe to our emails and stay ahead with the latest style news, promotions and exclusive drops.<\/p>",
+            "text_font_class": "fs-body-75"
+          }
+        },
+        "template--15305459073231__d71df2af-ba99-428a-9772-57ebe99ef94d-1668035253c173f759-1": {
+          "type": "newsletter_signup",
+          "settings": {
+            "signup_link_text": "Sign up",
+            "footer_text": "<p>By completing this form, you are signing up to receive our emails and can unsubscribe at any time.<\/p>"
+          }
+        }
+      },
+      "block_order": [
+        "template--15305459073231__d71df2af-ba99-428a-9772-57ebe99ef94d-1668035253c173f759-0",
+        "template--15305459073231__d71df2af-ba99-428a-9772-57ebe99ef94d-1668035253c173f759-1"
+      ],
+      "settings": {
+        "spacing_mode": "between",
+        "alignment": "left",
+        "focal_point": "image_presentation",
+        "focal_point_mobile": "image_presentation",
+        "background_color": "#f9f9f9",
+        "text_color": "#000000",
+        "input_color": "#000000",
+        "input_background": "#ffffff",
+        "button_background_color": "#000000",
+        "button_text_color": "#ffffff",
+        "color_overlay": "#000000",
+        "color_overlay_gradient": "",
+        "overlay_opacity": 0,
+        "enable_animation": true,
+        "divider_style": "none",
+        "section_padding": "section--vertical-padding-top-bottom"
+      }
+    },
+    "1730898304cf3c2cf8": {
+      "type": "apps",
+      "blocks": {
+        "shinetrust_product_badges_trust_badge_block_YpDh4i": {
+          "type": "shopify:\/\/apps\/shinetrust-product-badges\/blocks\/trust-badge-block\/02c12337-3f93-45f7-a60d-aabc0cb2c5dd",
+          "settings": {
+            "trust_badge_id": "672b68fd835b8abddca6f5a0"
+          }
+        }
+      },
+      "block_order": [
+        "shinetrust_product_badges_trust_badge_block_YpDh4i"
+      ],
+      "settings": {
+        "heading": "",
+        "enable_animation": true,
+        "divider_style": "none",
+        "section_padding": "section--vertical-padding-none"
+      }
+    }
+  },
+  "order": [
+    "slideshow_EUhekY",
+    "featured_collection_grid_r9H4Fw",
+    "image_with_text_CEbnAA",
+    "featured_collection_grid_DAeCNX",
+    "featured_collection_grid_cT3AFG",
+    "shoppable_feature_Gd997i",
+    "featured_collection_grid_NPwKfb",
+    "featured_collection_grid_KkieAG",
+    "gallery_carousel_K99TGp",
+    "d71df2af-ba99-428a-9772-57ebe99ef94d",
+    "1730898304cf3c2cf8"
+  ]
+}

@@ -1,0 +1,627 @@
+{
+  "sections": {
+    "slideshow_EUhekY": {
+      "type": "slideshow",
+      "blocks": {
+        "slide_nfFKVN": {
+          "type": "slide",
+          "disabled": true,
+          "settings": {
+            "image": "shopify:\/\/shop_images\/felabanner_33837c52-a465-4994-ad03-03b20417dffd.jpg",
+            "image_mobile": "shopify:\/\/shop_images\/felabanner2_2aeca530-710f-4ad9-87d5-fb233e171eab.jpg",
+            "focal_point": "image_presentation",
+            "mobile_focal_point": "image_presentation",
+            "media_link": "shopify:\/\/collections\/fela-inspired-tees",
+            "text_position": "flex-start_center",
+            "text_position_mobile": "flex-start_center",
+            "accent": "",
+            "title": "Exclusive Fela Tees",
+            "heading_tag": "h2",
+            "heading_font_class": "fs-heading-display-2",
+            "subheading": "Enjoy up to 30% off when you get two!",
+            "subheading_tag": "h3",
+            "subheading_font_class": "fs-heading-5-base",
+            "text": "<p><a href=\"\/collections\/fela-inspired-tees\" title=\"FELA INSPIRED TEES\">Shop Now<\/a><\/p>",
+            "text_font_class": "fs-body-100",
+            "link_1": "",
+            "link_text_1": "Read more",
+            "button_style_1": "btn--primary",
+            "link_2": "",
+            "link_text_2": "Read more",
+            "button_style_2": "btn--primary",
+            "text_color": "#ffffff",
+            "button_background_color": "#ffffff",
+            "button_text_color": "#000000",
+            "color_overlay": "#000000",
+            "color_overlay_gradient": "",
+            "overlay_opacity": 40
+          }
+        },
+        "slide_akALqM": {
+          "type": "slide",
+          "settings": {
+            "image": "shopify:\/\/shop_images\/New_Stocks_1.png",
+            "image_mobile": "shopify:\/\/shop_images\/New_Stocks_1238_x_1400_px_1.png",
+            "focal_point": "image_presentation",
+            "mobile_focal_point": "image_presentation",
+            "media_link": "",
+            "text_position": "center_flex-end",
+            "text_position_mobile": "center_center",
+            "accent": "",
+            "title": "",
+            "heading_tag": "h2",
+            "heading_font_class": "fs-heading-display-2",
+            "subheading": "",
+            "subheading_tag": "h3",
+            "subheading_font_class": "fs-heading-5-base",
+            "text": "",
+            "text_font_class": "fs-body-200",
+            "link_1": "shopify:\/\/collections\/black-friday",
+            "link_text_1": "SHOP NOW",
+            "button_style_1": "btn--secondary",
+            "link_2": "",
+            "link_text_2": "Read more",
+            "button_style_2": "btn--primary",
+            "text_color": "#ffffff",
+            "button_background_color": "#ffffff",
+            "button_text_color": "#000000",
+            "color_overlay": "#000000",
+            "color_overlay_gradient": "",
+            "overlay_opacity": 0
+          }
+        }
+      },
+      "block_order": [
+        "slide_nfFKVN",
+        "slide_akALqM"
+      ],
+      "settings": {
+        "image_aspect": "custom",
+        "desktop_height": 100,
+        "mobile_height": 65,
+        "enable_autoplay": true,
+        "duration_autoplay": 6,
+        "navigation_alignment": "center",
+        "navigation_color_foreground": "#ffffff",
+        "navigation_color_background": "",
+        "navigation_background_opacity": 100,
+        "enable_animation": true,
+        "section_padding": "none"
+      }
+    },
+    "featured_collection_slider_W8YUtd": {
+      "type": "featured-collection-slider",
+      "blocks": {
+        "collection_DxkgzV": {
+          "type": "collection",
+          "settings": {
+            "show_view_all": true,
+            "collection": "bftees",
+            "collection_name": "BFTEES"
+          }
+        },
+        "collection_9mEDye": {
+          "type": "collection",
+          "settings": {
+            "show_view_all": true,
+            "collection": "daily-paper",
+            "collection_name": "Daily Paper"
+          }
+        },
+        "collection_kcDU6G": {
+          "type": "collection",
+          "settings": {
+            "show_view_all": true,
+            "collection": "new-in",
+            "collection_name": "New Arrivals"
+          }
+        }
+      },
+      "block_order": [
+        "collection_DxkgzV",
+        "collection_9mEDye",
+        "collection_kcDU6G"
+      ],
+      "custom_css": [
+        "!.featured-collection-slider__navigation-list-item {color: red;}"
+      ],
+      "settings": {
+        "heading": "",
+        "heading_tag": "h2",
+        "subheading": "",
+        "link": "",
+        "link_text": "",
+        "maximum_products": 8,
+        "columns": "4",
+        "mobile_columns": "2",
+        "enable_animation": true,
+        "divider_style": "none",
+        "section_padding": "section--vertical-padding-top-bottom"
+      }
+    },
+    "gallery_carousel_ciNTWR": {
+      "type": "gallery-carousel",
+      "blocks": {
+        "image_nj8KLJ": {
+          "type": "image",
+          "settings": {
+            "image": "shopify:\/\/shop_images\/Card1.png",
+            "focal_point": "image_presentation",
+            "title": "STEAL THE DEAL",
+            "text": "<p>It won't be around for long!<\/p><p> <a href=\"\/collections\/steal-the-deal\" title=\"Steal The Deal\"><strong>Shop Now<\/strong><\/a><\/p>"
+          }
+        },
+        "image_3azyeH": {
+          "type": "image",
+          "settings": {
+            "image": "shopify:\/\/shop_images\/Card_2_de48cde1-d23d-434e-8c33-7c876b16be70.png",
+            "focal_point": "image_presentation",
+            "title": "MEN",
+            "text": "<p>It's a Stick Up!  - Black Friday deals, Get Yours. <\/p><p> <a href=\"\/collections\/bf-men\" title=\"BF MEN\"><strong>Shop Now<\/strong><\/a><\/p>"
+          }
+        },
+        "image_E4EVVV": {
+          "type": "image",
+          "settings": {
+            "image": "shopify:\/\/shop_images\/Ashluxury_Desktop_41_4aa96b5d-3334-4a59-91f0-636ddd5387e3.png",
+            "focal_point": "image_presentation",
+            "title": "WOMEN",
+            "text": "<p>Everything You Love, Up to 90% Off: Dresses, Shoes, Accessories & More!<\/p><p><a href=\"\/collections\/bf-women\" title=\"BF WOMEN\"><strong>Shop Now<\/strong><\/a><\/p>"
+          }
+        }
+      },
+      "block_order": [
+        "image_nj8KLJ",
+        "image_3azyeH",
+        "image_E4EVVV"
+      ],
+      "custom_css": [
+        "h2 {color: red;}"
+      ],
+      "settings": {
+        "heading": "",
+        "heading_tag": "h2",
+        "subheading": "",
+        "link": "",
+        "link_text": "",
+        "columns": "2",
+        "mobile_columns": "1",
+        "loop_carousel": false,
+        "aspect_ratio": "square",
+        "image_caption_style": "overlay",
+        "image_caption_size": "fs-body-100",
+        "overlay_text_background_style": "gradient",
+        "overlay_text_color": "#ffffff",
+        "overlay_text_background": "#000000",
+        "enable_animation": true,
+        "divider_style": "none",
+        "section_padding": "section--vertical-padding-top-bottom"
+      }
+    },
+    "promotion_bar_jqqpBa": {
+      "type": "promotion-bar",
+      "settings": {
+        "min_height": 115,
+        "min_height_mobile": 125,
+        "heading": "",
+        "heading_tag": "h2",
+        "text": "",
+        "link": "shopify:\/\/collections",
+        "link_text": "",
+        "button_style": "btn--secondary",
+        "image": "shopify:\/\/shop_images\/prestige_1.jpg",
+        "mobile_image": "shopify:\/\/shop_images\/memebership_123.png",
+        "focal_point": "image_presentation",
+        "mobile_focal_point": "center",
+        "text_color": "#ffffff",
+        "button_background_color": "#ffffff",
+        "button_text_color": "#000000",
+        "background_color": "#000000",
+        "color_overlay": "#000000",
+        "color_overlay_gradient": "",
+        "overlay_opacity": 0,
+        "enable_animation": true,
+        "full_width": true,
+        "section_padding": "section--vertical-padding-top-bottom"
+      }
+    },
+    "featured_collection_grid_k4wWCn": {
+      "type": "featured-collection-grid",
+      "blocks": {
+        "collection_BqNwxJ": {
+          "type": "collection",
+          "settings": {
+            "collection": "black-friday"
+          }
+        }
+      },
+      "block_order": [
+        "collection_BqNwxJ"
+      ],
+      "custom_css": [],
+      "settings": {
+        "heading": "Slay On The Loot!",
+        "heading_tag": "h2",
+        "subheading": "<p>Save on your favorites brands like Daily paper, APC ,Casablanca, Arte & more!!<br\/>20-90% site wide<\/p>",
+        "link": "shopify:\/\/collections\/black-friday",
+        "link_text": "Shop Now",
+        "maximum_collections": 4,
+        "columns": "4",
+        "mobile_columns": "2",
+        "enable_animation": true,
+        "divider_style": "none",
+        "section_padding": "section--vertical-padding-top-bottom"
+      }
+    },
+    "image_hero_meENGL": {
+      "type": "image-hero",
+      "settings": {
+        "image_aspect": "custom",
+        "desktop_height": 50,
+        "mobile_height": 50,
+        "image": "shopify:\/\/shop_images\/Desktop_view_-_2024-11-14T173612.404.png",
+        "image_mobile": "shopify:\/\/shop_images\/Desktop_view_-_2024-11-14T173447.559.png",
+        "focal_point": "image_presentation",
+        "mobile_focal_point": "image_presentation",
+        "media_link": "shopify:\/\/collections\/casablanca-1",
+        "text_position": "flex-start_center",
+        "text_position_mobile": "center_center",
+        "text_color": "#ffffff",
+        "button_background_color": "#ffffff",
+        "button_text_color": "#000000",
+        "color_overlay": "#000000",
+        "color_overlay_gradient": "",
+        "overlay_opacity": 9,
+        "enable_animation": true,
+        "section_padding": "section--vertical-padding-top-bottom"
+      }
+    },
+    "featured_collection_grid_b8CDU7": {
+      "type": "featured-collection-grid",
+      "blocks": {
+        "collection_UXzPVx": {
+          "type": "collection",
+          "settings": {
+            "collection": "most-wanted"
+          }
+        }
+      },
+      "block_order": [
+        "collection_UXzPVx"
+      ],
+      "custom_css": [
+        ".button-link {color: red;}"
+      ],
+      "settings": {
+        "heading": "Most Wanted Pieces",
+        "heading_tag": "h2",
+        "subheading": "",
+        "link": "shopify:\/\/collections\/most-wanted",
+        "link_text": "Shop Now",
+        "maximum_collections": 4,
+        "columns": "4",
+        "mobile_columns": "2",
+        "enable_animation": true,
+        "divider_style": "none",
+        "section_padding": "section--vertical-padding-top-bottom"
+      }
+    },
+    "image_with_text_mNaHrw": {
+      "type": "image-with-text",
+      "blocks": {
+        "heading_3qbx9x": {
+          "type": "heading",
+          "settings": {
+            "title": "Black Friday Just Got Better – All Outfits Under 100k!",
+            "heading_tag": "h2",
+            "heading_font_class": "fs-heading-display-3"
+          }
+        },
+        "subheading_zY4ihB": {
+          "type": "subheading",
+          "disabled": true,
+          "settings": {
+            "subheading": "Celebrate the spirit of Fela with our bold, expressive tees! 🎶✨ Buy 2 and unlock up to 30% off – because style and savings go hand in hand. Shop now and wear the vibe!",
+            "subheading_tag": "h3",
+            "subheading_font_class": "fs-heading-5-base"
+          }
+        },
+        "button_iNFU4w": {
+          "type": "button",
+          "settings": {
+            "link": "shopify:\/\/collections\/below-100k",
+            "link_text": "Shop Now",
+            "button_style": "btn--secondary"
+          }
+        }
+      },
+      "block_order": [
+        "heading_3qbx9x",
+        "subheading_zY4ihB",
+        "button_iNFU4w"
+      ],
+      "settings": {
+        "image_position": "right",
+        "text_alignment": "left",
+        "image": "shopify:\/\/shop_images\/Product_Spotlight.png",
+        "aspect_ratio": "natural",
+        "focal_point": "image_presentation",
+        "image_caption": "",
+        "show_small_image": true,
+        "image_small": "shopify:\/\/shop_images\/Card_37.png",
+        "image_small_aspect_ratio": "square",
+        "image_small_focal_point": "image_presentation",
+        "background_color": "",
+        "text_color": "#000000",
+        "button_background_color": "#000000",
+        "button_text_color": "#ffffff",
+        "enable_animation": true,
+        "divider_style": "none",
+        "section_padding": "section--vertical-padding-top-bottom"
+      }
+    },
+    "promo_banner_jCaj8c": {
+      "type": "promo-banner",
+      "disabled": true,
+      "settings": {
+        "min_height": 200,
+        "min_height_mobile": 300,
+        "left_column_width": 60,
+        "giant_heading": "",
+        "giant_heading_font_size": 100,
+        "giant_heading_font_size_mobile": 50,
+        "left_column_alignment": "left",
+        "left_column_alignment_mobile": "left",
+        "heading": "CASABLANCA",
+        "heading_tag": "h4",
+        "heading_font_class": "fs-heading-3-base",
+        "text": "<p>Description should come here<\/p>",
+        "right_column_alignment": "left",
+        "right_column_alignment_mobile": "left",
+        "link": "shopify:\/\/collections\/casablanca-1",
+        "link_text": "Shop Now",
+        "button_style": "btn--secondary",
+        "link_2": "",
+        "link_text_2": "",
+        "button_style_2": "btn--secondary",
+        "focal_point": "image_presentation",
+        "mobile_focal_point": "image_presentation",
+        "text_color": "#ffffff",
+        "button_background_color": "#ffffff",
+        "button_text_color": "#000000",
+        "background_color": "#000000",
+        "color_overlay": "#000000",
+        "color_overlay_gradient": "",
+        "overlay_opacity": 0,
+        "enable_animation": true,
+        "show_frame": true,
+        "full_width": false,
+        "section_padding": "section--vertical-padding-top-bottom"
+      }
+    },
+    "featured_collection_slider_FpPKzU": {
+      "type": "featured-collection-slider",
+      "blocks": {
+        "collection_jdq4tb": {
+          "type": "collection",
+          "settings": {
+            "show_view_all": true,
+            "collection": "trending-near-you",
+            "collection_name": ""
+          }
+        }
+      },
+      "block_order": [
+        "collection_jdq4tb"
+      ],
+      "disabled": true,
+      "custom_css": [
+        "h2 {color: red;}"
+      ],
+      "settings": {
+        "heading": "Trending Near You",
+        "heading_tag": "h2",
+        "subheading": "",
+        "link": "",
+        "link_text": "",
+        "maximum_products": 8,
+        "columns": "4",
+        "mobile_columns": "2",
+        "enable_animation": true,
+        "divider_style": "none",
+        "section_padding": "section--vertical-padding-top-bottom"
+      }
+    },
+    "featured_collection_grid_PAmchp": {
+      "type": "featured-collection-grid",
+      "blocks": {
+        "collection_CDywdh": {
+          "type": "collection",
+          "settings": {
+            "collection": "trending-near-you"
+          }
+        }
+      },
+      "block_order": [
+        "collection_CDywdh"
+      ],
+      "custom_css": [],
+      "settings": {
+        "heading": "Trending Near You",
+        "heading_tag": "h2",
+        "subheading": "",
+        "link": "shopify:\/\/collections\/trending-near-you",
+        "link_text": "Shop Now",
+        "maximum_collections": 4,
+        "columns": "4",
+        "mobile_columns": "2",
+        "enable_animation": true,
+        "divider_style": "none",
+        "section_padding": "section--vertical-padding-top-bottom"
+      }
+    },
+    "promo_banner_KcArYc": {
+      "type": "promo-banner",
+      "disabled": true,
+      "settings": {
+        "min_height": 200,
+        "min_height_mobile": 300,
+        "left_column_width": 60,
+        "giant_heading": "",
+        "giant_heading_font_size": 100,
+        "giant_heading_font_size_mobile": 50,
+        "left_column_alignment": "left",
+        "left_column_alignment_mobile": "left",
+        "heading": "CASABLANCA",
+        "heading_tag": "h4",
+        "heading_font_class": "fs-heading-3-base",
+        "text": "<p>Description should come here<\/p>",
+        "right_column_alignment": "left",
+        "right_column_alignment_mobile": "left",
+        "link": "shopify:\/\/collections\/casablanca-1",
+        "link_text": "Shop Now",
+        "button_style": "btn--secondary",
+        "link_2": "",
+        "link_text_2": "",
+        "button_style_2": "btn--secondary",
+        "focal_point": "image_presentation",
+        "mobile_focal_point": "image_presentation",
+        "text_color": "#ffffff",
+        "button_background_color": "#ffffff",
+        "button_text_color": "#000000",
+        "background_color": "#000000",
+        "color_overlay": "#000000",
+        "color_overlay_gradient": "",
+        "overlay_opacity": 0,
+        "enable_animation": true,
+        "show_frame": true,
+        "full_width": false,
+        "section_padding": "section--vertical-padding-top-bottom"
+      }
+    },
+    "blog_posts_aNtUVT": {
+      "type": "blog-posts",
+      "disabled": true,
+      "settings": {
+        "heading": "Blog posts",
+        "subheading": "",
+        "button_link": "",
+        "link_text": "View all posts",
+        "display_type": "all",
+        "blog": "ashluxe-s-new-olympiad-2-0-sports-collection-debuts-at-high-energy-vertical-rave",
+        "max_articles": 2,
+        "show_tags": true,
+        "show_author": true,
+        "show_date": true,
+        "show_excerpt": true,
+        "show_featured_image": true,
+        "aspect_ratio": "landscape",
+        "enable_animation": true,
+        "divider_style": "none",
+        "section_padding": "section--vertical-padding-top-bottom"
+      }
+    },
+    "featured_collection_grid_wknKRH": {
+      "type": "featured-collection-grid",
+      "blocks": {
+        "collection_BbnQ8R": {
+          "type": "collection",
+          "settings": {
+            "collection": "accessories"
+          }
+        }
+      },
+      "block_order": [
+        "collection_BbnQ8R"
+      ],
+      "settings": {
+        "heading": "Accessories",
+        "heading_tag": "h2",
+        "subheading": "<p>Elevate your style for less! Discover must-have accessories up to 90% off this Black Friday – The finishing touches to complete your look!<\/p>",
+        "link": "shopify:\/\/collections\/accessories",
+        "link_text": "Shop Now",
+        "maximum_collections": 4,
+        "columns": "4",
+        "mobile_columns": "2",
+        "enable_animation": true,
+        "divider_style": "none",
+        "section_padding": "section--vertical-padding-top-bottom"
+      }
+    },
+    "d71df2af-ba99-428a-9772-57ebe99ef94d": {
+      "type": "newsletter-compact",
+      "blocks": {
+        "template--15305459073231__d71df2af-ba99-428a-9772-57ebe99ef94d-1668035253c173f759-0": {
+          "type": "text_content",
+          "settings": {
+            "width": "600",
+            "title": "SIGN UP TO STAY AHEAD",
+            "heading_tag": "h2",
+            "heading_font_class": "fs-heading-4-base",
+            "subheading": "",
+            "subheading_tag": "h3",
+            "subheading_font_class": "fs-heading-6-base",
+            "text": "<p>Get 10% off your first order. Subscribe to our emails and stay ahead with the latest style news, promotions and exclusive drops.<\/p>",
+            "text_font_class": "fs-body-75"
+          }
+        },
+        "template--15305459073231__d71df2af-ba99-428a-9772-57ebe99ef94d-1668035253c173f759-1": {
+          "type": "newsletter_signup",
+          "settings": {
+            "signup_link_text": "Sign up",
+            "footer_text": "<p>By completing this form, you are signing up to receive our emails and can unsubscribe at any time.<\/p>"
+          }
+        }
+      },
+      "block_order": [
+        "template--15305459073231__d71df2af-ba99-428a-9772-57ebe99ef94d-1668035253c173f759-0",
+        "template--15305459073231__d71df2af-ba99-428a-9772-57ebe99ef94d-1668035253c173f759-1"
+      ],
+      "settings": {
+        "spacing_mode": "between",
+        "alignment": "left",
+        "focal_point": "image_presentation",
+        "focal_point_mobile": "image_presentation",
+        "background_color": "#f9f9f9",
+        "text_color": "#000000",
+        "input_color": "#000000",
+        "input_background": "#ffffff",
+        "button_background_color": "#000000",
+        "button_text_color": "#ffffff",
+        "color_overlay": "#000000",
+        "color_overlay_gradient": "",
+        "overlay_opacity": 0,
+        "enable_animation": true,
+        "divider_style": "none",
+        "section_padding": "section--vertical-padding-top-bottom"
+      }
+    },
+    "1726154719ccab1611": {
+      "type": "apps",
+      "settings": {
+        "heading": "",
+        "enable_animation": true,
+        "divider_style": "none",
+        "section_padding": "section--vertical-padding-top-only"
+      }
+    }
+  },
+  "order": [
+    "slideshow_EUhekY",
+    "featured_collection_slider_W8YUtd",
+    "gallery_carousel_ciNTWR",
+    "promotion_bar_jqqpBa",
+    "featured_collection_grid_k4wWCn",
+    "image_hero_meENGL",
+    "featured_collection_grid_b8CDU7",
+    "image_with_text_mNaHrw",
+    "promo_banner_jCaj8c",
+    "featured_collection_slider_FpPKzU",
+    "featured_collection_grid_PAmchp",
+    "promo_banner_KcArYc",
+    "blog_posts_aNtUVT",
+    "featured_collection_grid_wknKRH",
+    "d71df2af-ba99-428a-9772-57ebe99ef94d",
+    "1726154719ccab1611"
+  ]
+}

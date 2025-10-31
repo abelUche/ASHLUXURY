@@ -1,0 +1,351 @@
+{%- liquid
+  assign swatch_options = settings.swatch_options | downcase | split: ', '
+  assign chip_options = settings.chip_options | downcase | split: ', '
+
+  # Sibling products
+  # Merchants often make the mistake of inputting sibling_collection instead of the
+  # documented siblings_collection. We now support both to help with support debt.
+  assign sibling_products = product.metafields.stiletto.sibling_collection.value.products | default: product.metafields.stiletto.siblings_collection.value.products
+
+  case settings.swatch_shape
+    when 'rectangle'
+      case block_settings.swatch_size
+        when 'large'
+          assign swatch_width = 72
+        when 'medium'
+          assign swatch_width = 60
+        else
+          assign swatch_width = 44
+      endcase
+    else
+      case block_settings.swatch_size
+        when 'large'
+          assign swatch_width = 48
+        when 'medium'
+          assign swatch_width = 38
+        else
+          assign swatch_width = 30
+      endcase
+  endcase
+
+  assign swatch_image_width = swatch_width | times: 2
+
+  capture swatch_style
+    echo '--swatch-width: [[sw]]px;' | replace: '[[sw]]', swatch_width
+    echo '--swatch-image-fit: [[sif]];' | replace: '[[sif]]', settings.swatch_image_fit
+  endcapture
+-%}
+
+{% comment %} Siblings {% endcomment %}
+{%- if show_siblings
+  and product.metafields.stiletto.sibling_option_name
+  and sibling_products
+  and settings.siblings_option_name != blank
+-%}
+  <div class="product__block product__block--medium" data-sibling-products>
+    <div class="product__label-wrapper">
+      <label class="product__label fs-body-100">
+        {{ settings.siblings_option_name }}:
+        <span class="t-opacity-70" data-sibling-label-value>
+          {{- product.metafields.stiletto.sibling_option_name -}}
+        </span>
+      </label>
+    </div>
+    <div class="product__color-swatches" style="{{ swatch_style }}">
+      <div class="product__color-swatches--inner">
+        {%- for sibling_product in sibling_products -%}
+          {% render 'product-swatch',
+            context: 'product-page',
+            prod: product,
+            forloop_index: forloop.index,
+            swatch_size: block_settings.swatch_size,
+            swatch_image_width: swatch_image_width,
+            sibling_product: sibling_product,
+            option_name: settings.siblings_option_name,
+            option_value: sibling_product.metafields.stiletto.sibling_option_name
+          %}
+        {%- endfor -%}
+      </div>
+    </div>
+  </div>
+{%- endif -%}
+
+{%- unless product.has_only_default_variant -%}
+  {%- liquid
+    assign variant_popup_page = pages[block_settings.variant_popup_page]
+    assign variant_popup_content_exists = false
+    assign variant_popup_option = ''
+
+    if block_settings.variant_popup_option != blank and block_settings.variant_popup_text != blank and variant_popup_page.content != blank
+      assign variant_popup_content_exists = true
+      assign variant_popup_option = block_settings.variant_popup_option | downcase
+    endif
+  -%}
+
+  
+  <a target="_blank" href="/pages/size-guide" class="pdp-mobile-size-guide first fs-body-50 t-opacity-60">Size Guide*</a>
+  <button id="product-variant-size-select" class="btn product-variant-size-select">Select Size</button>
+  
+  <div
+    class="product__controls-group product__variants-wrapper product__block product__block--medium"
+    data-enable-dynamic-product-options="{{ settings.enable_dynamic_product_options }}"
+    data-current-variant-id="{{ product.selected_or_first_available_variant.id }}"
+    style="{{ swatch_style }}"
+    {{ block.shopify_attributes }}
+  >
+    {%- for option in product.options_with_values -%}
+      {%- liquid
+        assign option_name = option.name | downcase
+        assign show_popup_trigger = false
+        assign rendered_popup_trigger = ''
+        assign option_values = ''
+
+        if variant_popup_content_exists and option_name == variant_popup_option
+          assign show_popup_trigger = true
+        endif
+      -%}
+
+      {% if show_popup_trigger %}
+        {% capture rendered_popup_trigger %}
+          {%
+            render 'product-block-information-popup' with
+            block: block,
+            popup_page_target: block_settings.variant_popup_page,
+            popup_page: variant_popup_page,
+            icon: block_settings.variant_popup_icon,
+            custom_icon_image: block_settings.custom_icon_image,
+            text: block_settings.variant_popup_text
+          %}
+        {% endcapture %}
+      {% endif %}
+
+      {% comment %}
+        All inputs that have `name=options[Name]` will be picked up by
+        ProductForm, registered as an option input, and made available
+        at ProductForm.optionsInputs
+      {% endcomment %}
+      {%- capture option_values -%}
+        <select
+          id="option{{ option.position }}"
+          name="options[{{ option.name | escape }}]"
+          class="
+            input
+            {% if settings.enable_dynamic_product_options %}
+              dynamic-variant-input
+            {% endif %}
+          "
+          data-index="option{{ forloop.index }}"
+        >
+          {%- for value in option.values -%}
+            <option
+              data-value-handle="{{ value | handleize }}--{{ forloop.index }}"
+              value="{{ value | escape }}"
+              {%- if option.selected_value == value -%}
+                selected="selected"
+              {%- endif -%}
+            >
+              {{ value }}
+            </option>
+          {%- endfor -%}
+        </select>
+      {%- endcapture -%}
+
+      {% capture rendered_option_inner %}
+        {%- if swatch_options contains option_name -%}
+          <!-- Handle swatches -->
+          <div
+            class="product__color-swatches"
+            data-option-buttons
+            data-product-option="option{{ option.position }}"
+          >
+            <div
+              class="
+                product__color-swatches--inner
+                {% if settings.enable_dynamic_product_options %}
+                  dynamic-variant-input-wrap
+                {% endif %}
+              "
+              data-index="option{{ forloop.index }}"
+            >
+              {%- for value in option.values -%}
+                {% render 'product-swatch',
+                  context: 'product-page',
+                  prod: product,
+                  forloop_index: forloop.index,
+                  swatch_size: block_settings.swatch_size,
+                  swatch_image_width: swatch_image_width,
+                  option_index: option.position,
+                  option_name: option_name,
+                  option_value: value,
+                  selected_value: option.selected_value
+                %}
+              {%- endfor -%}
+
+              {{ option_values }}
+            </div>
+          </div>
+        {%- elsif chip_options contains option_name -%}
+          <!-- Handle chips -->
+          <div>
+            <div
+              class="
+                product__color-chips
+                {% if settings.enable_dynamic_product_options %}
+                  dynamic-variant-input-wrap
+                {% endif %}
+              "
+              data-option-buttons
+              data-product-option="option{{ option.position }}"
+              data-index="option{{ forloop.index }}"
+              data-layout="{{ block_settings.chip_layout }}"
+            >
+              {%- for value in option.values -%}
+                <button
+                  type="button"
+                  data-button
+                  data-label="{{ value | url_encode }}"
+                  aria-label="{{ value | replace: '"', "'" }}"
+                  data-option-value="{{ value | escape }}"
+                  data-option-handle="{{ value | handleize }}--{{ forloop.index }}"
+                  class="
+                    product__chip
+                    {% if option.selected_value == value %}
+                      selected
+                    {% endif %}
+                    {% if settings.enable_dynamic_product_options %}
+                      dynamic-variant-button
+                    {% endif %}
+                  "
+                >
+                  {{ value }}
+                </button>
+              {%- endfor -%}
+  
+              {{ option_values }}
+            </div>
+            <a target="_blank" href="/pages/size-guide" class="pdp-desktop-size-guide fs-body-50 t-opacity-60">Size Guide*</a>
+          </div>
+        {%- else -%}
+          <div
+            class="
+              select-wrapper
+              {% if settings.enable_dynamic_product_options %}
+                dynamic-variant-input-wrap
+              {% endif %}
+            "
+            data-index="option{{ forloop.index }}"
+          >
+            {{ option_values }}
+
+            {% render 'icon' with icon: 'chevron-small' %}
+          </div>
+        {%- endif -%}
+      {% endcapture %}
+
+      {% capture rendered_option %}
+        {% if option_name == 'size' %}
+        <div id="product-variant-size-modal" class="product-variant-size">
+          <div class="product-variant-size-inner">
+            <p style="font-size: 16px; margin: 0;">Select size</p>
+        {% endif %}
+
+            <div
+              class="js-enabled product__option {% if option.name == 'Season' and option.values.size == 1 %}dni{% endif %}"
+              data-product-option
+            >
+              <div class="product__label-wrapper">
+                {% comment %} <label class="product__label fs-body-100 t-opacity-70" for="option{{ option.position }}">
+                  {{ option.name }}
+                  <span class="t-opacity-70" data-selected-value-for-option data-option-name="option{{ option.position }}">
+                    {{- option.selected_value -}}
+                  </span>
+                </label> {% endcomment %}
+              </div>
+              {{ rendered_option_inner }}
+              {{ rendered_popup_trigger }}
+              
+              {% if option_name == 'size' %}
+                <p style="font-size: 10px;" class="mt3 mb0">
+                  Need help finding your size? Try our <a target="_blank" href="/pages/size-guide" class="pdp-mobile-size-guide fs-body-50 t-opacity-60">Size Guide*</a>
+                  {% comment %} <button id="size-chart-button" style="font-size: 10px; color: inherit;" class="size-chart-button"> size chart</button> {% endcomment %}
+                </p>
+
+                <button id="product-variant-size-add" class="btn  product-variant-size-add w-100" style="background-color: #0a0908; color: #fff; margin-top: 24px;">Done</button>  
+              {% endif %}
+            </div>
+
+        {% if option_name == 'size' %}
+          </div>
+        </div>
+        {% endif %}
+      {% endcapture %}
+
+      {%- comment -%}Due to dynamic product options, options will be displayed in order of appearance{%- endcomment -%}
+      {{ rendered_option }}
+    {% endfor %}
+
+    {%- if settings.enable_dynamic_product_options -%}
+      <script type="application/json" data-variant-json>
+        {{ product.variants | json }}
+      </script>
+    {%- endif -%}
+  </div>
+{% endunless %}
+
+
+<script>
+  document.addEventListener("DOMContentLoaded", function() {
+    const btn = document.getElementById("product-variant-size-select");
+    const modal = document.getElementById("product-variant-size-modal");
+    const add = document.getElementById("product-variant-size-add");
+    
+    btn.addEventListener("click", function() {
+      modal.style.top = window.scrollY + "px";
+      modal.classList.toggle("active");
+      document.body.style.overflow = 'hidden'; // ❌ disable background scroll
+      
+      if (modal.classList.contains("active")) {
+        // place modal 60px below current scroll
+      }
+    
+    });
+    
+    modal.addEventListener("click", function (e) {
+      // Check if the click target is the modal itself, not a child element
+      if (e.target === modal) {
+        modal.classList.remove("active");
+        document.body.style.overflow = ''; // ✅ restore scroll
+      }
+    });
+
+    const variantButtons = document.querySelectorAll('.dynamic-variant-button');
+    const sizeSelectButton = document.getElementById('product-variant-size-select');
+
+    if (variantButtons.length > 0 && sizeSelectButton) {
+      variantButtons.forEach(button => {
+        button.addEventListener('click', function () {
+          // Set the size select button's text to the clicked button's text
+          sizeSelectButton.textContent = this.textContent.trim();
+        });
+      });
+    }
+
+    add.addEventListener("click", function() {
+      modal.classList.remove("active");
+      document.body.style.overflow = ''; // ✅ restore scroll
+       {% comment %} const addButton = document.querySelector("button[name='add']");
+
+        if (addButton) {
+          // Automatically click the button
+          addButton.click();
+          console.log("Button clicked automatically!");
+        } else {
+          console.log("No button with name='add' found.");
+        } {% endcomment %}
+    });
+
+    {% comment %} modal.addEventListener("click", function() {
+      modal.classList.remove("active");
+    }) {% endcomment %}
+  });
+</script>

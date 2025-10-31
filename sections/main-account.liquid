@@ -1,0 +1,160 @@
+<div class="containerAlt">
+  <h1 style="padding: 2rem 0rem" class="account__heading ff-heading fs-heading-2-base">{{ 'account.title' | t }}</h1>
+
+  <div class="account-container">
+    {% render 'customer-sidebar', active: 'account' %}
+
+    <div class="mainbar">
+      <div class="w-50 account-main">
+        <div>
+          <h1 class="lh-title">Hi {{ customer.name }},</h1>
+
+          <div class="flex" style="justify-content: space-between">
+            <div style="color:#ABABAB; width:50%">
+              Welcome back! Use these quick links to easily find what you need.
+            </div>
+            <a class="account__logout custom-btn" href="{{ routes.account_logout_url }}">
+              {{- 'account.log_out' | t -}}
+            </a>
+          </div>
+        </div>
+
+        {% comment %}
+          <div>
+            <a target="_blank" href="/account/login?return_url=%2Faccount%3F_fd%3D0%26pb%3D0" class="forgot_password__link"><button type="button" class="btn btn--text-link" data-toggle aria-controls="register-form">{{ 'customer.login.forgot_password' | t }}</a></li>
+          </div>
+        {% endcomment %}
+
+        {% comment %} <div class="account-card">
+          <h3 class="">Change Password</h3>
+          <span
+            >Your style is timeless—your security should be too. If you suspect unusual activities, update your password
+            to ensure a safe and seamless shopping experience, keeping your account and personal details protected.</span
+          >
+          <div style="margin-top:1rem">
+            <a href="#" class="custom-btn-alt">Change password </a>
+          </div>
+        </div> {% endcomment %}
+
+        <div class="account-card">
+          <h3 class="">Return an Item</h3>
+          <span
+            >Need to return an item? Start your return easily following our
+            <a style="text-decoration: underline" href="/pages/refund-policy">return policy</a>, and reach out to
+            <a style="text-decoration: underline" href="/policies/contact-information">support</a> if you need any help.</span
+          >
+          <div style="margin-top:1rem">
+            <a href="/pages/start-return" class="custom-btn-alt">Start return</a>
+          </div>
+        </div>
+
+        <div class="account-card">
+          <h3 class="">Order History</h3>
+          {% paginate customer.orders by 2 %}
+            {%- if customer.orders.size > 0 -%}
+              {%- for order in customer.orders -%}
+                {%- for item in order.line_items -%}
+                  <div class="flex pv2">
+                    <div style="width:120px">
+                      <img src="{{ settings.speedsize_url_pfx_https -}}{{ item.image | image_url: width: 120 }}" alt="item.image | escape }}">
+                    </div>
+                    <div class="ml2">
+                      <div class="pb1">{{ item.title }}</div>
+                      <div class="flex">
+                        <div class="mr3">{{ item.final_line_price | money }}</div>
+                        {%- for option in item.variant -%}
+                          <div class="mr3">{{ option.value }}</div>
+                        {%- endfor -%}
+                      </div>
+                    </div>
+                  </div>
+                {%- endfor -%}
+              {%- endfor -%}
+            {%- else -%}
+              <span>You have are yet to make any order.</span>
+            {%- endif -%}
+          {% endpaginate %}
+
+          <div class="flex" style="margin-top:1rem; gap: 1rem">
+            <a href="/pages/order-history" class="custom-btn-alt">View History</a>
+            <a href="/" class="custom-btn">Continue Shopping</a>
+          </div>
+        </div>
+
+        <div>
+          <h1 class="lh-title">Account Details</h1>
+          <div style="margin-top: 1rem; gap: 0.5rem" class="account-card">
+            <div class="form-field">
+              <label class="input-label" for="CustomerFName">First Name</label>
+              <input
+                type="text"
+                class="custom-input"
+                name="customer[first_name]"
+                id="CustomerFName"
+                value="{{customer.first_name | escape}}"
+                autocomplete="given-name"
+                placeholder="Enter first name"
+                {% if form.errors contains 'first_name' %}
+                  aria-invalid="true"
+                {% endif %}
+              >
+            </div>
+            <div class="form-field">
+              <label class="input-label" for="CustomerLName">Last Name</label>
+              <input
+                type="text"
+                class="custom-input"
+                name="customer[last_name]"
+                id="CustomerLName"
+                value="{{customer.last_name | escape}}"
+                autocomplete="given-name"
+                placeholder="Enter last name"
+                {% if form.errors contains 'last_name' %}
+                  aria-invalid="true"
+                {% endif %}
+              >
+            </div>
+            <div class="form-field">
+              <label class="input-label" for="CustomerEmail">Email</label>
+              <input
+                type="email"
+                class="custom-input"
+                name="customer[email]"
+                id="CustomerEmail"
+                value="{{customer.email | escape}}"
+                autocomplete="email"
+                autocorrect="off"
+                placeholder="Enter your email"
+                autocapitalize="off"
+                {% if form.errors contains 'email' %}
+                  aria-invalid="true"
+                {% endif %}
+              >
+            </div>
+
+            <div style="margin-top: 1rem"><a href="/" class="custom-btn-alt">Edit Details</a></div>
+          </div>
+        </div>
+
+        <!--
+          div>
+            <h2>{{ 'customer.account.details' | t }}</h2>
+
+            {{ customer.default_address | format_address }}
+
+            <a href="{{ routes.account_addresses_url }}">
+              {{ 'customer.account.view_addresses' | t }} ({{ customer.addresses_count }})
+            </a>
+          </div
+        -->
+      </div>
+    </div>
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "t:sections.main-account.name",
+  "settings": []
+}
+{% endschema %}

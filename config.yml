@@ -1,0 +1,6 @@
+development:
+  password: shptka_b310f5d9c70a3fcf98562608bd42221c
+  theme_id: "147196969114"
+  store: ashluxury-dev.myshopify.com
+  ignore_files:
+  - config/settings_data.json

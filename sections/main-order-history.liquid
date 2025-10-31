@@ -1,0 +1,52 @@
+<div class="containerAlt">
+<h1 style="padding: 2rem 0rem" class="account__heading ff-heading fs-heading-2-base">{{ 'account.title' | t }}</h1>
+
+<div class="account-container">
+  {% render 'customer-sidebar', active: 'orders' %}
+
+  <div class="mainbar">
+    <div class="w-50 account-main">
+
+
+      <h3 class="">Order History</h3>
+      <div class="account-card">
+        {% paginate customer.orders by 2 %}
+          {%- if customer.orders.size > 0 -%}
+            {%- for order in customer.orders -%}
+              {%- for item in order.line_items -%}
+                <div class="flex pv2">
+                  <div style="width:120px">
+                    <img src="{{ settings.speedsize_url_pfx_https -}}{{ item.image | image_url: width: 120 }}" alt="item.image | escape }}">
+                  </div>
+                  <div class="ml2">
+                    <div class="pb1">{{ item.title }}</div>
+                    <div class="flex">
+                      <div class="mr3">{{ item.final_line_price | money }}</div>
+                      {%- for option in item.variant -%}
+                        <div class="mr3">{{ option.value }}</div>
+                      {%- endfor -%}
+                    </div>
+                  </div>
+                </div>
+              {%- endfor -%}
+            {%- endfor -%}
+          {%- else -%}
+            <span>You have are yet to make any order.</span>
+          {%- endif -%}
+        {% endpaginate %}
+
+        <div class="flex" style="margin-top:1rem; gap: 1rem">
+          {% comment %} <a href="/account/orders" class="custom-btn-alt">View History</a> {% endcomment %}
+          <a href="/" class="custom-btn">Continue Shopping</a>
+        </div>
+      </div>
+  </div>
+</div>
+</div>
+
+{% schema %}
+{
+"name": "t:sections.main-order-history.name",
+"settings": []
+}
+{% endschema %}

@@ -1,0 +1,384 @@
+{
+  "sections": {
+    "16558445044f80743b": {
+      "type": "image-hero",
+      "blocks": {
+        "d0cd2366-7930-4809-80d7-2b38d2d4fb07": {
+          "type": "heading",
+          "settings": {
+            "title": "Seasonal Favorites",
+            "heading_tag": "h2",
+            "heading_font_class": "fs-heading-display-3"
+          }
+        },
+        "8a49de45-4784-4f5d-adcf-b87e81e76548": {
+          "type": "subheading",
+          "settings": {
+            "subheading": "",
+            "subheading_tag": "h2",
+            "subheading_font_class": "fs-heading-6-base"
+          }
+        },
+        "d525a297-b0ac-4079-a90c-68d26f07aae7": {
+          "type": "button",
+          "settings": {
+            "link": "shopify:\/\/collections\/new-in",
+            "link_text": "Shop Now",
+            "button_style": "btn--callout"
+          }
+        }
+      },
+      "block_order": [
+        "d0cd2366-7930-4809-80d7-2b38d2d4fb07",
+        "8a49de45-4784-4f5d-adcf-b87e81e76548",
+        "d525a297-b0ac-4079-a90c-68d26f07aae7"
+      ],
+      "settings": {
+        "image_aspect": "custom",
+        "desktop_height": 100,
+        "mobile_height": 100,
+        "image": "shopify:\/\/shop_images\/Desktop_view_68.png",
+        "image_mobile": "shopify:\/\/shop_images\/Ashluxury_Mobile_44.png",
+        "focal_point": "image_presentation",
+        "mobile_focal_point": "left",
+        "media_link": "shopify:\/\/collections\/daily-paper",
+        "text_position": "flex-start_center",
+        "text_position_mobile": "flex-start_center",
+        "text_color": "#ffffff",
+        "button_background_color": "#ffffff",
+        "button_text_color": "#000000",
+        "color_overlay": "#000000",
+        "color_overlay_gradient": "",
+        "overlay_opacity": 22,
+        "enable_animation": true,
+        "section_padding": "section--vertical-padding-none"
+      }
+    },
+    "featured_collection_grid_r9H4Fw": {
+      "type": "featured-collection-grid",
+      "blocks": {
+        "collection_nUAy3n": {
+          "type": "collection",
+          "settings": {
+            "collection": "new-in"
+          }
+        }
+      },
+      "block_order": [
+        "collection_nUAy3n"
+      ],
+      "settings": {
+        "heading": "What's New",
+        "heading_tag": "h2",
+        "subheading": "<p>Discover the latest trends and freshest styles in our New Arrivals section. We're constantly updating with new releases every week, so be sure to check back often to stay ahead of the fashion curve. Find your next favorite look today! <\/p>",
+        "link": "shopify:\/\/collections\/new-in",
+        "link_text": "Shop Now",
+        "maximum_collections": 4,
+        "columns": "4",
+        "mobile_columns": "1",
+        "enable_animation": true,
+        "divider_style": "none",
+        "section_padding": "section--vertical-padding-top-bottom"
+      }
+    },
+    "image_with_text_CEbnAA": {
+      "type": "image-with-text",
+      "blocks": {
+        "heading_GihDzC": {
+          "type": "heading",
+          "settings": {
+            "title": "Elegance Redefined",
+            "heading_tag": "h2",
+            "heading_font_class": "fs-heading-display-3"
+          }
+        },
+        "subheading_zJirxW": {
+          "type": "subheading",
+          "settings": {
+            "subheading": "Discover the essence of luxury with our exclusive Women’s Collection, where sophistication meets unparalleled style.",
+            "subheading_tag": "h3",
+            "subheading_font_class": "fs-heading-5-base"
+          }
+        },
+        "button_VXXznt": {
+          "type": "button",
+          "settings": {
+            "link": "shopify:\/\/collections\/women",
+            "link_text": "Shop Now",
+            "button_style": "btn--callout"
+          }
+        }
+      },
+      "block_order": [
+        "heading_GihDzC",
+        "subheading_zJirxW",
+        "button_VXXznt"
+      ],
+      "settings": {
+        "image_position": "right",
+        "text_alignment": "left",
+        "image": "shopify:\/\/shop_images\/Ashluxury_Desktop_38.png",
+        "aspect_ratio": "natural",
+        "focal_point": "image_presentation",
+        "image_caption": "",
+        "show_small_image": true,
+        "image_small": "shopify:\/\/shop_images\/JWanderson-SMALLJWACORNERBAGwhite.png",
+        "image_small_aspect_ratio": "square",
+        "image_small_focal_point": "image_presentation",
+        "background_color": "",
+        "text_color": "#000000",
+        "button_background_color": "#000000",
+        "button_text_color": "#ffffff",
+        "enable_animation": true,
+        "divider_style": "none",
+        "section_padding": "section--vertical-padding-top-bottom"
+      }
+    },
+    "featured_collection_grid_KkieAG": {
+      "type": "featured-collection-grid",
+      "blocks": {
+        "collection_MnwF4L": {
+          "type": "collection",
+          "settings": {
+            "collection": "trendy-looks"
+          }
+        }
+      },
+      "block_order": [
+        "collection_MnwF4L"
+      ],
+      "settings": {
+        "heading": "Trending Now",
+        "heading_tag": "h2",
+        "subheading": "<p>Step up your style game with our latest trendy looks! Explore fashion-forward pieces that will elevate your wardrobe effortlessly.<\/p>",
+        "link": "shopify:\/\/collections\/trendy-looks",
+        "link_text": "Shop Now",
+        "maximum_collections": 4,
+        "columns": "4",
+        "mobile_columns": "1",
+        "enable_animation": true,
+        "divider_style": "none",
+        "section_padding": "section--vertical-padding-top-bottom"
+      }
+    },
+    "shoppable_feature_Gd997i": {
+      "type": "shoppable-feature",
+      "blocks": {
+        "hotspot_cCkJJm": {
+          "type": "hotspot",
+          "settings": {
+            "product_item": "human-made-crazy-coverall-jacket-1-olive-drab",
+            "horizontal_position": 56,
+            "vertical_position": 73
+          }
+        },
+        "hotspot_8i3DAM": {
+          "type": "hotspot",
+          "settings": {
+            "product_item": "human-made-crazy-painter-pants-beige",
+            "horizontal_position": 43,
+            "vertical_position": 35
+          }
+        },
+        "hotspot_YcXcyw": {
+          "type": "hotspot",
+          "settings": {
+            "product_item": "human-made-6-panel-cap-2-navy",
+            "horizontal_position": 53,
+            "vertical_position": 96
+          }
+        },
+        "hotspot_gg8T8Q": {
+          "type": "hotspot",
+          "settings": {
+            "product_item": "rhude-rhude-racing-sneaker-navy-tan-white",
+            "horizontal_position": 57,
+            "vertical_position": 8
+          }
+        },
+        "hotspot_bXbkgY": {
+          "type": "hotspot",
+          "settings": {
+            "product_item": "daily-paper-metronome-ss-t-shirt-white",
+            "horizontal_position": 43,
+            "vertical_position": 63
+          }
+        }
+      },
+      "block_order": [
+        "hotspot_cCkJJm",
+        "hotspot_8i3DAM",
+        "hotspot_YcXcyw",
+        "hotspot_gg8T8Q",
+        "hotspot_bXbkgY"
+      ],
+      "settings": {
+        "image": "shopify:\/\/shop_images\/1L1A1633-Edit_1.png",
+        "image_position": "left",
+        "image_size": 54,
+        "aspect_ratio": "portrait_alt",
+        "heading": "Elevate Your Style with Handcrafted Luxury",
+        "heading_tag": "h2",
+        "subheading": "<p>Each piece is meticulously handcrafted to perfection, embodying the essence of luxury and sophistication.<\/p>",
+        "link": "shopify:\/\/collections\/human-made",
+        "link_text": "Shop now",
+        "button_style": "btn--callout",
+        "enable_animation": true,
+        "divider_style": "none",
+        "section_padding": "section--vertical-padding-top-bottom",
+        "content_position_desktop": "inside"
+      }
+    },
+    "featured_collection_grid_V4DnfV": {
+      "type": "featured-collection-grid",
+      "blocks": {
+        "collection_RX8yLP": {
+          "type": "collection",
+          "settings": {
+            "collection": "slides"
+          }
+        }
+      },
+      "block_order": [
+        "collection_RX8yLP"
+      ],
+      "settings": {
+        "heading": "Slides",
+        "heading_tag": "h2",
+        "subheading": "<p>Strong, yet soft to the touch. Slide into comfort.<\/p>",
+        "link": "shopify:\/\/collections\/slides",
+        "link_text": "Shop Now",
+        "maximum_collections": 4,
+        "columns": "4",
+        "mobile_columns": "1",
+        "enable_animation": true,
+        "divider_style": "none",
+        "section_padding": "section--vertical-padding-top-bottom"
+      }
+    },
+    "gallery_carousel_K99TGp": {
+      "type": "gallery-carousel",
+      "blocks": {
+        "image_9A3HYe": {
+          "type": "image",
+          "settings": {
+            "image": "shopify:\/\/shop_images\/Card_11.png",
+            "focal_point": "image_presentation",
+            "title": "The Art of Femininity",
+            "text": "<p>Celebrate your unique beauty with pieces that tell your story<em>. <\/em><a href=\"\/collections\/women-collection\" title=\"Women Collection\"><em><strong>Shop Now<\/strong><\/em><\/a><\/p>"
+          }
+        },
+        "image_bzLUgy": {
+          "type": "image",
+          "settings": {
+            "image": "shopify:\/\/shop_images\/Ashluxury_Desktop_37.png",
+            "focal_point": "image_presentation",
+            "title": "Importance of Accessorizing",
+            "text": "<p><em> Accessories are like the cherry on top of a sundae when it comes to,,,  <\/em><a href=\"\/blogs\/news\/elevate-your-style-importance-of-accessorizing\" target=\"_blank\" title=\"Elevate your style: Importance of Accessorizing.\"><em><strong>learn More<\/strong><\/em><\/a><\/p>"
+          }
+        },
+        "image_tkQGVk": {
+          "type": "image",
+          "settings": {
+            "image": "shopify:\/\/shop_images\/Card_3.png",
+            "focal_point": "image_presentation",
+            "title": "T- Shirts",
+            "text": "<p><em>Up your steeze in our Tees, Shop our wide range of luxury T-shirts.<\/em><a href=\"\/collections\/t-shirts-1\" title=\"T-Shirts\"><em> <\/em><em><strong>Shop Now<\/strong><\/em><\/a><\/p>"
+          }
+        },
+        "image_HaBE6A": {
+          "type": "image",
+          "settings": {
+            "image": "shopify:\/\/shop_images\/Ashluxury_Desktop_37.png",
+            "focal_point": "image_presentation",
+            "title": "Importance of Accessorizing",
+            "text": "<p><em> Accessories are like the cherry on top of a sundae when it comes to,,,  <\/em><a href=\"\/blogs\/news\/elevate-your-style-importance-of-accessorizing\" target=\"_blank\" title=\"Elevate your style: Importance of Accessorizing.\"><em><strong>learn More<\/strong><\/em><\/a><\/p>"
+          }
+        }
+      },
+      "block_order": [
+        "image_9A3HYe",
+        "image_bzLUgy",
+        "image_tkQGVk",
+        "image_HaBE6A"
+      ],
+      "settings": {
+        "heading": "Curated Style & Collections",
+        "heading_tag": "h2",
+        "subheading": "",
+        "link": "",
+        "link_text": "",
+        "columns": "2",
+        "mobile_columns": "1",
+        "loop_carousel": true,
+        "aspect_ratio": "square",
+        "image_caption_style": "beneath",
+        "image_caption_size": "fs-body-150",
+        "overlay_text_background_style": "gradient",
+        "overlay_text_color": "#ffffff",
+        "overlay_text_background": "#000000",
+        "enable_animation": true,
+        "divider_style": "none",
+        "section_padding": "section--vertical-padding-top-bottom"
+      }
+    },
+    "d71df2af-ba99-428a-9772-57ebe99ef94d": {
+      "type": "newsletter-compact",
+      "blocks": {
+        "template--15305459073231__d71df2af-ba99-428a-9772-57ebe99ef94d-1668035253c173f759-0": {
+          "type": "text_content",
+          "settings": {
+            "width": "600",
+            "title": "SIGN UP TO STAY AHEAD",
+            "heading_tag": "h2",
+            "heading_font_class": "fs-heading-4-base",
+            "subheading": "",
+            "subheading_tag": "h3",
+            "subheading_font_class": "fs-heading-6-base",
+            "text": "<p>Get 10% off your first order. Subscribe to our emails and stay ahead with the latest style news, promotions and exclusive drops.<\/p>",
+            "text_font_class": "fs-body-75"
+          }
+        },
+        "template--15305459073231__d71df2af-ba99-428a-9772-57ebe99ef94d-1668035253c173f759-1": {
+          "type": "newsletter_signup",
+          "settings": {
+            "signup_link_text": "Sign up",
+            "footer_text": "<p>By completing this form, you are signing up to receive our emails and can unsubscribe at any time.<\/p>"
+          }
+        }
+      },
+      "block_order": [
+        "template--15305459073231__d71df2af-ba99-428a-9772-57ebe99ef94d-1668035253c173f759-0",
+        "template--15305459073231__d71df2af-ba99-428a-9772-57ebe99ef94d-1668035253c173f759-1"
+      ],
+      "settings": {
+        "spacing_mode": "between",
+        "alignment": "left",
+        "focal_point": "image_presentation",
+        "focal_point_mobile": "image_presentation",
+        "background_color": "#f5f5f5",
+        "text_color": "#000000",
+        "input_color": "#000000",
+        "input_background": "#ffffff",
+        "button_background_color": "#000000",
+        "button_text_color": "#ffffff",
+        "color_overlay": "#000000",
+        "color_overlay_gradient": "",
+        "overlay_opacity": 0,
+        "enable_animation": true,
+        "divider_style": "none",
+        "section_padding": "section--vertical-padding-top-bottom"
+      }
+    }
+  },
+  "order": [
+    "16558445044f80743b",
+    "featured_collection_grid_r9H4Fw",
+    "image_with_text_CEbnAA",
+    "featured_collection_grid_KkieAG",
+    "shoppable_feature_Gd997i",
+    "featured_collection_grid_V4DnfV",
+    "gallery_carousel_K99TGp",
+    "d71df2af-ba99-428a-9772-57ebe99ef94d"
+  ]
+}

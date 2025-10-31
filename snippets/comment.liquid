@@ -1,0 +1,7 @@
+<div class="comment__meta">
+  <h4 class="comment__author fs-body-75 fs-accent">{{ comment.author }}</h4>
+  <span class="comment__date fs-body-75">{{ comment.created_at | time_tag: format: 'date' }}</span>
+</div>
+<div class="comment__content">
+  {{ comment.content | replace: '//cdn.shopify.com/', settings.speedsize_url_pfx_shopify_cdn | replace: settings.speedsize_shop_domain_cdn, settings.speedsize_url_pfx_shop_domain_cdn | replace: 'https:https:', 'https:' | replace: settings.speedsize_url_pfx_duplicated, settings.speedsize_url_pfx   }}
+</div>

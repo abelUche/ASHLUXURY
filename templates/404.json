@@ -1,0 +1,164 @@
+{
+  "sections": {
+    "main": {
+      "type": "main-404",
+      "custom_css": [],
+      "settings": {}
+    },
+    "gallery_carousel_MPGHMJ": {
+      "type": "gallery-carousel",
+      "blocks": {
+        "image_EkPeF9": {
+          "type": "image",
+          "settings": {
+            "image": "shopify:\/\/shop_images\/Card_Image_1_1.png",
+            "focal_point": "image_presentation",
+            "title": "For Him",
+            "text": "<p>Step into sophistication.<\/p>",
+            "show_button": true,
+            "button_text": "Shop Now",
+            "button_link": "shopify:\/\/collections\/men"
+          }
+        },
+        "image_9EqBrU": {
+          "type": "image",
+          "settings": {
+            "image": "shopify:\/\/shop_images\/Women_Card_Image_62149133-88d1-4ec4-babb-7b88f25d28fe.png",
+            "focal_point": "image_presentation",
+            "title": "For Her",
+            "text": "<p>Confidence you can wear.<\/p>",
+            "show_button": true,
+            "button_text": "Shop Now",
+            "button_link": "shopify:\/\/collections\/women"
+          }
+        },
+        "image_G3CPMW": {
+          "type": "image",
+          "settings": {
+            "image": "shopify:\/\/shop_images\/nikeeee_1.webp",
+            "focal_point": "image_presentation",
+            "title": "Shoes",
+            "text": "<p>Walk in comfort and style.<\/p>",
+            "show_button": true,
+            "button_text": "Shop Now",
+            "button_link": "shopify:\/\/collections\/sneakers"
+          }
+        }
+      },
+      "block_order": [
+        "image_EkPeF9",
+        "image_9EqBrU",
+        "image_G3CPMW"
+      ],
+      "settings": {
+        "heading": "Check this out",
+        "heading_tag": "h2",
+        "subheading": "",
+        "link": "",
+        "link_text": "",
+        "columns": "3",
+        "mobile_columns": "1",
+        "loop_carousel": false,
+        "aspect_ratio": "square",
+        "image_caption_style": "beneath",
+        "image_caption_size": "fs-body-100",
+        "overlay_text_background_style": "gradient",
+        "overlay_text_color": "#fff",
+        "overlay_text_background": "#000000",
+        "enable_animation": true,
+        "divider_style": "none",
+        "section_padding": "section--vertical-padding-top-bottom"
+      }
+    },
+    "grid_9WJiD4": {
+      "type": "grid",
+      "blocks": {
+        "item_JzCYya": {
+          "type": "item",
+          "settings": {
+            "width": "50",
+            "height": 500,
+            "mobile_height": 500,
+            "image": "shopify:\/\/shop_images\/Card_Image_1_1.png",
+            "media_fit": "cover",
+            "focal_point": "image_presentation",
+            "mobile_focal_point": "image_presentation",
+            "text_position": "flex-start_flex-end",
+            "accent": "",
+            "title": "For Him",
+            "heading_tag": "h3",
+            "heading_font_class": "fs-heading-2-base",
+            "subheading": "<p><a href=\"\/collections\/men-collection\" title=\"Men Collection\">Explore Collection<\/a><\/p>",
+            "subheading_tag": "h4",
+            "subheading_font_class": "fs-heading-5-base",
+            "text": "",
+            "text_font_class": "fs-body-100",
+            "link": "",
+            "link_text": "",
+            "button_style": "btn--primary",
+            "background_color": "",
+            "text_color": "#ffffff",
+            "button_background_color": "#ffffff",
+            "button_text_color": "#000000",
+            "color_overlay": "#000000",
+            "color_overlay_gradient": "",
+            "overlay_opacity": 30
+          }
+        },
+        "item_4rDV4A": {
+          "type": "item",
+          "settings": {
+            "width": "50",
+            "height": 500,
+            "mobile_height": 500,
+            "image": "shopify:\/\/shop_images\/Women_Card_Image_62149133-88d1-4ec4-babb-7b88f25d28fe.png",
+            "media_fit": "cover",
+            "focal_point": "image_presentation",
+            "mobile_focal_point": "image_presentation",
+            "text_position": "flex-start_flex-end",
+            "accent": "",
+            "title": "For Her",
+            "heading_tag": "h3",
+            "heading_font_class": "fs-heading-2-base",
+            "subheading": "<p><a href=\"\/collections\/women\" title=\"Women\">Explore Collection<\/a><\/p>",
+            "subheading_tag": "h4",
+            "subheading_font_class": "fs-heading-5-base",
+            "text": "",
+            "text_font_class": "fs-body-100",
+            "link": "",
+            "link_text": "",
+            "button_style": "btn--primary",
+            "background_color": "",
+            "text_color": "#ffffff",
+            "button_background_color": "#ffffff",
+            "button_text_color": "#000000",
+            "color_overlay": "#000000",
+            "color_overlay_gradient": "",
+            "overlay_opacity": 30
+          }
+        }
+      },
+      "block_order": [
+        "item_JzCYya",
+        "item_4rDV4A"
+      ],
+      "disabled": true,
+      "settings": {
+        "heading": "",
+        "heading_tag": "h2",
+        "subheading": "",
+        "content_alignment": "center",
+        "enable_animation": true,
+        "full_width": false,
+        "spacing": 24,
+        "divider_style": "none",
+        "section_padding": "section--vertical-padding-top-bottom"
+      }
+    }
+  },
+  "order": [
+    "main",
+    "gallery_carousel_MPGHMJ",
+    "grid_9WJiD4"
+  ]
+}

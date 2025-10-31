@@ -1,0 +1,105 @@
+<style>
+      .wishlist-button-container {
+        display: flex;
+        border: 1px solid #0a0908;
+        border-radius: 40px;
+        padding: 4px;
+        gap: 8px;
+        justify-content: space-between;
+        align-items: center;
+        padding-right: 16px;
+        cursor: pointer;
+      }
+      .wishlist-button-text {
+        display: flex;
+        gap: 10px;
+        align-items: center;
+        justify-content: space-between;
+      }
+      .wishlist-button svg {
+        width: 18px !important;
+        height: 18px !important;
+        fill: #0a0908 !important;
+      }
+      .wishlist-button {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        gap: 8px;
+        border-radius: 40px;
+        padding: 16px;
+      }
+      .wishlist-button:hover {
+        background-color: #fff;
+        color: #0a0908;
+
+      }
+      .wishlist-button.dn {
+        display: block;
+        opacity: 0.6;
+      }
+      .wishlist-button .wishlist-active {
+        display: none;
+      }
+      .wishlist-button ~ .wishlist-button-text .remove-text {
+        display: none;
+      }
+      .wishlist-button.dn.is-active ~ .wishlist-button-text .remove-text {
+        display: none;
+      }
+      .wishlist-button.is-active ~ .wishlist-button-text .remove-text {
+        display: block;
+      }
+      .wishlist-button.is-active .wishlist-default {
+        display: none;
+      }
+      .wishlist-button.is-active .wishlist-active {
+        display: block;
+      }
+      .wishlist-button.dn  ~ .wishlist-button-text .remove-text {
+        display: block;
+      }
+      .wishlist-button.dn .add-text {
+        display: none;
+      }
+      .wishlist-button.dn.is-active .add-text {
+        display: block;
+      }
+      .wishlist-button.is-active .add-text {
+        display: none;
+      }
+
+      @media (max-width: 431px) {
+    button.wishlist-button {
+      display: none;
+    }
+  }
+    </style>
+    <button 
+      style="
+        border: 1px solid #0a0908; 
+        justify-content: space-between; 
+        padding: 4px;
+        padding-right: 16px;" 
+      class="wishlist-button w-60 mr3" 
+      data-product-handle={{ product.handle }} 
+      data-product-id={{ product.id }}
+      data-product-image={{ product.featured_image | image_url }}
+      data-product-variant-id = {{ product.selected_variant.id  }}
+    >
+      <div style="border: 1px solid #0a0908;" class="wishlist-button">
+        <span class="svg-wrapper wishlist-default">
+          {{- 'icon-heart.svg' | inline_asset_content -}}
+        </span>
+        <span class="svg-wrapper wishlist-active">
+          {{- 'icon-heart-solid-2.svg' | inline_asset_content -}}
+        </span>
+        <span class="add-text">Add to wishlist</span>
+      </div>
+      <div class="wishlist-button-text">
+        <span class="remove-text">Added to wishlist</span>
+        <span class="svg-wrapper">
+            {{- 'icon-down.svg' | inline_asset_content -}}
+        </span>
+      </div>
+    </button>

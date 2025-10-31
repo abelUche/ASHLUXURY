@@ -1,0 +1,80 @@
+{% if customer %}
+<div class="wrap">
+  <div class="flex items-center justify-between mv3">
+    <nav class="breadcrumbs" style="padding:0" aria-label="Breadcrumb">
+      <ol class="breadcrumb-list">
+        <li class="breadcrumb-item">
+          <a href="/">Account</a>
+          <span class="separator" aria-hidden="true">{{- 'ph-right.svg' | inline_asset_content -}}</span>
+        </li>
+        <li class="breadcrumb-item">
+          <span aria-current="page">Wishlist</span>
+        </li>
+      </ol>
+    </nav>
+    <button class="dn-l db sidebar-toggle" aria-controls="sidebar" aria-expanded="false">
+      Account Menu
+    </button>
+  </div>
+
+  <div class="flex-l">  
+    {% render 'customer-sidebar', active: 'wishlist' %}
+
+    <div class="mainbar">
+      <h1 class="lh-title normal">
+        My Wishlist
+      </h1>
+      
+      <div class="mt3">
+        <script>
+          window.customer = {
+            id: {{ customer.id | json }}
+          };
+        </script>
+
+        <div class="wishlist-page">
+          <div id="loading-state" style="display: none;">
+            Loading your wishlist...
+          </div>
+          
+          <div id="empty-state" style="display: none;">
+            <p>Your wishlist is empty</p>
+            <a href="/collections/all" class="button">Continue Shopping</a>
+          </div>
+          
+          <div id="wishlist-items">
+            <!-- Items will be dynamically inserted here -->
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+{{ 'wishlist-page.js' | asset_url | script_tag }}
+
+{% else %}
+<div class="mt3 mv5">
+  <div class="wrap">
+    <h1 class="lh-title normal">
+      Save, Shop and Share your wishlist
+    </h1>
+    <div class="mt3 box pa4">
+      <div>Your wishlist is empty—start shopping and add your favorite items!</div>
+      <div class="flex mt2">
+        <a href="{{ routes.account_login_url  }}" class="btn secondary">Log In</a>
+        <a href="{{ routes.account_register_url  }}" class="ml2 btn">Create Account</a>
+      </div>
+    </div>
+  </div>
+</div>
+{% endif %}
+
+{% schema %}
+{
+  "name": "t:sections.main-page.name",
+  "tag": "section",
+  "class": "section",
+  "settings": [
+  ]
+}
+{% endschema %}

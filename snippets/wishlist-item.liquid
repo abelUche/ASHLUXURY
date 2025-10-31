@@ -1,0 +1,187 @@
+{%- comment -%}
+  snippets/wishlist-items.liquid
+  Wishlist Items (detail) page — products within a single wishlist.
+
+  DATA HOOKS (optional)
+  - Provide a JSON metafield if you want to prefill the header and item list:
+      namespace: "wishlist", key: "current"
+      Example:
+      {
+        "title": "26th Birthday-April",
+        "visibility": "Public",
+        "count": 6,
+        "views": 58,
+        "items": [
+          { "url": "/products/foo", "image": "...", "title": "...", "desc": "...", "price": "₦184,000", "badge": "2 Gifted" },
+          ...
+        ]
+      }
+{%- endcomment -%}
+
+<section class="wi-wrapper">
+  <!-- Header -->
+  <div class="wi-header">
+    <div class="wi-left">
+      <h1 class="wi-title" data-wi-title>Wishlist Title</h1>
+      <div class="wi-meta">
+        <span class="wi-pill" data-wi-visibility>Public</span>
+        <span class="wi-dim" data-wi-count>0 items</span>
+        <span class="wi-dot">•</span>
+        <span class="wi-dim" data-wi-views>0 Views</span>
+      </div>
+
+      <div class="wi-actions-left">
+        <button class="wi-btn wi-btn-ghost" type="button" data-wi-share>Share Wishlist</button>
+      </div>
+    </div>
+
+    <div class="wi-right">
+      <div class="wi-avatars">
+        <span class="wi-avatar">E</span>
+      </div>
+      <button class="wi-btn wi-btn-ghost" type="button" data-wi-add>Add Items</button>
+    </div>
+  </div>
+
+  <!-- Grid -->
+  <div id="wi-items" class="wi-grid" aria-live="polite"></div>
+
+  <!-- Empty -->
+  <div class="wi-empty" hidden data-wi-empty>
+    <p>No items yet. Start adding your favourites.</p>
+  </div>
+</section>
+
+<style>
+  :root{
+    --wi-max:1240px; --wi-pad:24px; --wi-text:#111; --wi-muted:#6b6b6b;
+    --wi-border:#eaeaea; --wi-radius:14px; --wi-shadow:0 2px 10px rgba(0,0,0,.06),0 1px 2px rgba(0,0,0,.04);
+  }
+  .wi-wrapper{max-width:var(--wi-max); margin:0 auto; padding:16px var(--wi-pad) 48px; color:var(--wi-text); font-family:ui-sans-serif,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial}
+  .wi-header{display:flex; justify-content:space-between; align-items:flex-start; gap:16px; margin-bottom:12px}
+  .wi-title{margin:0 0 6px; font-size:32px; line-height:1.15}
+  .wi-meta{display:flex; align-items:center; gap:8px; flex-wrap:wrap}
+  .wi-pill{padding:4px 10px; border:1px solid var(--wi-border); border-radius:999px; font-size:12px; background:#f1fff2; color:#1a7f2e}
+  .wi-dim{color:var(--wi-muted); font-size:13px}
+  .wi-dot{color:#bdbdbd}
+  .wi-right{display:flex; align-items:center; gap:12px}
+  .wi-avatar{width:34px; height:34px; border-radius:999px; background:#eee; display:inline-flex; align-items:center; justify-content:center; font-weight:700; border:2px solid #fff; box-shadow:0 1px 2px rgba(0,0,0,.06)}
+  .wi-btn{padding:9px 14px; border-radius:999px; font-size:14px; cursor:pointer}
+  .wi-btn-ghost{background:#fff; border:1px solid var(--wi-border); box-shadow:var(--wi-shadow)}
+
+  .wi-grid{display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:24px}
+  @media (max-width:980px){ .wi-grid{grid-template-columns:repeat(2,minmax(0,1fr))} }
+  @media (max-width:640px){ .wi-grid{grid-template-columns:1fr} .wi-header{flex-direction:column} }
+
+  /* Card */
+  .wi-card{display:block}
+  .wi-media{position:relative; display:block; border:1px solid var(--wi-border); border-radius:18px; overflow:hidden; background:#f6f6f6; aspect-ratio:4/3}
+  .wi-media img{width:100%; height:100%; object-fit:cover}
+  .wi-badge{position:absolute; top:10px; left:10px; font-size:12px; padding:4px 10px; border-radius:999px; border:1px solid #E0EEBD; background:#E0EEBD; color:#689100}
+  .wi-badge--sold{background:#fff0f0; color:#b10000; border-color:#ffd1d1}
+  .wi-chip{position:absolute; left:12px; top:50%; transform:translateY(-50%); width:28px; height:28px; border-radius:999px; background:#2da4ff; color:#fff; display:flex; align-items:center; justify-content:center; font-weight:800; box-shadow:0 2px 6px rgba(0,0,0,.18)}
+  .wi-name{margin:10px 0 4px; font-size:14px; line-height:1.35}
+  .wi-brand{font-size:12px; color:var(--wi-muted); margin-bottom:6px}
+  .wi-price{display:flex; gap:8px; align-items:center; font-size:14px}
+  .wi-price s{color:#888}
+  .wi-empty{padding:24px; text-align:center; color:var(--wi-muted)}
+  .wi-muted img{filter:grayscale(1) opacity(.45)}
+</style>
+
+{%- liquid
+  assign current_json = customer.metafields.wishlist.current | default: ''
+-%}
+
+<script>
+(function(){
+  // DOM hooks
+  const grid   = document.getElementById('wi-items');
+  const empty  = document.querySelector('[data-wi-empty]');
+  const tTitle = document.querySelector('[data-wi-title]');
+  const tVis   = document.querySelector('[data-wi-visibility]');
+  const tCount = document.querySelector('[data-wi-count]');
+  const tViews = document.querySelector('[data-wi-views]');
+
+  if (!grid) return;
+
+  // Build a product card from a simple object
+  function productCard(p){
+    // badges/chips & sold-out visual
+    const badgeHTML = p.badge ? `<span class="wi-badge ${p.badge.toLowerCase().includes('sold') ? 'wi-badge--sold' : ''}">${p.badge}</span>` : '';
+    const chipHTML  = p.chip  ? `<span class="wi-chip">${p.chip}</span>` : '';
+
+    return `
+      <article class="wi-card">
+        <a class="wi-media ${p.badge && p.badge.toLowerCase().includes('sold') ? 'wi-muted' : ''}" href="${p.url||'#'}" aria-label="${p.title||''}">
+          ${badgeHTML}${chipHTML}
+          <img loading="lazy" src="${p.image||''}" alt="${p.title||''}">
+        </a>
+        <h3 class="wi-name">${p.title||''}</h3>
+        <div class="wi-brand">${p.desc||''}</div>
+        <div class="wi-price">
+          ${p.compare ? `<s>${p.compare}</s>` : ``}
+          <span>${p.price||''}</span>
+        </div>
+      </article>
+    `;
+  }
+
+  // Try pull Liquid-provided JSON for the current wishlist
+  const liquidJSON = {{ current_json | json }};
+  let state = null;
+  try {
+    if (liquidJSON && typeof liquidJSON === 'string') {
+      state = JSON.parse(liquidJSON);
+    } else if (liquidJSON && typeof liquidJSON === 'object') {
+      state = liquidJSON;
+    }
+  } catch(e){ /* ignore */ }
+
+  // Fallback demo (matches the screenshot)
+  if (!state) {
+    const IMG   = 'https://images.unsplash.com/photo-1512436991641-6745cdb1723f?q=80&w=1200&auto=format&fit=crop';
+    const TITLE = 'Ksubi Holograph Kash Ss Tee Jet Black Black';
+    const DESC  = 'Billionaire Boys Club';
+    const PRICE = '₦184,000';
+
+    state = {
+      title: '26th Birthday-April',
+      visibility: 'Public',
+      count: 6,
+      views: 58,
+      items: [
+        { url:'#', image: IMG, title: TITLE, desc: DESC, price: PRICE, badge: '2 Gifted' },
+        { url:'#', image: IMG, title: TITLE, desc: DESC, price: PRICE, chip: 'P' },
+        { url:'#', image: IMG, title: TITLE, desc: DESC, price: PRICE, badge: 'Sold Out', compare: '₦184,000' },
+        { url:'#', image: IMG, title: TITLE, desc: DESC, price: PRICE },
+        { url:'#', image: IMG, title: TITLE, desc: DESC, price: PRICE },
+        { url:'#', image: IMG, title: TITLE, desc: DESC, price: PRICE }
+      ]
+    };
+  }
+
+  // Header fill
+  if (tTitle) tTitle.textContent = state.title || 'Wishlist';
+  if (tVis)   tVis.textContent   = (state.visibility || 'Public');
+  if (tCount) tCount.textContent = `${state.count || (state.items ? state.items.length : 0)} items`;
+  if (tViews) tViews.textContent = `${state.views || 0} Views`;
+
+  // Items render
+  const items = Array.isArray(state.items) ? state.items : [];
+  if (!items.length) {
+    if (empty) empty.hidden = false;
+    grid.innerHTML = '';
+  } else {
+    if (empty) empty.hidden = true;
+    grid.innerHTML = items.map(productCard).join('');
+  }
+
+  // Optional event hooks
+  document.querySelector('[data-wi-add]')?.addEventListener('click', () => {
+    document.dispatchEvent(new CustomEvent('wishlist:add_items', { bubbles:true }));
+  });
+  document.querySelector('[data-wi-share]')?.addEventListener('click', () => {
+    document.dispatchEvent(new CustomEvent('wishlist:share', { bubbles:true }));
+  });
+})();
+</script>

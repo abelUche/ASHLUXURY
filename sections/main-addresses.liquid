@@ -1,0 +1,198 @@
+<div class="containerAlt">
+  <h1 style="padding: 2rem 0rem" class="account__heading ff-heading fs-heading-2-base">{{ 'account.title' | t }}</h1>
+
+  <div class="account-container">
+    {% render 'customer-sidebar', active: 'addy' %}
+
+    <div style="flex-grow: 1" class="mainbar">
+      <div class="w-50 account-main">
+        <h1 class="lh-title">My Address</h1>
+
+        {%- for address in customer.addresses -%}
+          {%- form 'customer_address', address -%}
+            <div id="EditAddress_{{ address.id }}" class="account-card" style="gap: 1rem">
+              <div class="form-field">
+                <label class="input-label" for="AddressFirstName_{{ form.id }}">
+                  {{- 'customer.addresses.first_name' | t -}}
+                </label>
+                <input
+                  type="text"
+                  class="custom-input"
+                  id="AddressFirstName_{{ form.id }}"
+                  name="address[first_name]"
+                  value="{{ form.first_name }}"
+                  autocomplete="given-name"
+                  placeholder="{{ 'customer.addresses.first_name' | t }}"
+                >
+              </div>
+              <div class="form-field">
+                <label class="input-label" for="AddressLastName_{{ form.id }}">
+                  {{- 'customer.addresses.last_name' | t -}}
+                </label>
+                <input
+                  type="text"
+                  class="custom-input"
+                  id="AddressLastName_{{ form.id }}"
+                  name="address[last_name]"
+                  value="{{ form.last_name }}"
+                  autocomplete="family-name"
+                  placeholder="{{ 'customer.addresses.last_name' | t }}"
+                >
+              </div>
+              <div class="form-field">
+                <label class="input-label" for="phone2">{{ 'customer.addresses.phone' | t }}</label>
+                <input
+                  type="tel"
+                  class="custom-input"
+                  id="phone2"
+                  name="address[phone]"
+                  value="{{ form.phone }}"
+                  autocomplete="tel"
+                  placeholder="{{ 'customer.addresses.phone' | t }}"
+                >
+              </div>
+              <div class="form-field">
+                <label class="input-label" for="AddressCompany_{{ form.id }}">
+                  {{- 'customer.addresses.company' | t -}}
+                </label>
+                <input
+                  type="text"
+                  class="custom-input"
+                  id="AddressCompany_{{ form.id }}"
+                  name="address[company]"
+                  value="{{ form.company }}"
+                  autocomplete="organization"
+                  placeholder="{{ 'customer.addresses.company' | t }}"
+                >
+              </div>
+              <div class="form-field">
+                <label class="input-label" for="AddressAddress1_{{ form.id }}">
+                  {{- 'customer.addresses.address1' | t -}}
+                </label>
+                <input
+                  type="text"
+                  class="custom-input"
+                  id="AddressAddress1_{{ form.id }}"
+                  name="address[address1]"
+                  value="{{ form.address1 }}"
+                  autocomplete="address-line1"
+                  placeholder="{{ 'customer.addresses.address1' | t }}"
+                >
+              </div>
+              <div class="form-field">
+                <label class="input-label" for="AddressAddress2_{{ form.id }}">
+                  {{- 'customer.addresses.address2' | t -}}
+                </label>
+                <input
+                  type="text"
+                  class="custom-input"
+                  id="AddressAddress2_{{ form.id }}"
+                  name="address[address2]"
+                  value="{{ form.address2 }}"
+                  autocomplete="address-line2"
+                  placeholder="{{ 'customer.addresses.address2' | t }}"
+                >
+              </div>
+              <div class="flex mt3">
+                <div class="form-field pr3 w-50">
+                  <label class="input-label" for="AddressCity_{{ form.id }}">{{ 'customer.addresses.city' | t }}</label>
+                  <input
+                    type="text"
+                    class="custom-input"
+                    id="AddressCity_{{ form.id }}"
+                    name="address[city]"
+                    value="{{ form.city }}"
+                    autocomplete="address-level2"
+                    placeholder="{{ 'customer.addresses.city' | t }}"
+                  >
+                </div>
+                <div class="form-field w-50">
+                  <label class="input-label" for="AddressZipNew">{{ 'customer.addresses.zip' | t }}</label>
+                  <input
+                    type="text"
+                    class="custom-input"
+                    id="AddressZipNew"
+                    name="address[zip]"
+                    value="{{ form.zip }}"
+                    autocapitalize="characters"
+                    autocomplete="postal-code"
+                    placeholder="{{ 'customer.addresses.zip' | t }}"
+                  >
+                </div>
+              </div>
+              <div class="form-field">
+                <label class="input-label" for="AddressCountry_{{ form.id }}">
+                  {{ 'customer.addresses.country' | t }}
+                </label>
+                <div class="select">
+                  <select
+                    id="AddressCountry_{{ form.id }}"
+                    class="custom-input"
+                    name="address[country]"
+                    data-address-country-select
+                    data-default="{{ form.country }}"
+                    data-form-id="{{ form.id }}"
+                    autocomplete="country"
+                  >
+                    {{ all_country_option_tags }}
+                  </select>
+                </div>
+              </div>
+              <div id="AddressProvinceContainer_{{ form.id }}" style="display:none;">
+                <label class="input-label" for="AddressProvince_{{ form.id }}">
+                  {{ 'customer.addresses.province' | t }}
+                </label>
+                <div class="select">
+                  <select
+                    id="AddressProvince_{{ form.id }}"
+                    name="address[province]"
+                    data-default="{{ form.province }}"
+                    autocomplete="address-level1"
+                  ></select>
+                  <span class="svg-wrapper">
+                    {{- 'icon-caret.svg' | inline_asset_content -}}
+                  </span>
+                </div>
+              </div>
+              <div style="margin-top:1rem">
+                <button class="custom-btn-alt">{{ 'customer.addresses.update' | t }}</button>
+              </div>
+            </div>
+          {%- endform -%}
+        {%- endfor -%}
+      </div>
+    </div>
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "t:sections.main-addresses.name",
+  "settings": [
+    {
+      "type": "header",
+      "content": "t:sections.all.padding.section_padding_heading"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "min": 0,
+      "max": 100,
+      "step": 4,
+      "unit": "px",
+      "label": "t:sections.all.padding.padding_top",
+      "default": 36
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "min": 0,
+      "max": 100,
+      "step": 4,
+      "unit": "px",
+      "label": "t:sections.all.padding.padding_bottom",
+      "default": 36
+    }
+  ]
+}
+{% endschema %}

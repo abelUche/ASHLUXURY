@@ -1,0 +1,987 @@
+{% comment %}
+  Loyalty Program Section - Ashluxe
+  Recreates the Ash Prestige loyalty program interface
+{% endcomment %}
+
+<div class="loyalty-program-section">
+  <style>
+    .loyalty-program-section {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+      background: #f8f9fa;
+      overflow: hidden;
+    }
+    
+    /* Hero Banner */
+    .loyalty-hero {
+      position: relative;
+      background: linear-gradient(135deg, #e0e0e0 0%, #f5f5f5 100%);
+      padding: 80px 20px;
+      text-align: center;
+      background-size: cover;
+      background-position: center;
+      color: #333;
+      min-height: 300px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    
+    .loyalty-hero::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: var(--banner-overlay-color);
+      opacity: var(--banner-overlay-opacity);
+      z-index: 1;
+    }
+    
+    .loyalty-hero-content {
+      position: relative;
+      z-index: 2;
+      max-width: 600px;
+      margin: 0 auto;
+    }
+    
+    .loyalty-hero h1 {
+      font-size: 2.5rem;
+      font-weight: 700;
+      margin-bottom: 20px;
+      color: var(--banner-title-color, #333);
+    }
+    
+    .loyalty-hero p {
+      font-size: 1.2rem;
+      margin-bottom: 30px;
+      color: var(--banner-text-color, #555);
+    }
+    
+    .welcome-bonus {
+      display: inline-block;
+      background: var(--banner-bonus-bg-color, #ffd700);
+      padding: 4px 12px;
+      border-radius: 20px;
+      font-weight: 600;
+      font-size: 0.9rem;
+      color: var(--banner-bonus-text-color, #333);
+      margin: 0 4px;
+    }
+    
+    .cta-buttons {
+      display: flex;
+      gap: 15px;
+      justify-content: center;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+    
+    .btn-signup {
+      background: var(--banner-button-bg-color, #666);
+      color: var(--banner-button-text-color, white);
+      padding: 15px 35px;
+      border-radius: 30px;
+      text-decoration: none;
+      font-weight: 500;
+      font-size: 1rem;
+      border: none;
+      cursor: pointer;
+      display: inline-block;
+    }
+    
+    .login-text {
+      color: var(--banner-member-text-color, #666);
+      font-size: 0.95rem;
+    }
+    
+    .login-link {
+      color: var(--banner-link-color, #666);
+      text-decoration: underline;
+      font-size: 0.95rem;
+    }
+    
+    .close-btn {
+      position: absolute;
+      top: 20px;
+      right: 20px;
+      background: rgba(0,0,0,0.5);
+      color: white;
+      border: none;
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 3;
+    }
+    
+    /* Content Sections */
+    .loyalty-content {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 80px 40px;
+    }
+    
+    .section-header {
+      text-align: center;
+      margin-bottom: 60px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 20px;
+    }
+    
+    .section-title {
+      font-size: 1.8rem;
+      font-weight: 600;
+      color: #333;
+      margin: 0;
+    }
+    
+    .nav-arrows {
+      display: flex;
+      gap: 10px;
+    }
+    
+    .nav-arrow {
+      width: 35px;
+      height: 35px;
+      border: 1px solid #ddd;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      font-size: 1.1rem;
+      color: #666;
+    }
+    
+    /* Rewards Grid */
+    .rewards-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 40px;
+      margin-bottom: 100px;
+      padding: 0 20px;
+    }
+    
+    .reward-card {
+      background: white;
+      border-radius: 20px;
+      padding: 40px 30px;
+      text-align: center;
+      border: 1px solid #f0f0f0;
+    }
+    
+    .reward-icon {
+      width: 90px;
+      height: 90px;
+      background: #ff5555;
+      border-radius: 50%;
+      margin: 0 auto 25px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+    }
+    
+    .reward-icon::before {
+      content: '%';
+      color: white;
+      font-size: 2rem;
+      font-weight: bold;
+    }
+    
+    .reward-points {
+      background: #ffd700;
+      color: #333;
+      padding: 6px 16px;
+      border-radius: 20px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      display: inline-block;
+      margin-bottom: 20px;
+    }
+    
+    .reward-title {
+      font-size: 1.2rem;
+      font-weight: 600;
+      color: #333;
+      margin-bottom: 10px;
+      line-height: 1.3;
+    }
+    
+    .reward-subtitle {
+      font-size: 0.95rem;
+      color: #666;
+      line-height: 1.4;
+    }
+    
+    /* Earn Points Grid */
+    .earn-points-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 40px;
+      margin-bottom: 100px;
+      padding: 0 20px;
+    }
+    
+    .earn-card {
+      background: white;
+      border-radius: 20px;
+      padding: 40px 25px;
+      text-align: center;
+      border: 1px solid #f0f0f0;
+    }
+    
+    .earn-icon {
+      width: 70px;
+      height: 70px;
+      margin: 0 auto 25px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.8rem;
+    }
+    
+    .earn-title {
+      font-size: 1.2rem;
+      font-weight: 600;
+      color: #333;
+      margin-bottom: 15px;
+      line-height: 1.3;
+    }
+    
+    .earn-description {
+      font-size: 0.95rem;
+      color: #666;
+      margin-bottom: 25px;
+      line-height: 1.5;
+    }
+    
+    .earn-points-badge {
+      background: #ffd700;
+      color: #333;
+      padding: 8px 20px;
+      border-radius: 25px;
+      font-size: 0.95rem;
+      font-weight: 600;
+      display: inline-block;
+    }
+    
+    /* Tiers Section */
+    .tiers-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 40px;
+      padding: 0 20px;
+    }
+    
+    .tier-card {
+      background: white;
+      border-radius: 20px;
+      overflow: hidden;
+      border: 1px solid #f0f0f0;
+    }
+    
+    .tier-header {
+      padding: 30px 25px;
+      background: #c8e6c9;
+      text-align: center;
+      position: relative;
+    }
+    
+    .tier-header.silver { background: #e0e0e0; }
+    .tier-header.gold { background: #fff3c4; }
+    .tier-header.platinum { background: #f3e5f5; }
+    
+    .tier-crown {
+      font-size: 2.5rem;
+      margin-bottom: 15px;
+    }
+    
+    .tier-name {
+      font-size: 1.4rem;
+      font-weight: 600;
+      color: #333;
+      margin-bottom: 8px;
+    }
+    
+    .tier-spend {
+      font-size: 0.95rem;
+      color: #666;
+      line-height: 1.4;
+    }
+    
+    .tier-benefits {
+      padding: 30px 25px;
+    }
+    
+    .benefit-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      padding: 10px 0;
+      font-size: 0.95rem;
+      color: #555;
+      line-height: 1.4;
+    }
+    
+    .benefit-check {
+      color: #4caf50;
+      font-size: 1.1rem;
+      margin-top: 2px;
+      flex-shrink: 0;
+    }
+    
+    .view-all-link {
+      text-align: center;
+      margin-top: 40px;
+    }
+    
+    .view-all-link a {
+      color: #666;
+      text-decoration: underline;
+      font-size: 0.95rem;
+    }
+    
+    /* Responsive Design */
+    @media (max-width: 768px) {
+      .loyalty-hero {
+        padding: 60px 20px;
+        min-height: 250px;
+      }
+      
+      .loyalty-hero h1 {
+        font-size: 2rem;
+      }
+      
+      .loyalty-hero p {
+        font-size: 1rem;
+      }
+      
+      .loyalty-content {
+        padding: 60px 25px;
+      }
+      
+      .section-header {
+        margin-bottom: 40px;
+        flex-direction: column;
+        gap: 15px;
+      }
+      
+      .rewards-grid,
+      .earn-points-grid,
+      .tiers-grid {
+        grid-template-columns: 1fr;
+        gap: 25px;
+        padding: 0 10px;
+      }
+      
+      .reward-card,
+      .earn-card,
+      .tier-card {
+        padding: 30px 20px;
+      }
+      
+      .cta-buttons {
+        flex-direction: column;
+        gap: 20px;
+      }
+    }
+  </style>
+  
+  <!-- Hero Banner -->
+  <div class="loyalty-hero" 
+       {% if section.settings.banner_image %}style="background-image: url('{{ settings.speedsize_url_pfx_https -}}{{ section.settings.banner_image | image_url: width: 1920 }}')"{% endif %}>
+    <style>
+      .loyalty-hero {
+        --banner-overlay-color: {{ section.settings.banner_overlay_color | default: '#ffffff' }};
+        --banner-overlay-opacity: {{ section.settings.banner_overlay_opacity | default: 80 | divided_by: 100.0 }};
+        --banner-title-color: {{ section.settings.banner_title_color | default: '#333' }};
+        --banner-text-color: {{ section.settings.banner_text_color | default: '#555' }};
+        --banner-bonus-bg-color: {{ section.settings.banner_bonus_bg_color | default: '#ffd700' }};
+        --banner-bonus-text-color: {{ section.settings.banner_bonus_text_color | default: '#333' }};
+        --banner-button-bg-color: {{ section.settings.banner_button_bg_color | default: '#666' }};
+        --banner-button-text-color: {{ section.settings.banner_button_text_color | default: 'white' }};
+        --banner-member-text-color: {{ section.settings.banner_member_text_color | default: '#666' }};
+        --banner-link-color: {{ section.settings.banner_link_color | default: '#666' }};
+      }
+    </style>
+    <button class="close-btn" onclick="this.closest('.loyalty-program-section').style.display='none'">×</button>
+    <div class="loyalty-hero-content">
+      <h1>{{ section.settings.hero_title | default: "Welcome to Ash Prestige!" }}</h1>
+      <p>{{ section.settings.hero_subtitle | default: "Join us as a member and earn points to unlock rewards." }}</p>
+      <p>
+        Sign up now and get 
+        <span class="welcome-bonus">{{ section.settings.welcome_points | default: "1,000 points" }}</span> 
+        as a welcome bonus
+      </p>
+      <div class="cta-buttons">
+        <a href="{{ section.settings.signup_url | default: "/account/register" }}" class="btn-signup">Sign up</a>
+        <span class="login-text">Already a member? <a href="{{ section.settings.login_url | default: "/account/login" }}" class="login-link">Login</a></span>
+      </div>
+    </div>
+  </div>
+  
+  <div class="loyalty-content">
+    <!-- Rewards Section -->
+    <div class="section-header">
+      <h2 class="section-title">{{ section.settings.rewards_title | default: "Reward" }}</h2>
+      <div class="nav-arrows">
+        <div class="nav-arrow">‹</div>
+        <div class="nav-arrow">›</div>
+      </div>
+    </div>
+    
+    <div class="rewards-grid">
+      {% for block in section.blocks %}
+        {% if block.type == 'reward' %}
+          <div class="reward-card">
+            <div class="reward-icon"></div>
+            <div class="reward-points">{{ block.settings.points_required }}</div>
+            <div class="reward-title">{{ block.settings.title }}</div>
+            <div class="reward-subtitle">{{ block.settings.subtitle }}</div>
+          </div>
+        {% endif %}
+      {% endfor %}
+    </div>
+    
+    <div class="view-all-link">
+      <a href="{{ section.settings.view_all_rewards_url | default: "#" }}">View all (6)</a>
+    </div>
+    
+    <!-- Earn Points Section -->
+    <div class="section-header">
+      <h2 class="section-title">{{ section.settings.earn_points_title | default: "Earn points" }}</h2>
+      <div class="nav-arrows">
+        <div class="nav-arrow">‹</div>
+        <div class="nav-arrow">›</div>
+      </div>
+    </div>
+    
+    <div class="earn-points-grid">
+      <div class="earn-card">
+        <div class="earn-icon">👤</div>
+        <div class="earn-title">Account Creation</div>
+        <div class="earn-description">Earn points when you create your loyalty account.</div>
+        <div class="earn-points-badge">{{ section.settings.account_creation_points | default: "1,000 points" }}</div>
+      </div>
+      
+      <div class="earn-card">
+        <div class="earn-icon">🛒</div>
+        <div class="earn-title">Purchase on website</div>
+        <div class="earn-description">Earn points for every naira you spend in purchases.</div>
+        <div class="earn-points-badge">{{ section.settings.purchase_points | default: "0 point" }}</div>
+      </div>
+      
+      <div class="earn-card">
+        <div class="earn-icon">🎂</div>
+        <div class="earn-title">Birthday Bonus</div>
+        <div class="earn-description">Earn points on your birthday.</div>
+        <div class="earn-points-badge">{{ section.settings.birthday_points | default: "1,500 points" }}</div>
+      </div>
+      
+      <div class="earn-card">
+        <div class="earn-icon">🎉</div>
+        <div class="earn-title">Anniversary Bonus</div>
+        <div class="earn-description">Earn points on your anniversary.</div>
+        <div class="earn-points-badge">{{ section.settings.anniversary_points | default: "1,000 points" }}</div>
+      </div>
+      
+      <div class="earn-card">
+        <div class="earn-icon">📷</div>
+        <div class="earn-title">Follow on Instagram</div>
+        <div class="earn-description">Earn points when you follow us on Instagram.</div>
+        <div class="earn-points-badge">{{ section.settings.instagram_points | default: "250 points" }}</div>
+      </div>
+      
+      <div class="earn-card">
+        <div class="earn-icon">📘</div>
+        <div class="earn-title">Share on Facebook</div>
+        <div class="earn-description">Earn points when you share us on Facebook.</div>
+        <div class="earn-points-badge">{{ section.settings.facebook_points | default: "250 points" }}</div>
+      </div>
+      
+      <div class="earn-card">
+        <div class="earn-icon">🐦</div>
+        <div class="earn-title">Share on Twitter</div>
+        <div class="earn-description">Earn points when you share us on Twitter.</div>
+        <div class="earn-points-badge">{{ section.settings.twitter_points | default: "250 points" }}</div>
+      </div>
+    </div>
+    
+    <!-- Tiers Section -->
+    <div class="section-header">
+      <h2 class="section-title">{{ section.settings.tiers_title | default: "Tiers" }}</h2>
+      <div class="nav-arrows">
+        <div class="nav-arrow">‹</div>
+        <div class="nav-arrow">›</div>
+      </div>
+    </div>
+    
+    <div class="tiers-grid">
+      <div class="tier-card">
+        <div class="tier-header">
+          <div class="tier-crown">👑</div>
+          <div class="tier-name">Bronze</div>
+          <div class="tier-spend">₦0 - ₦2,499,999 spend</div>
+        </div>
+        <div class="tier-benefits">
+          <div class="benefit-item">
+            <span class="benefit-check">✓</span>
+            <span>Sales notifications</span>
+          </div>
+          <div class="benefit-item">
+            <span class="benefit-check">✓</span>
+            <span>Free shipping on birthdays</span>
+          </div>
+          <div class="benefit-item">
+            <span class="benefit-check">✓</span>
+            <span>Early access to campaigns</span>
+          </div>
+          <div class="benefit-item">
+            <span class="benefit-check">✓</span>
+            <span>Dedicated personal shopper</span>
+          </div>
+        </div>
+      </div>
+      
+      <div class="tier-card">
+        <div class="tier-header silver">
+          <div class="tier-crown">👑</div>
+          <div class="tier-name">Silver</div>
+          <div class="tier-spend">₦2,500,000 - ₦6,249,999 spend</div>
+        </div>
+        <div class="tier-benefits">
+          <div class="benefit-item">
+            <span class="benefit-check">✓</span>
+            <span>Sales notifications</span>
+          </div>
+          <div class="benefit-item">
+            <span class="benefit-check">✓</span>
+            <span>Free shipping on birthdays</span>
+          </div>
+          <div class="benefit-item">
+            <span class="benefit-check">✓</span>
+            <span>Early access to campaigns</span>
+          </div>
+          <div class="benefit-item">
+            <span class="benefit-check">✓</span>
+            <span>Dedicated personal shopper</span>
+          </div>
+          <div class="benefit-item">
+            <span class="benefit-check">✓</span>
+            <span>Exclusive styling concierge</span>
+          </div>
+          <div class="benefit-item">
+            <span class="benefit-check">✓</span>
+            <span>Invitations to select events</span>
+          </div>
+          <div class="benefit-item">
+            <span class="benefit-check">✓</span>
+            <span>Priority customer service</span>
+          </div>
+          <div class="benefit-item">
+            <span class="benefit-check">✓</span>
+            <span>₦10,000 voucher towards next Order.</span>
+          </div>
+          <div class="benefit-item">
+            <span class="benefit-check">✓</span>
+            <span>Gift with purchase on birthdays</span>
+          </div>
+        </div>
+      </div>
+      
+      <div class="tier-card">
+        <div class="tier-header gold">
+          <div class="tier-crown">👑</div>
+          <div class="tier-name">Gold</div>
+          <div class="tier-spend">₦6,250,000 - ₦10,149,999 spend</div>
+        </div>
+        <div class="tier-benefits">
+          <div class="benefit-item">
+            <span class="benefit-check">✓</span>
+            <span>Sales notifications</span>
+          </div>
+          <div class="benefit-item">
+            <span class="benefit-check">✓</span>
+            <span>Free shipping on birthdays</span>
+          </div>
+          <div class="benefit-item">
+            <span class="benefit-check">✓</span>
+            <span>Early access to campaigns</span>
+          </div>
+          <div class="benefit-item">
+            <span class="benefit-check">✓</span>
+            <span>Dedicated personal shopper</span>
+          </div>
+          <div class="benefit-item">
+            <span class="benefit-check">✓</span>
+            <span>Exclusive styling concierge</span>
+          </div>
+          <div class="benefit-item">
+            <span class="benefit-check">✓</span>
+            <span>Access to Exclusive events</span>
+          </div>
+          <div class="benefit-item">
+            <span class="benefit-check">✓</span>
+            <span>Priority customer service</span>
+          </div>
+          <div class="benefit-item">
+            <span class="benefit-check">✓</span>
+            <span>Exclusive promotional offers</span>
+          </div>
+          <div class="benefit-item">
+            <span class="benefit-check">✓</span>
+            <span>Priority waitlist for products</span>
+          </div>
+          <div class="benefit-item">
+            <span class="benefit-check">✓</span>
+            <span>Complimentary Delivery</span>
+          </div>
+          <div class="benefit-item">
+            <span class="benefit-check">✓</span>
+            <span>₦30,000 voucher towards next Order.</span>
+          </div>
+          <div class="benefit-item">
+            <span class="benefit-check">✓</span>
+            <span>Customised gift with purchase on birthdays</span>
+          </div>
+        </div>
+      </div>
+      
+      <div class="tier-card">
+        <div class="tier-header platinum">
+          <div class="tier-crown">👑</div>
+          <div class="tier-name">Platinum</div>
+          <div class="tier-spend">> ₦10,150,000</div>
+        </div>
+        <div class="tier-benefits">
+          <div class="benefit-item">
+            <span class="benefit-check">✓</span>
+            <span>Sales notifications</span>
+          </div>
+          <div class="benefit-item">
+            <span class="benefit-check">✓</span>
+            <span>Free shipping on birthdays</span>
+          </div>
+          <div class="benefit-item">
+            <span class="benefit-check">✓</span>
+            <span>Early access to campaigns</span>
+          </div>
+          <div class="benefit-item">
+            <span class="benefit-check">✓</span>
+            <span>Dedicated personal shopper</span>
+          </div>
+          <div class="benefit-item">
+            <span class="benefit-check">✓</span>
+            <span>Exclusive styling concierge</span>
+          </div>
+          <div class="benefit-item">
+            <span class="benefit-check">✓</span>
+            <span>Access to Exclusive events</span>
+          </div>
+          <div class="benefit-item">
+            <span class="benefit-check">✓</span>
+            <span>Priority customer service</span>
+          </div>
+          <div class="benefit-item">
+            <span class="benefit-check">✓</span>
+            <span>Exclusive promotional offers</span>
+          </div>
+          <div class="benefit-item">
+            <span class="benefit-check">✓</span>
+            <span>Priority waitlist for products</span>
+          </div>
+          <div class="benefit-item">
+            <span class="benefit-check">✓</span>
+            <span>Complimentary Delivery</span>
+          </div>
+          <div class="benefit-item">
+            <span class="benefit-check">✓</span>
+            <span>₦50,000 voucher towards next Order</span>
+          </div>
+          <div class="benefit-item">
+            <span class="benefit-check">✓</span>
+            <span>Customised gift with purchase on birthdays</span>
+          </div>
+          <div class="benefit-item">
+            <span class="benefit-check">✓</span>
+            <span>Special Gifts Every Quarter</span>
+          </div>
+          <div class="benefit-item">
+            <span class="benefit-check">✓</span>
+            <span>Private Dinner with CEO</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "Loyalty Program",
+  "tag": "section",
+  "class": "loyalty-program-section",
+  "settings": [
+    {
+      "type": "header",
+      "content": "Hero Banner Settings"
+    },
+    {
+      "type": "image_picker",
+      "id": "banner_image",
+      "label": "Banner Background Image",
+      "info": "Recommended size: 1920x600px"
+    },
+    {
+      "type": "text",
+      "id": "hero_title",
+      "label": "Hero Title",
+      "default": "Welcome to Ash Prestige!"
+    },
+    {
+      "type": "text",
+      "id": "hero_subtitle",
+      "label": "Hero Subtitle",
+      "default": "Join us as a member and earn points to unlock rewards."
+    },
+    {
+      "type": "text",
+      "id": "welcome_points",
+      "label": "Welcome Bonus Points",
+      "default": "1,000 points"
+    },
+    {
+      "type": "text",
+      "id": "signup_url",
+      "label": "Sign Up URL",
+      "default": "/account/register"
+    },
+    {
+      "type": "text",
+      "id": "login_url",
+      "label": "Login URL",
+      "default": "/account/login"
+    },
+    {
+      "type": "header",
+      "content": "Banner Overlay Settings"
+    },
+    {
+      "type": "color",
+      "id": "banner_overlay_color",
+      "label": "Banner Overlay Color",
+      "default": "#ffffff",
+      "info": "Background color of the overlay"
+    },
+    {
+      "type": "range",
+      "id": "banner_overlay_opacity",
+      "label": "Banner Overlay Opacity",
+      "min": 0,
+      "max": 100,
+      "step": 5,
+      "default": 80,
+      "unit": "%",
+      "info": "Transparency of the overlay (0% = transparent, 100% = opaque)"
+    },
+    {
+      "type": "header",
+      "content": "Banner Text Colors"
+    },
+    {
+      "type": "color",
+      "id": "banner_title_color",
+      "label": "Banner Title Color",
+      "default": "#333333"
+    },
+    {
+      "type": "color",
+      "id": "banner_text_color",
+      "label": "Banner Text Color",
+      "default": "#555555"
+    },
+    {
+      "type": "color",
+      "id": "banner_bonus_bg_color",
+      "label": "Welcome Bonus Background Color",
+      "default": "#ffd700"
+    },
+    {
+      "type": "color",
+      "id": "banner_bonus_text_color",
+      "label": "Welcome Bonus Text Color",
+      "default": "#333333"
+    },
+    {
+      "type": "color",
+      "id": "banner_button_bg_color",
+      "label": "Sign Up Button Background",
+      "default": "#666666"
+    },
+    {
+      "type": "color",
+      "id": "banner_button_text_color",
+      "label": "Sign Up Button Text",
+      "default": "#ffffff"
+    },
+    {
+      "type": "color",
+      "id": "banner_member_text_color",
+      "label": "\"Already a member?\" Text Color",
+      "default": "#666666"
+    },
+    {
+      "type": "color",
+      "id": "banner_link_color",
+      "label": "Login Link Color",
+      "default": "#666666"
+    },
+    {
+      "type": "header",
+      "content": "Section Titles"
+    },
+    {
+      "type": "text",
+      "id": "rewards_title",
+      "label": "Rewards Section Title",
+      "default": "Reward"
+    },
+    {
+      "type": "text",
+      "id": "earn_points_title",
+      "label": "Earn Points Section Title",
+      "default": "Earn points"
+    },
+    {
+      "type": "text",
+      "id": "tiers_title",
+      "label": "Tiers Section Title",
+      "default": "Tiers"
+    },
+    {
+      "type": "header",
+      "content": "Earn Points Settings"
+    },
+    {
+      "type": "text",
+      "id": "account_creation_points",
+      "label": "Account Creation Points",
+      "default": "1,000 points"
+    },
+    {
+      "type": "text",
+      "id": "purchase_points",
+      "label": "Purchase Points",
+      "default": "0 point"
+    },
+    {
+      "type": "text",
+      "id": "birthday_points",
+      "label": "Birthday Points",
+      "default": "1,500 points"
+    },
+    {
+      "type": "text",
+      "id": "anniversary_points",
+      "label": "Anniversary Points",
+      "default": "1,000 points"
+    },
+    {
+      "type": "text",
+      "id": "instagram_points",
+      "label": "Instagram Follow Points",
+      "default": "250 points"
+    },
+    {
+      "type": "text",
+      "id": "facebook_points",
+      "label": "Facebook Share Points",
+      "default": "250 points"
+    },
+    {
+      "type": "text",
+      "id": "twitter_points",
+      "label": "Twitter Share Points",
+      "default": "250 points"
+    },
+    {
+      "type": "text",
+      "id": "view_all_rewards_url",
+      "label": "View All Rewards URL",
+      "default": "#"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "reward",
+      "name": "Reward Card",
+      "settings": [
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Reward Title",
+          "default": "₦50,000 OFF COUPON"
+        },
+        {
+          "type": "text",
+          "id": "subtitle",
+          "label": "Reward Subtitle",
+          "default": "For 5,000 points"
+        },
+        {
+          "type": "text",
+          "id": "points_required",
+          "label": "Points Required",
+          "default": "5,000 points"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Loyalty Program",
+      "blocks": [
+        {
+          "type": "reward",
+          "settings": {
+            "title": "₦50,000 OFF COUPON",
+            "subtitle": "For 5,000 points",
+            "points_required": "5,000 points"
+          }
+        },
+        {
+          "type": "reward",
+          "settings": {
+            "title": "₦25,000 OFF COUPON",
+            "subtitle": "For 2,500 points",
+            "points_required": "2,500 points"
+          }
+        },
+        {
+          "type": "reward",
+          "settings": {
+            "title": "Free Shipping on Birthday",
+            "subtitle": "For 0 points",
+            "points_required": "0 point"
+          }
+        },
+        {
+          "type": "reward",
+          "settings": {
+            "title": "₦15000 OFF COUPON",
+            "subtitle": "For 1,500 points",
+            "points_required": "1,500 points"
+          }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

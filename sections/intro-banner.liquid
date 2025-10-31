@@ -1,0 +1,484 @@
+{% comment %}
+  Intro Banner Section with Image Upload and Text Positioning
+  File: sections/intro-banner.liquid
+  Store: Ashluxe
+{% endcomment %}
+
+{{ 'intro-banner.css' | asset_url | stylesheet_tag }}
+
+<div class="intro-banner-section-container" id="intro-banner-{{ section.id }}" style="margin-top: {{ section.settings.margin_top }}px; margin-bottom: {{ section.settings.margin_bottom }}px; {% if section.settings.margin_left > 0 %}margin-left: {{ section.settings.margin_left }}px;{% endif %} {% if section.settings.margin_right > 0 %}margin-right: {{ section.settings.margin_right }}px;{% endif %} max-width: {{ section.settings.container_width }}%;">
+
+  {% if section.settings.background_image != blank %}
+    <div class="intro-banner-message-box{% if section.settings.banner_link != blank %} intro-banner-clickable{% endif %}" style="background-image: url('{{ settings.speedsize_url_pfx_https -}}{{ section.settings.background_image | img_url: '1920x' }}'); background-size: cover; background-position: center;" data-position="{{ section.settings.text_position_desktop }}" data-mobile-position="{{ section.settings.text_position_mobile }}">
+  {% else %}
+    <div class="intro-banner-message-box{% if section.settings.banner_link != blank %} intro-banner-clickable{% endif %}" style="background-color: {{ section.settings.background_color }};" data-position="{{ section.settings.text_position_desktop }}" data-mobile-position="{{ section.settings.text_position_mobile }}">
+  {% endif %}
+    
+    {% if section.settings.background_image != blank or section.settings.mobile_background_image != blank %}
+      <div class="intro-banner-overlay" style="opacity: {{ section.settings.overlay_opacity | divided_by: 100.0 }};"></div>
+    {% endif %}
+    
+    {% if section.settings.banner_link != blank %}
+      <a href="{{ section.settings.banner_link }}" class="intro-banner-link-overlay"{% if section.settings.open_in_new_tab %} target="_blank" rel="noopener noreferrer"{% endif %}></a>
+    {% endif %}
+    
+    <div class="intro-banner-content-wrapper">
+      <h2 class="intro-banner-header-title">{{ section.settings.title | default: 'The Art of Gifting' }}</h2>
+      <p class="intro-banner-subtitle">{{ section.settings.subtitle | default: 'Cool, curated, and effortlessly elevated, this is gifting done right.' }}</p>
+    </div>
+  </div>
+</div>
+
+<style>
+  #intro-banner-{{ section.id }}.intro-banner-section-container {
+    {% if section.settings.margin_left == 0 and section.settings.margin_right == 0 %}
+      margin-left: auto;
+      margin-right: auto;
+    {% endif %}
+  }
+
+  #intro-banner-{{ section.id }} .intro-banner-message-box {
+    min-height: {{ section.settings.min_height }}px;
+    padding: {{ section.settings.padding_top }}px {{ section.settings.padding_side }}px {{ section.settings.padding_bottom }}px {{ section.settings.padding_side }}px;
+    margin: 0 0 40px 0;
+    border-radius: {{ section.settings.border_radius }}px;
+  }
+
+  #intro-banner-{{ section.id }} .intro-banner-header-title {
+    font-size: {{ section.settings.title_font_size }}px;
+    font-weight: {{ section.settings.title_font_weight }};
+    color: {{ section.settings.title_color }};
+  }
+
+  #intro-banner-{{ section.id }} .intro-banner-subtitle {
+    font-size: {{ section.settings.subtitle_font_size }}px;
+    color: {{ section.settings.subtitle_color }};
+  }
+
+  @media screen and (max-width: 768px) {
+    #intro-banner-{{ section.id }}.intro-banner-section-container {
+      max-width: {{ section.settings.mobile_container_width }}%;
+      margin-top: {{ section.settings.mobile_margin_top }}px;
+      margin-bottom: {{ section.settings.mobile_margin_bottom }}px;
+      {% if section.settings.mobile_margin_left == 0 and section.settings.mobile_margin_right == 0 %}
+        margin-left: auto;
+        margin-right: auto;
+      {% else %}
+        margin-left: {{ section.settings.mobile_margin_left }}px;
+        margin-right: {{ section.settings.mobile_margin_right }}px;
+      {% endif %}
+    }
+
+    #intro-banner-{{ section.id }} .intro-banner-message-box {
+      padding: {{ section.settings.mobile_padding_top }}px {{ section.settings.mobile_padding_side }}px {{ section.settings.mobile_padding_bottom }}px {{ section.settings.mobile_padding_side }}px;
+      min-height: {{ section.settings.mobile_min_height }}px;
+      {% if section.settings.mobile_background_image != blank %}
+        background-image: url('{{ settings.speedsize_url_pfx_https -}}{{ section.settings.mobile_background_image | img_url: '800x' }}') !important;
+      {% endif %}
+    }
+
+    #intro-banner-{{ section.id }} .intro-banner-header-title {
+      font-size: {{ section.settings.mobile_title_font_size }}px;
+    }
+
+    #intro-banner-{{ section.id }} .intro-banner-subtitle {
+      font-size: {{ section.settings.mobile_subtitle_font_size }}px;
+    }
+  }
+</style>
+
+{% schema %}
+{
+  "name": "Intro Banner",
+  "tag": "section",
+  "class": "section-intro-banner",
+  "settings": [
+    {
+      "type": "text",
+      "id": "title",
+      "label": "Title",
+      "default": "The Art of Gifting"
+    },
+    {
+      "type": "textarea",
+      "id": "subtitle",
+      "label": "Subtitle",
+      "default": "Cool, curated, and effortlessly elevated, this is gifting done right."
+    },
+    {
+      "type": "header",
+      "content": "Link Settings"
+    },
+    {
+      "type": "url",
+      "id": "banner_link",
+      "label": "Banner Link",
+      "info": "Make the entire banner clickable. Leave empty to disable."
+    },
+    {
+      "type": "checkbox",
+      "id": "open_in_new_tab",
+      "label": "Open link in new tab",
+      "default": false
+    },
+    {
+      "type": "header",
+      "content": "Background"
+    },
+    {
+      "type": "image_picker",
+      "id": "background_image",
+      "label": "Background Image (Desktop)"
+    },
+    {
+      "type": "image_picker",
+      "id": "mobile_background_image",
+      "label": "Background Image (Mobile)",
+      "info": "Optional separate image for mobile. If not set, desktop image will be used."
+    },
+    {
+      "type": "color",
+      "id": "background_color",
+      "label": "Background Color",
+      "default": "#f5f5f5"
+    },
+    {
+      "type": "range",
+      "id": "overlay_opacity",
+      "min": 0,
+      "max": 100,
+      "step": 5,
+      "unit": "%",
+      "label": "Image Overlay Opacity",
+      "default": 0
+    },
+    {
+      "type": "header",
+      "content": "Colors"
+    },
+    {
+      "type": "color",
+      "id": "title_color",
+      "label": "Title Color",
+      "default": "#000000"
+    },
+    {
+      "type": "color",
+      "id": "subtitle_color",
+      "label": "Subtitle Color",
+      "default": "#000000"
+    },
+    {
+      "type": "header",
+      "content": "Section Width & Spacing"
+    },
+    {
+      "type": "range",
+      "id": "container_width",
+      "min": 50,
+      "max": 100,
+      "step": 5,
+      "unit": "%",
+      "label": "Container Width (Desktop)",
+      "default": 100
+    },
+    {
+      "type": "range",
+      "id": "margin_top",
+      "min": 0,
+      "max": 200,
+      "step": 10,
+      "unit": "px",
+      "label": "Margin Top",
+      "default": 0
+    },
+    {
+      "type": "range",
+      "id": "margin_bottom",
+      "min": 0,
+      "max": 200,
+      "step": 10,
+      "unit": "px",
+      "label": "Margin Bottom",
+      "default": 0
+    },
+    {
+      "type": "range",
+      "id": "margin_left",
+      "min": 0,
+      "max": 200,
+      "step": 10,
+      "unit": "px",
+      "label": "Margin Left",
+      "default": 0
+    },
+    {
+      "type": "range",
+      "id": "margin_right",
+      "min": 0,
+      "max": 200,
+      "step": 10,
+      "unit": "px",
+      "label": "Margin Right",
+      "default": 0
+    },
+    {
+      "type": "header",
+      "content": "Desktop Spacing & Sizing"
+    },
+    {
+      "type": "range",
+      "id": "min_height",
+      "min": 200,
+      "max": 600,
+      "step": 10,
+      "unit": "px",
+      "label": "Minimum Height",
+      "default": 350
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "min": 0,
+      "max": 100,
+      "step": 5,
+      "unit": "px",
+      "label": "Padding Top",
+      "default": 60
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "min": 0,
+      "max": 100,
+      "step": 5,
+      "unit": "px",
+      "label": "Padding Bottom",
+      "default": 60
+    },
+    {
+      "type": "range",
+      "id": "padding_side",
+      "min": 0,
+      "max": 100,
+      "step": 5,
+      "unit": "px",
+      "label": "Padding Left/Right",
+      "default": 40
+    },
+    {
+      "type": "range",
+      "id": "border_radius",
+      "min": 0,
+      "max": 50,
+      "step": 5,
+      "unit": "px",
+      "label": "Border Radius",
+      "default": 20
+    },
+    {
+      "type": "header",
+      "content": "Desktop Text Position"
+    },
+    {
+      "type": "select",
+      "id": "text_position_desktop",
+      "label": "Desktop Text Position",
+      "options": [
+        { "value": "top-left", "label": "↖ Top Left" },
+        { "value": "top-center", "label": "⬆ Top Center" },
+        { "value": "top-right", "label": "↗ Top Right" },
+        { "value": "middle-left", "label": "⬅ Middle Left" },
+        { "value": "middle-center", "label": "⏺ Middle Center" },
+        { "value": "middle-right", "label": "➡ Middle Right" },
+        { "value": "bottom-left", "label": "↙ Bottom Left" },
+        { "value": "bottom-center", "label": "⬇ Bottom Center" },
+        { "value": "bottom-right", "label": "↘ Bottom Right" }
+      ],
+      "default": "middle-left"
+    },
+    {
+      "type": "header",
+      "content": "Desktop Typography"
+    },
+    {
+      "type": "range",
+      "id": "title_font_size",
+      "min": 24,
+      "max": 72,
+      "step": 2,
+      "unit": "px",
+      "label": "Title Font Size",
+      "default": 42
+    },
+    {
+      "type": "select",
+      "id": "title_font_weight",
+      "label": "Title Font Weight",
+      "options": [
+        { "value": "400", "label": "Regular" },
+        { "value": "500", "label": "Medium" },
+        { "value": "600", "label": "Semibold" },
+        { "value": "700", "label": "Bold" },
+        { "value": "800", "label": "Extra Bold" }
+      ],
+      "default": "700"
+    },
+    {
+      "type": "range",
+      "id": "subtitle_font_size",
+      "min": 14,
+      "max": 48,
+      "step": 2,
+      "unit": "px",
+      "label": "Subtitle Font Size",
+      "default": 20
+    },
+    {
+      "type": "header",
+      "content": "Mobile Width & Spacing"
+    },
+    {
+      "type": "range",
+      "id": "mobile_container_width",
+      "min": 50,
+      "max": 100,
+      "step": 5,
+      "unit": "%",
+      "label": "Container Width (Mobile)",
+      "default": 100
+    },
+    {
+      "type": "range",
+      "id": "mobile_margin_top",
+      "min": 0,
+      "max": 200,
+      "step": 10,
+      "unit": "px",
+      "label": "Margin Top (Mobile)",
+      "default": 0
+    },
+    {
+      "type": "range",
+      "id": "mobile_margin_bottom",
+      "min": 0,
+      "max": 200,
+      "step": 10,
+      "unit": "px",
+      "label": "Margin Bottom (Mobile)",
+      "default": 0
+    },
+    {
+      "type": "range",
+      "id": "mobile_margin_left",
+      "min": 0,
+      "max": 200,
+      "step": 10,
+      "unit": "px",
+      "label": "Margin Left (Mobile)",
+      "default": 0
+    },
+    {
+      "type": "range",
+      "id": "mobile_margin_right",
+      "min": 0,
+      "max": 200,
+      "step": 10,
+      "unit": "px",
+      "label": "Margin Right (Mobile)",
+      "default": 0
+    },
+    {
+      "type": "range",
+      "id": "mobile_min_height",
+      "min": 200,
+      "max": 600,
+      "step": 10,
+      "unit": "px",
+      "label": "Mobile Minimum Height",
+      "default": 300
+    },
+    {
+      "type": "range",
+      "id": "mobile_padding_top",
+      "min": 0,
+      "max": 100,
+      "step": 5,
+      "unit": "px",
+      "label": "Mobile Padding Top",
+      "default": 40
+    },
+    {
+      "type": "range",
+      "id": "mobile_padding_bottom",
+      "min": 0,
+      "max": 100,
+      "step": 5,
+      "unit": "px",
+      "label": "Mobile Padding Bottom",
+      "default": 40
+    },
+    {
+      "type": "range",
+      "id": "mobile_padding_side",
+      "min": 0,
+      "max": 100,
+      "step": 5,
+      "unit": "px",
+      "label": "Mobile Padding Left/Right",
+      "default": 20
+    },
+    {
+      "type": "header",
+      "content": "Mobile Text Position"
+    },
+    {
+      "type": "select",
+      "id": "text_position_mobile",
+      "label": "Mobile Text Position",
+      "options": [
+        { "value": "top-left", "label": "↖ Top Left" },
+        { "value": "top-center", "label": "⬆ Top Center" },
+        { "value": "top-right", "label": "↗ Top Right" },
+        { "value": "middle-left", "label": "⬅ Middle Left" },
+        { "value": "middle-center", "label": "⏺ Middle Center" },
+        { "value": "middle-right", "label": "➡ Middle Right" },
+        { "value": "bottom-left", "label": "↙ Bottom Left" },
+        { "value": "bottom-center", "label": "⬇ Bottom Center" },
+        { "value": "bottom-right", "label": "↘ Bottom Right" }
+      ],
+      "default": "bottom-center"
+    },
+    {
+      "type": "header",
+      "content": "Mobile Typography"
+    },
+    {
+      "type": "range",
+      "id": "mobile_title_font_size",
+      "min": 18,
+      "max": 48,
+      "step": 2,
+      "unit": "px",
+      "label": "Mobile Title Font Size",
+      "default": 32
+    },
+    {
+      "type": "range",
+      "id": "mobile_subtitle_font_size",
+      "min": 12,
+      "max": 36,
+      "step": 2,
+      "unit": "px",
+      "label": "Mobile Subtitle Font Size",
+      "default": 18
+    }
+  ],
+  "presets": [
+    {
+      "name": "Intro Banner"
+    }
+  ]
+}
+{% endschema %}
+

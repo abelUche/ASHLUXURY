@@ -1,0 +1,324 @@
+{%- comment -%}
+  Pass in:
+  - prod: object The product object
+  - hidden: boolean (optional, used to not trip up javascript if buy button is removed)
+  - price_content_type: "price" or "custom" or "hide" after checking both $0 and sold out pricing display settings
+  - custom_price_content: the translation to populate price if sold out or free, depending on logic checks and settings
+{%- endcomment -%}
+
+{%- liquid
+  assign product_available_label = 'products.product.add_to_cart' | t
+  assign product_unavailable_label = 'products.product.sold_out' | t
+
+  if template.suffix == 'preorder'
+    assign product_available_label = 'products.product.preorder' | t
+  endif
+-%}
+
+{%- capture form_classes -%}
+  product-form product-form-{{ section.id }} {% if hidden %}visually-hidden{% endif %}
+{%- endcapture -%}
+
+{% form 'product',
+  prod,
+  class: form_classes,
+  novalidate: 'novalidate',
+  data-product-form: '',
+  data-product-handle: prod.handle,
+  data-current-product-id: current_variant.id
+%}
+  {% comment %}
+     product quantity within form remains hidden but will be updated
+    from outside the form if enabled.
+  {% endcomment %}
+  <div class="product-form__quantity">
+    <div class="product__label-wrapper">
+      <label class="product__label {{ label_classes }}" for="Quantity-Input-{{ prod.id }}">
+        {{ 'products.product.quantity' | t }}
+      </label>
+    </div>
+    <input
+      type="number"
+      id="Quantity-{{ prod.id }}"
+      name="quantity"
+      value="1"
+      min="1"
+      pattern="[0-9]*"
+      class="input product-form__input product-form__input--quantity"
+      aria-label="{{ 'general.accessibility.quantity' | t }}"
+    >
+  </div>
+
+  {% comment -%}
+     option field within form remains hidden but will be updated
+    from outside the form if enabled.
+  {% endcomment -%}
+  {% assign custom_option_blocks = blocks | where: 'type', 'custom_option' -%}
+
+  {%- for block in custom_option_blocks -%}
+    {%- if block.type == 'custom_option' -%}
+      <div class="product-form__custom-option">
+        <label>
+          {{ block.settings.label }}:&nbsp
+          {%- case block.settings.field_type -%}
+            {%- when 'text', 'textarea' -%}
+              <input
+                type="text"
+                class="input"
+                placeholder="{{ block.settings.placeholder }}"
+                name="properties[{{ block.settings.label }}]"
+                data-custom-option-target="{{ block.id }}"
+              >
+            {%- when 'checkbox' -%}
+              <input
+                type="checkbox"
+                value="{{ block.settings.checked_value }}"
+                name="properties[{{ block.settings.label }}]"
+                data-custom-option-target="{{ block.id }}"
+              >
+            {%- when 'list' -%}
+              {%- assign list_options = block.settings.list_options | split: ', ' -%}
+              <div class="select-wrapper">
+                <select
+                  class="input"
+                  name="properties[{{ block.settings.label }}]"
+                  data-custom-option-target="{{ block.id }}"
+                >
+                  {%- for option in list_options -%}
+                    <option>{{ option }}</option>
+                  {%- endfor -%}
+                </select>
+                {% render 'icon' with icon: 'chevron-small' %}
+              </div>
+          {%- endcase -%}
+        </label>
+      </div>
+    {%- endif -%}
+  {%- endfor -%}
+  {% comment %}
+    <input
+      type="hidden"
+      name="id"
+      value="{{ prod.selected_or_first_available_variant.id }}"
+      {% if prod.selected_or_first_available_variant.available == false
+        or quantity_rule_soldout
+        or prod.selected_or_first_available_variant == null
+      %}
+        disabled
+      {% endif %}
+      class="product-variant-id"
+    >
+  {% endcomment %}
+
+  
+
+  <div class="flex w-70" style=" justify-content: space-between">
+    {%- liquid
+      assign check_against_inventory = true
+      if prod.selected_or_first_available_variant.inventory_management != 'shopify' or prod.selected_or_first_available_variant.inventory_policy == 'continue'
+        assign check_against_inventory = false
+      endif
+      if prod.selected_or_first_available_variant.quantity_rule.min > prod.selected_or_first_available_variant.inventory_quantity and check_against_inventory
+        assign quantity_rule_soldout = true
+      endif
+    -%}
+
+    {% assign label_classes = 'fs-body-100' %}
+
+    {%- unless block.settings.show_labels -%}
+      {% assign label_classes = label_classes | append: ' visually-hidden' %}
+    {%- endunless -%}
+    
+    <div
+      {{ block.shopify_attributes }}
+    >
+      <div class="product__quantity-cart-wrapper">
+        <div class="product__item">
+          {% render 'quantity-input' with id: prod.id, initial_value: '1' %}
+        </div>
+      </div>
+    </div>
+    {% if is_quick != true %}
+
+      
+      <button
+        id="ProductSubmitButton-{{ section_id }}"
+        type="submit"
+        class="product-form__cart-submit btn btn--full"
+        style="background-color: black; color: white; border: 1px solid black; height: 50px; padding: 0 20px; display: flex; align-items: center; justify-content: center;"
+        name="add"
+        data-add-to-cart
+        data-lang-available="{{ product_available_label }}"
+        data-lang-unavailable="{{ 'product.unavailable' | t }}"
+        data-lang-sold-out="{{ 'product.sold_out' | t }}"
+        {% if prod.selected_or_first_available_variant.available == false
+          or quantity_rule_soldout
+          or prod.selected_or_first_available_variant == null
+        %}
+          disabled
+        {% endif %}
+      >
+        {% comment %} This p element was intially span element {% endcomment %}
+        <p data-add-to-cart-text>
+        {%- if prod.selected_or_first_available_variant == null -%}
+          {{ 'products.product.unavailable' | t }}
+        {%- elsif prod.selected_or_first_available_variant.available == false or quantity_rule_soldout -%}
+          {{ product_unavailable_label }}
+        {%- else -%}
+          {{ product_available_label }}
+        {%- endif -%}
+      </p>
+      </button>
+    {% endif %}
+
+    {% if is_quick == true %}
+      <div style="margin-top: -10px; flex-grow: 1" class="w-100 mr3">
+        {{ form | payment_button }}
+      </div>
+    {% endif %}
+  </div>
+  {% if is_quick != true %}
+    <div class="cta-btn-wrapper flex w-70" style="align-items: center; margin-top: 15px">
+      {% comment %} Buy Now Button Removed {% endcomment %}
+      {% comment %} <div style="margin-top: -10px; flex-grow: 1" class="w-100 mr3">
+        {%- if show_dynamic_checkout -%}
+          {{ form | payment_button }}
+        {%- endif -%}
+      </div> {% endcomment %}
+      {% comment %} <button
+        onclick="triggerWishlistClick()"
+        class="btn custom-wishlist-btn"
+        style="background-color: white; color: black; border: 1px solid black; height: 50px; width: 300px; display: flex; align-items: center; justify-content: center;"
+        data-product-id="{{ prod.id }}"
+        type="button"
+        data-product-handle="{{ prod.handle }}"
+      >
+        Add to Wishlist
+        {% comment %} <svg
+          width="16"
+          height="13"
+          viewBox="0 0 16 13"
+          fill="none"
+          xmlns="http://www.w3.org/2000/svg"
+        >
+          <path d="M11.125 0.25C9.86937 0.25 8.755 0.745625 8 1.5975C7.245 0.745625 6.13063 0.25 4.875 0.25C3.78139 0.251323 2.73295 0.686345 1.95965 1.45965C1.18635 2.23295 0.751323 3.28139 0.75 4.375C0.75 8.89625 7.36312 12.5088 7.64437 12.6606C7.75367 12.7195 7.87586 12.7503 8 12.7503C8.12414 12.7503 8.24633 12.7195 8.35563 12.6606C8.63688 12.5088 15.25 8.89625 15.25 4.375C15.2487 3.28139 14.8137 2.23295 14.0404 1.45965C13.2671 0.686345 12.2186 0.251323 11.125 0.25ZM10.7819 9.1475C9.91142 9.88615 8.98091 10.5509 8 11.135C7.01909 10.5509 6.08858 9.88615 5.21812 9.1475C3.86375 7.98563 2.25 6.21375 2.25 4.375C2.25 3.67881 2.52656 3.01113 3.01884 2.51884C3.51113 2.02656 4.17881 1.75 4.875 1.75C5.9875 1.75 6.91875 2.3375 7.30562 3.28375C7.36193 3.42169 7.45805 3.53974 7.58172 3.62283C7.70539 3.70592 7.85101 3.7503 8 3.7503C8.14899 3.7503 8.29461 3.70592 8.41828 3.62283C8.54195 3.53974 8.63807 3.42169 8.69438 3.28375C9.08125 2.3375 10.0125 1.75 11.125 1.75C11.8212 1.75 12.4889 2.02656 12.9812 2.51884C13.4734 3.01113 13.75 3.67881 13.75 4.375C13.75 6.21375 12.1362 7.98563 10.7819 9.1475Z" fill="#070707"/>
+        </svg> {% endcomment %}
+      </button> {% endcomment %}
+
+      {% render 'wishlist-btn' %}
+
+      {%- if prod != blank -%}
+        {%- liquid
+          assign share_alignment = 'right-below'
+
+          if is_quick or is_featured
+            assign share_alignment = 'right-above'
+          endif
+        -%}
+
+        <div {{ block.shopify_attributes }}>
+          {% render 'social-share',
+            url: prod.url,
+            title: prod.title,
+            image: prod.featured_image,
+            alignment: share_alignment
+          %}
+        </div>
+      {%- endif -%}
+    </div>
+  {% endif %}
+
+  {% comment %}
+    In order for this form to submit, it needs to contain an input with name="id".
+    ProductForm() will automatically create this input (or make sure it has the
+    right value set if it already exists) on form submit based on the
+    currently selected variant. However, if JS is disabled we need a fallback.
+
+    Include a single <select> element which allows users to select all variants
+    as a fallback and present it only when JS is disabled. In addition,
+    make sure you hide the option inputs declared above, like we do with the
+    `.js-enabled` class which only shows its contents when JS is enabled.
+  {% endcomment %}
+  <div class="product-form__variants">
+    <select
+      name="id"
+      class="input"
+      id="variant-selector"
+      data-variant-select
+    >
+      {%- for variant in prod.variants -%}
+        <option
+          value="{{ variant.id }}"
+          {%- if variant == current_variant -%}
+            selected="selected"
+          {%- endif -%}
+        >
+          {{ variant.title }}
+          {%- if variant.available == false %} - {{ 'products.product.sold_out' | t }}{% endif %}
+        </option>
+      {%- endfor -%}
+    </select>
+  </div>
+
+  {% comment -%}
+    With JS enabled, this form will always be hidden, but updated from an outside form.
+
+    With JS disabled, the outside form is hidden, and this form will be visible.
+  {% endcomment -%}
+  {% if section.settings.enable_gift_card_recipient and prod.gift_card? -%}
+    {% render 'gift-card-recipient-form', source: 'product-form', product: prod, form: form %}
+  {%- endif %}
+
+  {%- unless is_quick -%}
+    {% comment %} Surface pick-up {% endcomment %}
+    <div
+      class="store-availability-container__wrapper"
+      data-store-availability-container
+      data-base-url="{{ shop.url }}{{ routes.root_url }}"
+    ></div>
+  {%- endunless -%}
+
+  {%- if block.settings.enable_sticky_atc_bar_desktop or block.settings.enable_sticky_atc_bar_mobile -%}
+    {% render 'sticky-atc-bar',
+      local_settings: block.settings,
+      prod: prod,
+      current_variant: current_variant,
+      featured_media: featured_media,
+      aspect_ratio: aspect_ratio,
+      price_content_type: price_content_type,
+      custom_price_content: custom_price_content
+    %}
+  {%- endif -%}
+{%- endform -%}
+
+<script>
+  window.addEventListener('load', () => {
+    updateWishlistButton();
+
+    document.body.addEventListener('click', () => {
+      setTimeout(updateWishlistButton, 300);
+    });
+  });
+
+  function triggerWishlistClick() {
+    const wishlistButton = document.querySelector('.swym-add-to-wishlist');
+    console.log('GOT HERE - ', wishlistButton)
+    wishlistButton?.click();
+  }
+
+  function updateWishlistButton() {
+    const wishlistButton = document.querySelector('.swym-add-to-wishlist');
+    {% comment %} const customButton = document.querySelector('.custom-wishlist-btn svg path'); {% endcomment %}
+    const customButtonBorder = document.querySelector('.custom-wishlist-btn');
+
+    if (
+      wishlistButton && 
+      {% comment %} customButton &&  {% endcomment %}
+      customButtonBorder) {
+      const isAdded = wishlistButton.classList.contains('swym-added');
+      {% comment %} customButton.style.fill = isAdded ? 'red' : '#070707'; {% endcomment %}
+      customButtonBorder.style.color = isAdded ? 'red' : '#070707';
+      customButtonBorder.style.border = isAdded ? '1px solid red' : '1px solid black';
+    }
+  }
+</script>

@@ -1,0 +1,24 @@
+{
+  "sections": {
+    "main": {
+      "type": "main-page",
+      "disabled": true,
+      "custom_css": [
+        "p {text-align: center;}"
+      ],
+      "settings": {
+        "enable_animation": true,
+        "content_width": "custom",
+        "custom_content_width": 700
+      }
+    },
+    "size_guide_rmYUQP": {
+      "type": "size-guide",
+      "settings": {}
+    }
+  },
+  "order": [
+    "main",
+    "size_guide_rmYUQP"
+  ]
+}

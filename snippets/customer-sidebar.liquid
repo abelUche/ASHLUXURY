@@ -1,0 +1,112 @@
+<div class="sidebar">
+  <div class="sidebar-container">
+    <button class="accordion-trigger" aria-expanded="true" aria-controls="content-1">
+      <div class="ttl">My Account</div>
+      {{- 'ph-down.svg' | inline_asset_content -}}
+    </button>
+    <div class="accordion-content" id="content-1" aria-hidden="false">
+      <div class="accordion-content-inner">
+        <div class="">
+          <a
+            href="/account"
+            {% if active == 'account' %}
+              class="active"
+            {% endif %}
+            >Account Details</a
+          >
+        </div>
+        <div class="">
+          <a
+            href="/account/addresses"
+            {% if active == 'addy' %}
+              class="active"
+            {% endif %}
+            >Addresses</a
+          >
+        </div>
+        <div class="">
+          <a
+            href="/pages/contact-preference"
+            {% if active == 'pref' %}
+              class="active"
+            {% endif %}
+            >Contact Preferences</a
+          >
+        </div>
+        <!--
+          div class=""><a href="#">Payment Details</a></div>
+          <div class=""><a href="#">Refer a friend</a></div
+        -->
+      </div>
+    </div>
+  </div>
+  <div class="sidebar-container">
+    <button class="accordion-trigger" aria-expanded="true" aria-controls="content-order">
+      <div class="ttl">Order Information</div>
+      {{- 'ph-down.svg' | inline_asset_content -}}
+    </button>
+    <div class="accordion-content" id="content-order" aria-hidden="false">
+      <div class="accordion-content-inner">
+        <div class="">
+          <a
+            href="/pages/order-history"
+            {% if active == 'orders' %}
+              class="active"
+            {% endif %}
+            >Order History</a
+          >
+        </div>
+        <div class="">
+          <a
+            href="/pages/start-return"
+            {% if active == 'start-return' %}
+              class="active"
+            {% endif %}
+            >Start a Return</a
+          >
+        </div>
+        <div class=""><a href="/pages/return-policy">Returns Policy</a></div>
+      </div>
+    </div>
+  </div>
+  <div class="sidebar-container">
+    <button class="accordion-trigger" aria-expanded="true" aria-controls="content-wishlist">
+      <div class="ttl">Wishlist</div>
+      {{- 'ph-down.svg' | inline_asset_content -}}
+    </button>
+    <div class="accordion-content" id="content-wishlist" aria-hidden="false">
+      <div class="accordion-content-inner">
+        <div class="">
+          <a
+            href="/pages/swym-wishlist?"
+            {% if active == 'wishlist' %}
+              class="active"
+            {% endif %}
+            >My Wishlist</a
+          >
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="sidebar-container">
+    <button class="accordion-trigger" aria-expanded="true" aria-controls="content-shop">
+      <div class="ttl">Shop Confidently</div>
+      {{- 'ph-down.svg' | inline_asset_content -}}
+    </button>
+    <div class="accordion-content" id="content-shop" aria-hidden="false">
+      <div class="accordion-content-inner">
+        <div class=""><a href="/pages/privacy-policy">Privacy Notice</a></div>
+        <div class="">
+          <a
+            href="/pages/contact-preference"
+            {% if active == 'pref' %}
+              class="active"
+            {% endif %}
+            >Contact Preferences</a
+          >
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+{{ 'tabs.js' | asset_url | script_tag }}

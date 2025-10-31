@@ -1,0 +1,43 @@
+<div class="zinrelo-dashboard-wrapper">
+  <div id="zrl_embed_div"></div>
+</div>
+
+<style>
+.zinrelo-dashboard-wrapper {
+  padding: 40px 20px;
+  max-width: 1200px;
+  margin: 0 auto;
+  text-align: center;
+}
+
+#zrl_embed_div {
+  width: 100%;
+  max-width: 800px;
+  height: 850px;
+  margin: 0 auto;
+  border: 1px solid #e0e0e0;
+  border-radius: 8px;
+  background: #fff;
+}
+
+@media (max-width: 768px) {
+  #zrl_embed_div {
+    width: 100%;
+    max-width: 370px;
+    height: 625px;
+  }
+  
+  .zinrelo-dashboard-wrapper {
+    padding: 20px 10px;
+  }
+}
+</style>
+
+{% schema %}
+{
+  "name": "Zinrelo Dashboard",
+  "tag": "section",
+  "class": "zinrelo-section",
+  "settings": []
+}
+{% endschema %}

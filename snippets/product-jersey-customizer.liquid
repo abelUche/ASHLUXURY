@@ -1,0 +1,740 @@
+{% comment %}
+  Jersey Customizer with Much Larger Text Previews
+{% endcomment %}
+
+<div class="product-block" 
+     data-product-block="jersey-customizer"
+     {{ block.shopify_attributes }}>
+
+  <style>
+    /* Jersey customizer styles */
+    .jersey-customizer {
+      margin-bottom: 25px;
+      max-width: 500px;
+    }
+    
+    .jersey-customizer h3 {
+      margin-bottom: 8px;
+      font-size: 14px;
+      font-weight: 500;
+      color: #333;
+    }
+    
+    /* Text input */
+    .text-input-container {
+      margin-bottom: 20px;
+    }
+    
+    .text-input-container input {
+      width: 100%;
+      height: 48px;
+      padding: 10px 12px;
+      border: 1px solid #ddd;
+      border-radius: 8px;
+      font-size: 14px;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+      text-transform: uppercase; /* Force uppercase input */
+    }
+    
+    .character-count {
+      font-size: 12px;
+      color: #777;
+      margin-top: 5px;
+      text-align: right;
+    }
+    
+    /* Font selector */
+    .font-selector {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-bottom: 20px;
+    }
+    
+    .font-option {
+      border: 1px solid #ddd;
+      border-radius: 8px;
+      padding: 10px 8px;
+      text-align: center;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      font-size: 14px;
+      height: 42px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: #fff;
+    }
+    
+    .font-option.selected {
+      border-color: #666;
+      background: linear-gradient(to bottom, #fafafa, #f2f2f2);
+      box-shadow: 0 1px 4px rgba(0,0,0,0.1);
+    }
+    
+    .font-option input {
+      display: none;
+    }
+    
+    /* Font definitions with direct CDN links - UPDATED FONTS */
+    @font-face {
+      font-family: 'Sodaberry';
+      src: url('https://cdn.shopify.com/s/files/1/0566/4731/9706/files/Sodabery-Regular.woff2?v=1745597554') format('woff2');
+      font-display: swap;
+      font-weight: normal;
+      font-style: normal;
+    }
+    
+    @font-face {
+      font-family: 'Stagera';
+      src: url('https://cdn.shopify.com/s/files/1/0566/4731/9706/files/Stagera.woff2?v=1745576808') format('woff2');
+      font-display: swap;
+      font-weight: normal;
+      font-style: normal;
+    }
+    
+    @font-face {
+      font-family: 'Retro';
+      src: url('https://cdn.shopify.com/s/files/1/0566/4731/9706/files/RetroKidsRegular.woff2?v=1745596859') format('woff2');
+      font-display: swap;
+      font-weight: normal;
+      font-style: normal;
+    }
+    
+    /* Canvas-based preview text with MUCH LARGER sizing */
+    .preview-container {
+      position: absolute;
+      top: 35%; /* Adjusted based on displayed images */
+      left: 50%;
+      transform: translate(-50%, -50%);
+      z-index: 10;
+      pointer-events: none;
+      text-align: center;
+      width: 75%; /* Increased from 50% to show larger text */
+      height: 15%; /* Increased from 8% for larger text */
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      /* Debug outline - uncomment to see the container bounds */
+      /* border: 1px solid red; */
+    }
+    
+    .text-preview-canvas {
+      display: block;
+      max-width: 100%;
+      max-height: 100%;
+      image-rendering: -webkit-optimize-contrast; /* Improves text sharpness in Chrome */
+      image-rendering: crisp-edges; /* Improves rendering in Firefox */
+    }
+    
+    /* Position adjustments for different screen sizes */
+    @media screen and (min-width: 1200px) {
+      .preview-container {
+        top: 35%; /* Desktop adjustment */
+      }
+    }
+    
+    @media screen and (min-width: 768px) and (max-width: 1199px) {
+      .preview-container {
+        top: 27.5%; /* Tablet adjustment */
+      }
+    }
+    
+    /* Mobile-specific styles for customizable products */
+    @media screen and (max-width: 767px) {
+      /* Position adjustment for mobile */
+      .preview-container {
+        top: 24% !important; /* Mobile adjustment - aligns with jersey image */
+        width: 75% !important; /* Increased width for mobile */
+        height: 15% !important; /* Increased height for mobile */
+      }
+      
+      /* Force important rules for mobile */
+      .product__media-container,
+      .product-single__media-wrapper,
+      .product-image-container {
+        max-height: 350px !important;
+        overflow: hidden !important;
+      }
+      
+      .product__media-item,
+      .product-single__media,
+      .product-image {
+        max-height: 350px !important;
+        height: 350px !important;
+      }
+      
+      /* Hide elements more aggressively */
+      .product__breadcrumbs, 
+      .breadcrumbs,
+      .breadcrumb {
+        display: none !important;
+      }
+      
+      .olympiad-collection, 
+      .product__collection, 
+      .product-single__collection,
+      .product__vendor,
+      .product-single__vendor {
+        display: none !important;
+      }
+    }
+  </style>
+
+  <div class="jersey-customizer">
+    <h3>Enter Your Text</h3>
+    <div class="text-input-container">
+      <input 
+        type="text" 
+        id="custom-text" 
+        name="properties[Custom Text]" 
+        placeholder="CUSTOM"
+        maxlength="15"
+        form="product_form_{{ product.id }}"
+        style="text-transform: uppercase;"
+      >
+      <div class="character-count">
+        <span id="char-count">0</span>/15 characters
+      </div>
+    </div>
+
+    <h3>Select Font</h3>
+    <div class="font-selector">
+      <label class="font-option font-retro selected">
+        <input type="radio" name="properties[Font]" value="Retro" checked form="product_form_{{ product.id }}">
+        Retro
+      </label>
+      <label class="font-option font-sodaberry">
+        <input type="radio" name="properties[Font]" value="Sodaberry" form="product_form_{{ product.id }}">
+        Sodaberry
+      </label>
+      <label class="font-option font-stagera">
+        <input type="radio" name="properties[Font]" value="Stagera" form="product_form_{{ product.id }}">
+        Stagera
+      </label>
+      <label class="font-option font-montserrat">
+        <input type="radio" name="properties[Font]" value="Montserrat" form="product_form_{{ product.id }}">
+        Montserrat
+      </label>
+    </div>
+  </div>
+</div>
+
+<script>
+  document.addEventListener('DOMContentLoaded', function() {
+    console.log('Initializing jersey customizer with MUCH LARGER text');
+    
+    // Preload fonts to ensure they're ready - UPDATED FONT URLS
+    const fontFaces = [
+      new FontFace('Retro', 'url(https://cdn.shopify.com/s/files/1/0566/4731/9706/files/RetroKidsRegular.woff2?v=1745596859)', { display: 'swap' }),
+      new FontFace('Sodaberry', 'url(https://cdn.shopify.com/s/files/1/0566/4731/9706/files/Sodabery-Regular.woff2?v=1745597554)', { display: 'swap' }),
+      new FontFace('Stagera', 'url(https://cdn.shopify.com/s/files/1/0566/4731/9706/files/Stagera.woff2?v=1745576808)', { display: 'swap' })
+    ];
+    
+    // Font size configurations 
+    const fontSizeConfig = {
+      'Retro': {
+        baseSize: 78, // Dramatically increased
+        minSize: 65,   // Dramatically increased
+        strokeWidth: 10,
+        minStrokeWidth: 3, 
+        widthAdjust: 30
+      },
+      'Sodaberry': {
+        baseSize: 80, // Dramatically increased
+        minSize: 60,   // Dramatically increased
+        strokeWidth: 10,
+        minStrokeWidth: 3,
+        widthAdjust: 40
+      },
+      'Stagera': {
+        baseSize: 78, // Dramatically increased
+        minSize: 65,   // Dramatically increased
+        strokeWidth: 10,
+        minStrokeWidth: 3,
+        widthAdjust: 35
+      },
+      'Montserrat': {
+        baseSize: 80, // Dramatically increased
+        minSize: 55,   // Dramatically increased
+        strokeWidth: 10,
+        minStrokeWidth: 3,
+        widthAdjust: 30
+      }
+    };
+    
+    // Color definitions
+    const colorConfig = {
+      default: {
+        fillColor: '#EA5D25', // Orange text for regular jerseys
+        strokeColor: '#E2C150'  // Gold stroke for all jerseys
+      },
+      black: {
+        fillColor: '#000000', // Black text for black jerseys
+        strokeColor: '#E2C150'  // Keep gold stroke
+      }
+    };
+    
+    // Detect if running on mobile
+    const isMobile = window.innerWidth < 768;
+    
+    // Load fonts explicitly if supported
+    let fontsLoaded = false;
+    if (document.fonts && document.fonts.add) {
+      console.log('FontFace API is supported, loading fonts');
+      
+      const fontPromises = fontFaces.map(function(fontFace) {
+        document.fonts.add(fontFace);
+        return fontFace.load().then(function() {
+          console.log('Font loaded successfully: ' + fontFace.family);
+          return true;
+        }).catch(function(error) {
+          console.error('Font loading error: ' + fontFace.family, error);
+          return false;
+        });
+      });
+      
+      Promise.all(fontPromises).then(function(results) {
+        fontsLoaded = results.some(result => result === true);
+        console.log('Fonts loaded status:', fontsLoaded);
+        setupJerseyCustomizer();
+      });
+    } else {
+      console.log('FontFace API not supported, using CSS fallback');
+      // Wait a bit for CSS fonts to load
+      setTimeout(function() {
+        setupJerseyCustomizer();
+      }, 500);
+    }
+    
+    function setupJerseyCustomizer() {
+      console.log('Setting up jersey customizer');
+      
+      const jerseyCustomizer = document.querySelector('[data-product-block="jersey-customizer"]');
+      if (!jerseyCustomizer) {
+        console.log('Jersey customizer not found');
+        return;
+      }
+      
+      const textInput = document.getElementById('custom-text');
+      const charCount = document.getElementById('char-count');
+      
+      if (!textInput || !charCount) {
+        console.log('Input elements not found');
+        return;
+      }
+      
+      // Ensure text is always uppercase
+      textInput.addEventListener('input', function() {
+        this.value = this.value.toUpperCase();
+      });
+      
+      // Find the container for the product image
+      const productMediaItems = document.querySelectorAll('.product__media-item, .product-single__media, .product-media, .product-single__photo, .product__photo');
+      let containerFound = false;
+      
+      console.log('Found ' + productMediaItems.length + ' media items');
+      
+      // Function to create canvas-based preview
+      function createCanvasPreview(container) {
+        if (!container || container.querySelector('.preview-container')) {
+          console.log('Container already has preview or is invalid');
+          return null;
+        }
+        
+        console.log('Creating canvas preview in container');
+        
+        // Set container to relative positioning if not already
+        container.style.position = 'relative';
+        
+        // Create a container for the preview
+        const previewContainer = document.createElement('div');
+        previewContainer.className = 'preview-container';
+        
+        // Create canvas element
+        const canvas = document.createElement('canvas');
+        canvas.className = 'text-preview-canvas';
+        
+        // Set dimensions based on container size for better proportions
+        const containerWidth = container.offsetWidth;
+        
+        // Use higher resolution canvas for sharper text - MUCH LARGER canvas
+        const pixelRatio = window.devicePixelRatio || 1;
+        canvas.width = Math.floor(containerWidth * 0.75 * pixelRatio); // Increased from 0.5 to 0.75
+        canvas.height = Math.floor(containerWidth * 0.15 * pixelRatio); // Increased from 0.08 to 0.15
+        
+        // Set CSS size to match container dimensions
+        canvas.style.width = Math.floor(containerWidth * 0.75) + 'px'; // Increased from 0.5 to 0.75
+        canvas.style.height = Math.floor(containerWidth * 0.15) + 'px'; // Increased from 0.08 to 0.15
+        
+        // Add the canvas to the container
+        previewContainer.appendChild(canvas);
+        container.appendChild(previewContainer);
+        
+        return canvas;
+      }
+      
+      // If we have media items, add canvas to each
+      let canvases = [];
+      if (productMediaItems.length > 0) {
+        productMediaItems.forEach((item, index) => {
+          const canvas = createCanvasPreview(item);
+          if (canvas) {
+            canvases.push(canvas);
+            containerFound = true;
+            // Mark with index for reference
+            item.setAttribute('data-index', index);
+          }
+        });
+      }
+      
+      // If no individual items found, try to find a container
+      if (!containerFound) {
+        console.log('No individual media items found, looking for container');
+        const mediaContainer = document.querySelector('.product__media-container, .product-single__media-wrapper, .product-image-container, .product__main-photos');
+        if (mediaContainer) {
+          console.log('Found media container');
+          const canvas = createCanvasPreview(mediaContainer);
+          if (canvas) {
+            canvases.push(canvas);
+            containerFound = true;
+          }
+        }
+      }
+      
+      if (canvases.length === 0) {
+        console.log('No canvases created, exiting');
+        return; // Exit if no canvases created
+      }
+      
+      console.log('Created ' + canvases.length + ' canvases');
+      
+      // Current font selection - updated default
+      let currentFont = 'Retro';
+      
+      // Function to detect if the current jersey is black
+      function isBlackJersey() {
+        // Look for product title or variant title containing "black"
+        const productTitle = document.querySelector('.product__title, .product-title, h1.title')?.textContent.toLowerCase() || '';
+        const variantTitle = document.querySelector('.variant-title, .product__variant-title')?.textContent.toLowerCase() || '';
+        
+        // Check if "black" appears in the title
+        if (productTitle.includes('black') || variantTitle.includes('black')) {
+          console.log('Black jersey detected');
+          return true;
+        }
+        
+        // Check if there are color swatches/selectors with "black" selected
+        const colorSelectors = document.querySelectorAll('.color-swatch.active, .color-option.selected, [data-option-name="Color"] .selected');
+        for (let selector of colorSelectors) {
+          const selectorText = selector.textContent.toLowerCase();
+          const selectorValue = selector.getAttribute('data-value')?.toLowerCase() || '';
+          if (selectorText.includes('black') || selectorValue.includes('black')) {
+            console.log('Black color swatch detected');
+            return true;
+          }
+        }
+        
+        // Check product image URL for "black"
+        const productImages = document.querySelectorAll('.product__media img, .product-single__media img');
+        for (let img of productImages) {
+          const imgSrc = img.getAttribute('src') || '';
+          if (imgSrc.toLowerCase().includes('black')) {
+            console.log('Black in image URL detected');
+            return true;
+          }
+        }
+        
+        // Alternative: Check for dark background by sampling image pixels
+        // Only do this check for the first visible image to avoid performance issues
+        if (productMediaItems.length > 0) {
+          try {
+            const img = productMediaItems[0].querySelector('img');
+            if (img && img.complete) {
+              const tempCanvas = document.createElement('canvas');
+              const tempCtx = tempCanvas.getContext('2d');
+              tempCanvas.width = 1;
+              tempCanvas.height = 1;
+              tempCtx.drawImage(img, img.width/2, img.height/3, 1, 1, 0, 0, 1, 1);
+              const pixelData = tempCtx.getImageData(0, 0, 1, 1).data;
+              
+              // If R, G, and B values are all low, it's likely a dark/black jersey
+              if (pixelData[0] < 60 && pixelData[1] < 60 && pixelData[2] < 60) {
+                console.log('Dark jersey detected via pixel sampling');
+                return true;
+              }
+            }
+          } catch (e) {
+            console.error('Error sampling image color:', e);
+          }
+        }
+        
+        return false;
+      }
+      
+      // Get colors based on jersey type
+      function getTextColors() {
+        if (isBlackJersey()) {
+          return colorConfig.black;
+        }
+        return colorConfig.default;
+      }
+      
+      // Function to calculate adaptive font size based on text length
+      function calculateFontSize(text, fontName, canvasWidth, canvasHeight) {
+        const config = fontSizeConfig[fontName] || fontSizeConfig['Retro'];
+        const textLength = text.length;
+        
+        // Base size calculations
+        let fontSize, strokeWidth;
+        
+        // Scale font by text length while maintaining minimum sizes
+        if (textLength <= 3) {
+          fontSize = config.baseSize;
+          strokeWidth = config.strokeWidth;
+        } else if (textLength <= 8) {
+          // Linear reduction for 4-8 characters
+          const reduction = (textLength - 3) / 5; // 0 to 1 scale
+          fontSize = config.baseSize - (reduction * (config.baseSize - config.minSize) * 0.6);
+          strokeWidth = config.strokeWidth - (reduction * (config.strokeWidth - config.minStrokeWidth) * 0.6);
+        } else {
+          // Further reduction for 9-15 characters, but slower to preserve readability
+          const reduction = (textLength - 8) / 7; // 0 to 1 scale
+          const midSize = config.baseSize - (config.baseSize - config.minSize) * 0.6;
+          fontSize = midSize - (reduction * (midSize - config.minSize));
+          
+          const midStroke = config.strokeWidth - (config.strokeWidth - config.minStrokeWidth) * 0.6;
+          strokeWidth = midStroke - (reduction * (midStroke - config.minStrokeWidth));
+        }
+        
+        // Ensure we don't go below minimum sizes
+        fontSize = Math.max(fontSize, config.minSize);
+        strokeWidth = Math.max(strokeWidth, config.minStrokeWidth);
+        
+        // Scale font to fit canvas width
+        const scaleFactor = canvasWidth / 300;
+        fontSize = fontSize * scaleFactor;
+        strokeWidth = strokeWidth * scaleFactor;
+        
+        return {
+          fontSize,
+          strokeWidth,
+          widthAdjust: config.widthAdjust * scaleFactor // Scale the width adjustment too
+        };
+      }
+      
+      // Function to draw text on all canvases with adaptive font sizing
+      function drawTextOnCanvases(text) {
+        // Force uppercase text
+        text = text.toUpperCase();
+        
+        // Use placeholder if empty
+        if (!text) {
+          text = "CUSTOM";
+        }
+        
+        console.log('Drawing text on canvases: ' + text);
+        
+        // Get colors based on jersey type
+        const colors = getTextColors();
+        
+        canvases.forEach((canvas, index) => {
+          const ctx = canvas.getContext('2d');
+          
+          // Apply pixel ratio for sharper text
+          const pixelRatio = window.devicePixelRatio || 1;
+          
+          // Set crisp text rendering
+          ctx.imageSmoothingEnabled = false; // Disable anti-aliasing for sharper text
+          
+          // Clear the canvas
+          ctx.clearRect(0, 0, canvas.width, canvas.height);
+          
+          // Calculate the appropriate font size based on text length and canvas dimensions
+          const { fontSize, strokeWidth, widthAdjust } = calculateFontSize(text, currentFont, canvas.width / pixelRatio, canvas.height / pixelRatio);
+          
+          // Add padding to canvas width based on text length to prevent truncation
+          const textLength = text.length;
+          let effectiveWidth = canvas.width;
+          
+          if (textLength > 3) {
+            // Add extra width for longer text
+            effectiveWidth = canvas.width + widthAdjust * pixelRatio;
+          }
+          
+          try {
+            // Draw with the selected font and calculated size
+            ctx.font = `bold ${fontSize}px "${currentFont}"`;
+            ctx.textAlign = 'center';
+            ctx.textBaseline = 'middle';
+            
+            // Use multiple strokes with decreasing width for smoother edges
+            for (let i = strokeWidth; i > 0; i -= 0.5) {
+              ctx.lineWidth = i;
+              ctx.strokeStyle = colors.strokeColor;
+              ctx.strokeText(text, canvas.width/2, canvas.height/2);
+            }
+            
+            // Add fill color
+            ctx.fillStyle = colors.fillColor;
+            ctx.fillText(text, canvas.width/2, canvas.height/2);
+            
+            console.log('Text drawn on canvas ' + index + ' with font ' + currentFont + ' at size ' + fontSize.toFixed(1) + 'px and stroke ' + strokeWidth.toFixed(1) + 'px');
+          } catch (error) {
+            console.error('Error drawing text on canvas ' + index + ':', error);
+          }
+        });
+      }
+      
+      // Handle text input changes
+      if (textInput) {
+        function updatePreviewText() {
+          const inputValue = textInput.value;
+          charCount.textContent = inputValue.length;
+          
+          // Update canvas text
+          drawTextOnCanvases(inputValue);
+          
+          console.log('Preview text updated: ' + inputValue);
+        }
+        
+        // Add event listener
+        textInput.addEventListener('input', updatePreviewText);
+        
+        // Initial update - draw placeholder if empty
+        drawTextOnCanvases(textInput.value);
+      }
+      
+      // Font selection
+      const fontOptions = document.querySelectorAll('.font-option');
+      
+      console.log('Setting up ' + fontOptions.length + ' font options');
+      
+      // Remove any existing click handlers with clone technique
+      fontOptions.forEach(option => {
+        const newOption = option.cloneNode(true);
+        option.parentNode.replaceChild(newOption, option);
+      });
+      
+      // Add click handlers to font options
+      document.querySelectorAll('.font-option').forEach(option => {
+        option.addEventListener('click', function(e) {
+          e.preventDefault();
+          
+          // Get the radio input
+          const radio = this.querySelector('input');
+          if (!radio) return;
+          
+          // Check the radio
+          radio.checked = true;
+          
+          // Update selected style
+          document.querySelectorAll('.font-option').forEach(o => {
+            o.classList.remove('selected');
+          });
+          this.classList.add('selected');
+          
+          // Update current font
+          currentFont = radio.value;
+          
+          console.log('Font selection changed to: ' + currentFont);
+          
+          // Redraw canvas with new font
+          drawTextOnCanvases(textInput.value);
+        });
+      });
+      
+      // Handle color variant changes - listen for option changes
+      const variantSelectors = document.querySelectorAll('.single-option-selector, [data-option-index], .swatch-element');
+      variantSelectors.forEach(selector => {
+        selector.addEventListener('change', function() {
+          console.log('Product variant changed, checking color');
+          setTimeout(() => {
+            drawTextOnCanvases(textInput.value);
+          }, 100); // Small delay to ensure variant is updated
+        });
+      });
+      
+      // Also listen for click events on swatch elements
+      const swatchElements = document.querySelectorAll('.swatch-element, .color-swatch, .color-option');
+      swatchElements.forEach(swatch => {
+        swatch.addEventListener('click', function() {
+          console.log('Color swatch clicked, updating text color');
+          setTimeout(() => {
+            drawTextOnCanvases(textInput.value);
+          }, 100); // Small delay to ensure variant is updated
+        });
+      });
+      
+      // Handle window resize for responsive adjustments
+      window.addEventListener('resize', function() {
+        canvases.forEach((canvas, index) => {
+          // Resize canvas on window resize to maintain proportions
+          const container = canvas.closest('.preview-container').parentElement;
+          const containerWidth = container.offsetWidth;
+          
+          // Apply pixel ratio for sharper text on resize
+          const pixelRatio = window.devicePixelRatio || 1;
+          
+          // Update canvas dimensions - MUCH LARGER
+          canvas.width = Math.floor(containerWidth * 0.75 * pixelRatio); // Increased from 0.5 to 0.75
+          canvas.height = Math.floor(containerWidth * 0.15 * pixelRatio); // Increased from 0.08 to 0.15
+          
+          // Set CSS size to match container dimensions
+          canvas.style.width = Math.floor(containerWidth * 0.75) + 'px'; // Increased from 0.5 to 0.75
+          canvas.style.height = Math.floor(containerWidth * 0.15) + 'px'; // Increased from 0.08 to 0.15
+          
+          console.log(`Canvas ${index} resized to ${canvas.width}x${canvas.height} with pixel ratio ${pixelRatio}`);
+        });
+        
+        drawTextOnCanvases(textInput.value);
+      });
+      
+      // Handle add to cart to ensure customization options are included
+      const addToCartButtons = document.querySelectorAll('button[name="add"], [data-add-to-cart]');
+      addToCartButtons.forEach(button => {
+        button.addEventListener('click', function(e) {
+          // Get the current values
+          const customText = textInput.value.toUpperCase() || "CUSTOM"; // Use placeholder if empty
+          const fontValue = document.querySelector('.font-option.selected input').value;
+          
+          // Ensure form values are set
+          const customTextInput = document.querySelector('input[name="properties[Custom Text]"]');
+          const fontInput = document.querySelector('input[name="properties[Font]"]:checked');
+          
+          // Check and update values if needed
+          if (customTextInput && customTextInput.value !== customText) {
+            customTextInput.value = customText;
+          }
+          
+          if (fontInput && fontInput.value !== fontValue) {
+            const correctFontInput = document.querySelector(`input[name="properties[Font]"][value="${fontValue}"]`);
+            if (correctFontInput) correctFontInput.checked = true;
+          }
+          
+          console.log('Adding to cart with custom text:', customText, 'and font:', fontValue);
+        });
+      });
+      
+      console.log('Jersey customizer setup complete');
+    }
+    
+    // If not using FontFace API, run setup now
+    if (!document.fonts || !document.fonts.add) {
+      console.log('Running initial setup');
+      setupJerseyCustomizer();
+      
+      // Try again after a short delay in case elements load slowly
+      setTimeout(function() {
+        console.log('Running delayed setup (1s)');
+        setupJerseyCustomizer();
+      }, 1000);
+      
+      // And one more time after a longer delay
+      setTimeout(function() {
+        console.log('Running final setup (2.5s)');
+        setupJerseyCustomizer();
+      }, 2500);
+    }
+  });
+</script>

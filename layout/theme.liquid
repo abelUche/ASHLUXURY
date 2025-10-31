@@ -1,0 +1,534 @@
+<!doctype html>
+
+<!--
+  ___                 ___           ___           ___
+       /  /\                     /__/\         /  /\         /  /\
+      /  /:/_                    \  \:\       /  /:/        /  /::\
+     /  /:/ /\  ___     ___       \  \:\     /  /:/        /  /:/\:\
+    /  /:/ /:/ /__/\   /  /\  ___  \  \:\   /  /:/  ___   /  /:/  \:\
+   /__/:/ /:/  \  \:\ /  /:/ /__/\  \__\:\ /__/:/  /  /\ /__/:/ \__\:\
+   \  \:\/:/    \  \:\  /:/  \  \:\ /  /:/ \  \:\ /  /:/ \  \:\ /  /:/
+    \  \::/      \  \:\/:/    \  \:\  /:/   \  \:\  /:/   \  \:\  /:/
+     \  \:\       \  \::/      \  \:\/:/     \  \:\/:/     \  \:\/:/
+      \  \:\       \__\/        \  \::/       \  \::/       \  \::/
+       \__\/                     \__\/         \__\/         \__\/
+
+  --------------------------------------------------------------------
+  #  Stiletto v3.2.6
+  #  Documentation: https://help.fluorescent.co/v/stiletto
+  #  Purchase: https://themes.shopify.com/themes/stiletto/
+  #  A product by Fluorescent: https://fluorescent.co/
+  --------------------------------------------------------------------
+-->
+
+<html class="no-js" lang="{{ request.locale.iso_code }}" style="--announcement-height: 1px;">
+  <head>
+{% include 'limespot' %}
+{% render 'shogun-optimizer' %}
+
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <meta name="theme-color" content="#ffffff">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    {% render 'meta-description' %}
+    
+    <!-- Preconnect to external domains -->
+    <link rel="preconnect" href="https://cdn.shopify.com" crossorigin>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="preconnect" href="https://sfycdn.speedsize.com/" crossorigin>
+    
+    <!-- Critical CSS inline -->
+    <style>
+      /* Essential layout styles */
+      body {margin: 0; padding: 0;}
+      .page {display: flex; flex-direction: column; min-height: 100vh;}
+      .header__space {height: var(--header-height, 80px);}
+      
+      /* Split banner - critical styles */
+      .split-banner-wrapper { position: relative; width: 100%; overflow: hidden; }
+      .split-banner-container { display: flex; width: 100%; position: relative; margin: 0 auto; }
+      .split-banner-column { position: relative; flex: 1; overflow: hidden; }
+      .split-banner-column img { width: 100%; height: 100%; object-fit: cover; }
+      
+      /* Force hardware acceleration for smoother animations */
+      .header, 
+      .main-navigation,
+      .page-transition,
+      .product-card {
+        will-change: transform;
+        transform: translateZ(0);
+      }
+      
+      /* Reserve space for images to prevent layout shifts */
+      img.product-card__image,
+      img.collection-image,
+      img.split-banner-left-image,
+      img.split-banner-right-image,
+      img.split-banner-mobile-image {
+        aspect-ratio: attr(width) / attr(height);
+      }
+      
+      /* Mobile-specific styles */
+      @media (max-width: 768px) {
+        .split-banner-container { flex-direction: column; }
+        .split-banner-center-text { font-size: 1.5rem; }
+      }
+    </style>
+    
+    <style>
+      /* Optimize rendering performance */
+      .product-card, 
+      .collection-item, 
+      .footer-widget {
+        content-visibility: auto;
+        contain-intrinsic-size: 0 500px; /* Approximate space reservation */
+      }
+      
+      /* Improve paint performance for scroll */
+      .main {
+        will-change: transform;
+        transform: translateZ(0);
+      }
+    </style>    
+    
+    <!-- Variant Availability Custom Styling -->
+    <style>
+      /* Product form layout improvements */
+      .product-form {
+        display: flex;
+        flex-direction: column;
+        width: 100%;
+      }
+      
+      /* Ensure quantity and buttons maintain proper layout */
+      .product-form__quantity-wrapper,
+      .product-form__quantity-selector {
+        width: 100%;
+        margin-bottom: 15px;
+      }
+      
+      /* Button container layout */
+      .product-form__buttons,
+      .product-form__button-wrapper {
+        display: flex;
+        gap: 10px;
+        width: 100%;
+        align-items: center;
+      }
+      
+      /* Ensure primary button takes available space */
+      .product-form__submit,
+      [data-add-to-cart] {
+        flex-grow: 1;
+      }
+      
+      /* Variant availability styling */
+      .variant-availability {
+        margin: 10px 0;
+        width: 100%;
+        display: block;
+        font-weight: 500;
+        text-align: left;
+      }
+      
+      /* Status colors */
+      .variant-availability.available {
+        color: #4caf50;
+      }
+      
+      .variant-availability.limited {
+        color: #ff9800;
+      }
+      
+      .variant-availability.unavailable {
+        color: #f44336;
+      }
+      
+      /* Force proper layout on mobile */
+      @media (max-width: 768px) {
+        .product-form__buttons {
+          flex-wrap: wrap;
+        }
+      }
+    </style>
+    
+    <!-- Load fonts with display swap -->
+    <link
+      href="https://fonts.googleapis.com/css2?family=Mona+Sans:ital,wght@0,200..900;1,200..900&display=swap&display=swap"
+      rel="stylesheet"
+    >
+
+    <link rel="canonical" href="{{ canonical_url }}">
+    
+    {%- if settings.favicon != blank -%}
+      <link rel="shortcut icon" href="{{ settings.speedsize_url_pfx_https -}}{{ settings.favicon | image_url: width: 32, height: 32 }}" type="image/png">
+    {%- endif -%}
+
+    {%- capture seo_title -%}
+      {%- if request.page_type == 'search' and search.performed == true -%}
+        {{ 'search.heading' | t: count: search.results_count }}:
+        {{ 'search.results_with_count' | t: terms: search.terms, count: search.results_count }}
+      {%- else -%}
+        {{ page_title }}
+      {%- endif -%}
+      {%- if current_tags -%}
+        {%- assign meta_tags = current_tags | join: ', ' -%}
+        &ndash; {{ 'general.meta.tags' | t: tags: meta_tags -}}
+      {%- endif -%}
+      {%- if current_page != 1 -%}
+        &ndash; {{ 'general.meta.page' | t: page: current_page }}
+      {%- endif -%}
+      {%- assign escaped_page_title = page_title | escape -%}
+      {%- unless escaped_page_title contains shop.name -%}
+        &ndash; {{ shop.name }}
+      {%- endunless -%}
+    {%- endcapture -%}
+    <title>{{ seo_title | strip }}</title>
+
+    {% render 'social-meta-tags' %}
+
+    {% render 'theme-setup' %}
+    {% render 'theme-setting-vars' %}
+    {%- render 'theme-globals' -%}
+
+    {{ content_for_header }}
+    {% render 'rapid-search-settings' %}
+
+
+      <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=GTM-KWXKC49T"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+
+    gtag('config', 'GTM-KWXKC49T');
+  </script>
+    
+    <!-- Google Tag Manager (noscript) -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-KWXKC49T"
+height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=G-6VMY7J6JEM"
+height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+    
+<!-- End Google Tag Manager (noscript) -->
+
+    
+    <!-- Gem_Page_Header_Script -->
+    {% render 'gem-app-header-scripts' %}
+    <!-- End_Gem_Page_Header_Script -->
+
+    <!-- Optimized script loading strategy -->
+    <script>
+      // Create a list of scripts to load with priority
+      window.deferredScripts = [
+        // Critical UI functionality - load first
+        { 
+          src: '{{ "theme.js" | asset_url }}', 
+          defer: true, 
+          priority: 'critical',
+          strategy: 'defer'
+        },
+        
+        // Secondary functionality - load after critical content
+        { 
+          src: '{{ "variant-availability.js" | asset_url }}', 
+          defer: true, 
+          priority: 'high',
+          strategy: 'defer'
+        },
+        
+        // Analytics and tracking - load last with requestIdleCallback
+        { 
+          src: 'https://www.googletagmanager.com/gtag/js?id=AW-16783023677', 
+          async: true, 
+          priority: 'low',
+          strategy: 'idle'
+        },
+        { 
+          src: '//cdn.mouseflow.com/projects/8208f014-677d-4e0a-85ba-ba8fdc020781.js', 
+          async: true, 
+          priority: 'low',
+          strategy: 'idle'
+        },
+        { 
+          src: 'https://static.hotjar.com/c/hotjar-5142926.js?sv=6', 
+          async: true, 
+          priority: 'low',
+          strategy: 'idle'
+        }
+      ];
+    </script>
+    <!-- Pinterest Tag -->
+    <meta name="p:domain_verify" content="f29a08d3ff28d023a8ed863c9bd29843"/>
+    <!-- Critical theme CSS with preload -->
+    {{ 'theme.css' | asset_url | stylesheet_tag: preload: true }}
+   
+
+    <!-- Initialize Hotjar without loading the script (script is loaded via deferredScripts) -->
+    <script>
+      window.hj = window.hj || function(){(window.hj.q = window.hj.q || []).push(arguments)};
+      window._hjSettings = { hjid: 5142926, hjsv: 6 };
+    </script>
+
+  </head>
+
+  <body class="template-{{ request.page_type | handle }}">
+    {% if request.path == "/pages/order-history" or request.path == "/account/addresses" or request.path contains "/account/order/" %}
+      {% if customer == null %}
+        <script>window.location.href="/account/login?return_url={{ request.path | url_encode }}"</script>
+      {% endif %}
+    {% endif %}
+    <div class="page">
+      {% if settings.enable_page_transitions %}
+        {% render 'page-transition-overlay' %}
+      {% endif %}
+
+      <div class="theme-editor-scroll-offset"></div>
+
+      <div class="header__space" data-header-space></div>
+
+      {% sections 'header-group' %}
+      {% sections 'overlay-group' %}
+
+      {%- if settings.enable_quick_search -%}
+        {% render 'quick-search' %}
+      {%- endif -%}
+
+      <div class="header-overlay" data-header-overlay>
+        <div class="header-overlay__inner"></div>
+      </div>
+
+      {% render 'wishlist-modals' %} 
+
+      <main id="main" class="main">
+        {% comment %} Managed by Hidden Collections app - Do not modify line. {% endcomment %} {% capture hidden_page_unless_authorized %} {{ content_for_layout }} {% endcapture %}{% include 'hidden-collections.require-authorization' %}
+<limespot></limespot>
+      </main>
+
+      {% sections 'footer-group' %}
+
+      {% render 'store-availability-drawer' %}
+      {% render 'quick-view-modal' %}
+      {% render 'modal' %}
+      {% render 'back-to-top' %}
+    </div>
+
+    <!-- Optimized script loader for better performance -->
+    <script>
+      // Improved script loader function
+      function loadDeferredScripts() {
+        if (!window.deferredScripts || !window.deferredScripts.length) return;
+        
+        // First load critical scripts immediately
+        const criticalScripts = window.deferredScripts.filter(script => script.priority === 'critical');
+        criticalScripts.forEach(createAndAppendScript);
+        
+        // Load high priority scripts after a short delay
+        setTimeout(() => {
+          const highPriorityScripts = window.deferredScripts.filter(script => script.priority === 'high');
+          highPriorityScripts.forEach(createAndAppendScript);
+        }, 1000);
+        
+        // Load low priority scripts during idle time
+        if ('requestIdleCallback' in window) {
+          requestIdleCallback(() => {
+            const lowPriorityScripts = window.deferredScripts.filter(script => script.priority === 'low');
+            lowPriorityScripts.forEach(createAndAppendScript);
+          }, { timeout: 5000 });
+        } else {
+          // Fallback for browsers without requestIdleCallback
+          setTimeout(() => {
+            const lowPriorityScripts = window.deferredScripts.filter(script => script.priority === 'low');
+            lowPriorityScripts.forEach(createAndAppendScript);
+          }, 3000);
+        }
+      }
+
+      function createAndAppendScript(script) {
+        const scriptEl = document.createElement('script');
+        scriptEl.src = script.src;
+        
+        if (script.async) scriptEl.async = true;
+        if (script.defer) scriptEl.defer = true;
+        
+        // Add onload tracking for debugging
+        scriptEl.onload = () => console.log(`Loaded: ${script.src}`);
+        scriptEl.onerror = () => console.error(`Failed to load: ${script.src}`);
+        
+        document.body.appendChild(scriptEl);
+      }
+      
+      // Load scripts after page content
+      if (document.readyState === 'complete' || document.readyState === 'interactive') {
+        setTimeout(loadDeferredScripts, 100);
+      } else {
+        document.addEventListener('DOMContentLoaded', function() {
+          setTimeout(loadDeferredScripts, 100);
+        });
+      }
+    </script>
+
+    <!-- Load YouTube API with defer -->
+    <script defer src="//www.youtube.com/iframe_api"></script>
+    
+    <!-- Non-critical CSS loaded after content -->
+    {{ '//cdn.shopify.com/shopifycloud/shopify-plyr/v1.0/shopify-plyr.css' | stylesheet_tag }}
+
+    {% render 'shine-trust' %}
+    
+    <!-- Gem_Page_Footer_Script -->
+    {%- liquid
+      assign gpTemplateSuffix = template.suffix
+      assign arrSplitSuffix = gpTemplateSuffix | split: '-'
+      if gpTemplateSuffix contains 'gem-' and gpTemplateSuffix contains '-template' and arrSplitSuffix.size == 3
+        assign isV6GpTemplate = true
+      endif
+      assign gpShopMeta = shop.metafields.gempages
+      if gpShopMeta
+        if gpShopMeta['productV6-default'] == 'true' and request.page_type == 'product'
+          assign isProductDefault = true
+        endif
+        if gpShopMeta['collectionV6-default'] == 'true' and request.page_type == 'collection'
+          assign isCollectionDefault = true
+        endif
+        if gpShopMeta['indexV6-default'] == 'true' and request.page_type == 'index'
+          assign isIndexDefault = true
+        endif
+        if isProductDefault or isCollectionDefault or isIndexDefault or isPreviewV6
+          assign isV6GpTemplate = true
+        endif
+      endif
+    %}
+    {% if isV6GpTemplate %}
+      {% render 'gem-app-footer-scripts', GEM_FOOTER_SCRIPT: GEM_FOOTER_SCRIPT %}
+    {% endif %}
+    <!-- End_Gem_Page_Footer_Script -->
+
+    <!-- Deferred analytics scripts -->
+    <script>
+      // Initialize analytics during idle time
+      if ('requestIdleCallback' in window) {
+        requestIdleCallback(function() {
+          // Google Tag Manager
+          window.dataLayer = window.dataLayer || [];
+          function gtag(){dataLayer.push(arguments);}
+          gtag('js', new Date());
+          gtag('config', 'AW-16783023677');
+          
+          // Event snippet for Purchase
+          gtag('event', 'conversion', {
+            send_to: 'AW-16783023677/bKRaCOnXtOwZEL284sI-',
+            transaction_id: '',
+          });
+        }, { timeout: 5000 });
+      } else {
+        // Fallback
+        setTimeout(function() {
+          window.dataLayer = window.dataLayer || [];
+          function gtag(){dataLayer.push(arguments);}
+          gtag('js', new Date());
+          gtag('config', 'AW-16783023677');
+        }, 3000);
+      }
+    </script>
+
+    <!-- Optimized Service Worker Registration -->
+    <script>
+      if ('serviceWorker' in navigator) {
+        // Register service worker only after all critical content has loaded
+        if ('requestIdleCallback' in window) {
+          requestIdleCallback(() => {
+            navigator.serviceWorker.register('{{ "service-worker.js" | asset_url }}')
+              .then(registration => console.log('ServiceWorker registered:', registration.scope))
+              .catch(error => console.error('ServiceWorker failed:', error));
+          }, { timeout: 10000 });
+        } else {
+          // Fallback
+          window.addEventListener('load', () => {
+            setTimeout(() => {
+              navigator.serviceWorker.register('{{ "service-worker.js" | asset_url }}');
+            }, 5000);
+          });
+        }
+      }
+    </script>
+
+    
+    {% comment %} ALL WISHLIST MODALS {% endcomment %}
+    <script>
+      window.giftIconUrl = "{{ 'gift.svg' | asset_url }}";
+      window.bannerIconUrl = "{{ 'Banners.png' | asset_url }}";
+      window.confettiIconUrl = "{{ 'confetti.png' | asset_url }}";
+      window.plusIconUrl = "{{ 'icon-plus.svg' | asset_url }}";
+      window.packageIconUrl = "{{ 'icon-package.svg' | asset_url }}";
+      window.funnelIconUrl = "{{ 'icon-funnel.svg' | asset_url }}";
+      window.searchIconUrl = "{{ 'icon-search-2.svg' | asset_url }}";
+      window.chevronDownIconUrl = "{{ 'icon-down.svg' | asset_url }}";
+      window.trashIconUrl = "{{ 'icon-trash.svg' | asset_url }}";
+      
+      window.facebookIconUrl = "{{ 'share-facebook.png' | asset_url }}";
+      window.snapchatIconUrl = "{{ 'share-snapchat.png' | asset_url }}";
+      window.whatsappIconUrl = "{{ 'share-whatsapp.png' | asset_url }}";
+      window.instagramIconUrl = "{{ 'share-instagram.png' | asset_url }}";
+      window.tiktokIconUrl = "{{ 'share-tiktok.png' | asset_url }}";
+      
+      window.collectionDemoImg = "{{ 'collection-demo.png' | asset_url }}";
+    </script>
+
+    {% render 'wishlist-modals' %} 
+    
+    {% if customer %}
+      <script>
+        window.customerEmail = "{{ customer.email | escape }}";
+        window.customerId = {{ customer.id }};
+        window.customerFirstName = "{{ customer.first_name | escape }}";
+        window.customerLastName = "{{ customer.last_name | escape }}";
+      </script>
+    {% endif %}
+
+    <!-- Wishlist script -->
+    <script src="{{ 'wishlist-page.js' | asset_url }}" defer></script>
+    
+  </body>
+    <!-- Convertwise double cart correction code DO NOT DELETE -->
+    <script>
+      window.addEventListener('DOMContentLoaded', (event) => {
+        var style = document.createElement('style');
+        style.textContent =
+          '.wise-cart #shopify-section-sections--17477953781914__quick-cart > div > div { display:none !important }';
+        document.head.appendChild(style);
+        window.addEventListener('wiseCartOpen', function updateCartCount(event) {
+          var intvMaxTime = 0;
+          /* var intv = setInterval(function () {
+            var closeBtn = document.querySelector(
+              '#shopify-section-sections--17477953781914__quick-cart > div > div > div.quick-cart__container > div > button'
+            );
+            if (closeBtn) {
+              console.log(closeBtn);
+              closeBtn.click();
+              clearInterval(intv);
+            } else if (intvMaxTime === 10000) {
+              clearInterval(intv);
+            }
+            intvMaxTime = intvMaxTime + 1000;
+          }, 1000);*/
+        }); 
+
+        window.addEventListener('wiseCartClose', () => {
+          setTimeout(() => {
+            document.body.style.overflow = 'unset';
+          }, 500);
+        });
+      });
+    </script>
+  
+  <!-- Deferred CSS loading -->
+  {{ 'theme-deferred.css' | asset_url | stylesheet_tag }}
+  
+  {% render 'swym-custom' %}
+</html>

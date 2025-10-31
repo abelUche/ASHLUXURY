@@ -1,0 +1,87 @@
+{{ 'wishlist-page.css' | asset_url | stylesheet_tag }}
+
+{%- comment -%}
+  snippets/wishlist-page.liquid
+  Wishlist page UI — pixel-perfect clone of the provided Figma/screenshot.
+
+  DATA HOOKS (optional):
+  - If you want dynamic lists, store JSON in a customer metafield:
+      namespace: "wishlist", key: "lists"
+      Example value:
+      [
+        {
+          "title":"Ashluxe Style",
+          "visibility":"public",
+          "items_count":12,
+          "age":"1y",
+          "images":[ "{{ 'wish-6.jpg' | asset_url }}" ],
+          "url":"/pages/wishlist?list=ashluxe-style"
+        }
+      ]
+  - Customer avatar (optional): customer.metafields.profile.avatar_url
+  - Customer display name (optional): customer.first_name / customer.name
+{%- endcomment -%}
+
+{% assign path_parts = request.path | split: '/' %}
+{% assign last_part = path_parts.last %}
+{% assign second_last_part = path_parts | slice: -2, 1 | first %}
+{% assign wishlist_page = false %}
+{% assign wishlist_id = '' %}
+{% assign wishlist_share_code = '' %}
+
+{% if second_last_part == 'wishlist' or last_part == 'wishlist' %}
+  {% assign wishlist_page = true %}
+  {% if last_part contains 'share_' %}
+    {% assign wishlist_share_code = last_part %}
+  {% elsif last_part != 'wishlist' %}
+    {% assign wishlist_id = last_part %}
+  {% endif %}
+{% endif %}
+
+
+<!-- WISHLIST COLLECTION PAGE -->
+{% if customer %}
+  {% if wishlist_id != '' %}
+    {% render 'wishlist-collection-header', public: false %}
+  {% elsif wishlist_share_code != '' %}
+    {% render 'wishlist-collection-header', public: true %}
+  {% else %}
+    {% render 'wishlist-dashboard', public: true %}
+  {% endif %}
+
+<!-- Customer not signed in -->
+{% else %}
+  {% if wishlist_share_code != '' %}
+    {% render 'wishlist-collection-header', public: true %}
+  {% else %}
+    
+    <p>Sign in to view your wishlist.</p>
+  {% endif %}
+{% endif %}
+
+{%- liquid
+  assign lists_json = customer.metafields.wishlist.lists | default: ''
+-%}
+
+
+<script>
+  window.pageData = {
+    wishlist_id: "{{ wishlist_id }}",
+    wishlist_share_code: "{{ wishlist_share_code }}",
+    wishlist_page: {{ wishlist_page }}
+  };
+</script>
+
+{% schema %}
+{
+    "name": "Wishlist Page",
+    "tag": "section",
+    "class": "section",
+    "settings": [],
+    "presets": [
+        {
+            "name": "Wishlist Page"
+        }
+    ]   
+}
+{% endschema %}

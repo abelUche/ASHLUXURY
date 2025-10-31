@@ -1,0 +1,478 @@
+{
+  "sections": {
+    "main": {
+      "type": "main-page",
+      "disabled": true,
+      "custom_css": [],
+      "settings": {
+        "enable_animation": true,
+        "content_width": "full",
+        "custom_content_width": 700
+      }
+    },
+    "image_hero_bQCxHn": {
+      "type": "image-hero",
+      "blocks": {
+        "accent_8yAagf": {
+          "type": "accent",
+          "disabled": true,
+          "settings": {
+            "accent": "Accent"
+          }
+        },
+        "heading_hVHqAd": {
+          "type": "heading",
+          "disabled": true,
+          "settings": {
+            "title": "Image hero",
+            "heading_tag": "h2",
+            "heading_font_class": "fs-heading-display-2"
+          }
+        },
+        "text_VT7JML": {
+          "type": "text",
+          "disabled": true,
+          "settings": {
+            "text": "<p>Use these sections to promote a particular feature with editorial photography.<\/p>",
+            "text_font_class": "fs-body-100"
+          }
+        }
+      },
+      "block_order": [
+        "accent_8yAagf",
+        "heading_hVHqAd",
+        "text_VT7JML"
+      ],
+      "name": "t:sections.image_hero.presets.name",
+      "settings": {
+        "image_aspect": "custom",
+        "desktop_height": 100,
+        "mobile_height": 80,
+        "image": "shopify:\/\/shop_images\/Black-friday-ecommerce-bannerArtboard-1.png",
+        "image_mobile": "shopify:\/\/shop_images\/Black-friday-ecommerce-banner_mobile_banner.png",
+        "focal_point": "image_presentation",
+        "mobile_focal_point": "image_presentation",
+        "media_link": "shopify:\/\/collections\/black-friday-2025",
+        "text_position": "center_center",
+        "text_position_mobile": "center_center",
+        "text_color": "#ffffff",
+        "button_background_color": "#ffffff",
+        "button_text_color": "#000000",
+        "color_overlay": "#000000",
+        "color_overlay_gradient": "",
+        "overlay_opacity": 0,
+        "enable_animation": true,
+        "section_padding": "section--vertical-padding-none"
+      }
+    },
+    "featured_collection_slider_rrbr7H": {
+      "type": "featured-collection-slider",
+      "blocks": {
+        "collection_CMGQYU": {
+          "type": "collection",
+          "settings": {
+            "show_view_all": true,
+            "collection": "casablanca-black-friday",
+            "collection_name": "Casablanca"
+          }
+        },
+        "collection_WBNjyC": {
+          "type": "collection",
+          "settings": {
+            "show_view_all": true,
+            "collection": "represent-1",
+            "collection_name": "Represent"
+          }
+        }
+      },
+      "block_order": [
+        "collection_CMGQYU",
+        "collection_WBNjyC"
+      ],
+      "settings": {
+        "heading": "SHOP BY BRANDS",
+        "heading_tag": "h2",
+        "subheading": "",
+        "link": "",
+        "link_text": "",
+        "maximum_products": 15,
+        "columns": "5",
+        "mobile_columns": "2",
+        "enable_animation": true,
+        "divider_style": "none",
+        "section_padding": "section--vertical-padding-top-bottom",
+        "static_image": "shopify:\/\/shop_images\/gradient-black-background-with-wavy-lines.jpg",
+        "show_static_image": true,
+        "image_link": ""
+      }
+    },
+    "featured_collection_slider_TDkn67": {
+      "type": "featured-collection-slider",
+      "blocks": {
+        "collection_m77ATP": {
+          "type": "collection",
+          "settings": {
+            "show_view_all": true,
+            "collection": "best-deals",
+            "collection_name": "All"
+          }
+        }
+      },
+      "block_order": [
+        "collection_m77ATP"
+      ],
+      "settings": {
+        "heading": "Deals For You",
+        "heading_tag": "h2",
+        "subheading": "",
+        "link": "shopify:\/\/collections\/new-arrivals",
+        "link_text": "",
+        "maximum_products": 8,
+        "columns": "5",
+        "mobile_columns": "2",
+        "enable_animation": true,
+        "divider_style": "none",
+        "section_padding": "section--vertical-padding-top-bottom",
+        "static_image": "shopify:\/\/shop_images\/gradient-black-background-with-wavy-lines.jpg",
+        "show_static_image": false,
+        "image_link": ""
+      }
+    },
+    "intro_banner_AgjQEj": {
+      "type": "intro-banner",
+      "name": "Intro Banner",
+      "settings": {
+        "title": "BBC x Daily Paper",
+        "subtitle": "The Opening Edit.",
+        "banner_link": "shopify:\/\/collections\/bbc-daily-paper",
+        "open_in_new_tab": false,
+        "background_image": "shopify:\/\/shop_images\/spotlight_landscape-dailypaper_mon-24th_1.png",
+        "mobile_background_image": "shopify:\/\/shop_images\/spotlight_landscape-dailypaper_mon-24th_1_99c0f187-9b8e-47ae-91f1-75a2a4875c89.png",
+        "background_color": "#f5f5f5",
+        "overlay_opacity": 0,
+        "title_color": "#000000",
+        "subtitle_color": "#000000",
+        "container_width": 90,
+        "margin_top": 40,
+        "margin_bottom": 0,
+        "margin_left": 0,
+        "margin_right": 0,
+        "min_height": 400,
+        "padding_top": 60,
+        "padding_bottom": 60,
+        "padding_side": 40,
+        "border_radius": 20,
+        "text_position_desktop": "bottom-left",
+        "title_font_size": 42,
+        "title_font_weight": "700",
+        "subtitle_font_size": 24,
+        "mobile_container_width": 95,
+        "mobile_margin_top": 0,
+        "mobile_margin_bottom": 0,
+        "mobile_margin_left": 0,
+        "mobile_margin_right": 0,
+        "mobile_min_height": 400,
+        "mobile_padding_top": 35,
+        "mobile_padding_bottom": 40,
+        "mobile_padding_side": 20,
+        "text_position_mobile": "top-center",
+        "mobile_title_font_size": 28,
+        "mobile_subtitle_font_size": 16
+      }
+    },
+    "featured_collection_slider_KwkXfg": {
+      "type": "featured-collection-slider",
+      "blocks": {
+        "collection_yrfJ3J": {
+          "type": "collection",
+          "settings": {
+            "show_view_all": true,
+            "collection": "black-friday25-t-shirts",
+            "collection_name": "T-Shirts"
+          }
+        },
+        "collection_MGTMMn": {
+          "type": "collection",
+          "settings": {
+            "show_view_all": true,
+            "collection": "black-friday25-pants",
+            "collection_name": "Pants"
+          }
+        },
+        "collection_LmKXqP": {
+          "type": "collection",
+          "settings": {
+            "show_view_all": true,
+            "collection": "black-friday25-sneakers",
+            "collection_name": "Sneakers"
+          }
+        }
+      },
+      "block_order": [
+        "collection_yrfJ3J",
+        "collection_MGTMMn",
+        "collection_LmKXqP"
+      ],
+      "settings": {
+        "heading": "Categories",
+        "heading_tag": "h2",
+        "subheading": "",
+        "link": "shopify:\/\/collections\/new-arrivals",
+        "link_text": "",
+        "maximum_products": 8,
+        "columns": "5",
+        "mobile_columns": "2",
+        "enable_animation": true,
+        "divider_style": "none",
+        "section_padding": "section--vertical-padding-top-bottom",
+        "static_image": "shopify:\/\/shop_images\/gradient-black-background-with-wavy-lines.jpg",
+        "show_static_image": false,
+        "image_link": ""
+      }
+    },
+    "featured_collection_slider_cW6n6p": {
+      "type": "featured-collection-slider",
+      "blocks": {
+        "collection_EWdJp3": {
+          "type": "collection",
+          "settings": {
+            "show_view_all": true,
+            "collection": "black-friday25-dresses",
+            "collection_name": "Dresses"
+          }
+        },
+        "collection_PGFgAp": {
+          "type": "collection",
+          "settings": {
+            "show_view_all": true,
+            "collection": "black-friday25-bags",
+            "collection_name": "Bags"
+          }
+        },
+        "collection_pfWfg8": {
+          "type": "collection",
+          "settings": {
+            "show_view_all": true,
+            "collection": "black-friday25-shoes",
+            "collection_name": "Shoes"
+          }
+        }
+      },
+      "block_order": [
+        "collection_EWdJp3",
+        "collection_PGFgAp",
+        "collection_pfWfg8"
+      ],
+      "settings": {
+        "heading": "",
+        "heading_tag": "h2",
+        "subheading": "",
+        "link": "",
+        "link_text": "",
+        "maximum_products": 8,
+        "columns": "5",
+        "mobile_columns": "2",
+        "enable_animation": true,
+        "divider_style": "none",
+        "section_padding": "section--vertical-padding-top-bottom",
+        "static_image": "shopify:\/\/shop_images\/gradient-black-background-with-wavy-lines.jpg",
+        "show_static_image": false,
+        "image_link": ""
+      }
+    },
+    "intro_banner_bETUx6": {
+      "type": "intro-banner",
+      "name": "Intro Banner",
+      "settings": {
+        "title": "She’s The Moment",
+        "subtitle": "Statement look starts here",
+        "banner_link": "shopify:\/\/collections\/black-friday-women",
+        "open_in_new_tab": false,
+        "background_image": "shopify:\/\/shop_images\/L1A8539-Edit_9f1da3e5-c55a-4495-8c55-9563619b8910.png",
+        "mobile_background_image": "shopify:\/\/shop_images\/L1A8539-mob_0449d29c-7d98-46c6-8d0c-9697ff749caf.png",
+        "background_color": "#f5f5f5",
+        "overlay_opacity": 0,
+        "title_color": "#ffffff",
+        "subtitle_color": "#ffffff",
+        "container_width": 90,
+        "margin_top": 40,
+        "margin_bottom": 0,
+        "margin_left": 0,
+        "margin_right": 0,
+        "min_height": 450,
+        "padding_top": 60,
+        "padding_bottom": 60,
+        "padding_side": 40,
+        "border_radius": 20,
+        "text_position_desktop": "bottom-left",
+        "title_font_size": 42,
+        "title_font_weight": "700",
+        "subtitle_font_size": 24,
+        "mobile_container_width": 95,
+        "mobile_margin_top": 0,
+        "mobile_margin_bottom": 0,
+        "mobile_margin_left": 0,
+        "mobile_margin_right": 0,
+        "mobile_min_height": 400,
+        "mobile_padding_top": 35,
+        "mobile_padding_bottom": 40,
+        "mobile_padding_side": 20,
+        "text_position_mobile": "top-center",
+        "mobile_title_font_size": 28,
+        "mobile_subtitle_font_size": 16
+      }
+    },
+    "featured_collection_slider_3NTP3p": {
+      "type": "featured-collection-slider",
+      "blocks": {
+        "collection_Dcqpjt": {
+          "type": "collection",
+          "settings": {
+            "show_view_all": true,
+            "collection": "last-of-your-favorites",
+            "collection_name": "All"
+          }
+        }
+      },
+      "block_order": [
+        "collection_Dcqpjt"
+      ],
+      "settings": {
+        "heading": "Last of Your Favorites",
+        "heading_tag": "h2",
+        "subheading": "",
+        "link": "shopify:\/\/collections\/last-of-your-favorites",
+        "link_text": "",
+        "maximum_products": 8,
+        "columns": "5",
+        "mobile_columns": "2",
+        "enable_animation": true,
+        "divider_style": "none",
+        "section_padding": "section--vertical-padding-top-bottom",
+        "static_image": "shopify:\/\/shop_images\/gradient-black-background-with-wavy-lines.jpg",
+        "show_static_image": false,
+        "image_link": ""
+      }
+    },
+    "featured_collection_slider_8RDRck": {
+      "type": "featured-collection-slider",
+      "blocks": {
+        "collection_d4cHWd": {
+          "type": "collection",
+          "settings": {
+            "show_view_all": true,
+            "collection": "black-friday-daily-paper",
+            "collection_name": "Daily Paper"
+          }
+        },
+        "collection_N9xACQ": {
+          "type": "collection",
+          "settings": {
+            "show_view_all": true,
+            "collection": "black-friday-arte",
+            "collection_name": "Arte"
+          }
+        },
+        "collection_kJWGdR": {
+          "type": "collection",
+          "settings": {
+            "show_view_all": true,
+            "collection": "234labs",
+            "collection_name": "234 Labs"
+          }
+        }
+      },
+      "block_order": [
+        "collection_d4cHWd",
+        "collection_N9xACQ",
+        "collection_kJWGdR"
+      ],
+      "settings": {
+        "heading": "Trending",
+        "heading_tag": "h2",
+        "subheading": "",
+        "link": "",
+        "link_text": "",
+        "maximum_products": 8,
+        "columns": "5",
+        "mobile_columns": "2",
+        "enable_animation": true,
+        "divider_style": "none",
+        "section_padding": "section--vertical-padding-top-bottom",
+        "static_image": "shopify:\/\/shop_images\/gradient-black-background-with-wavy-lines.jpg",
+        "show_static_image": false,
+        "image_link": ""
+      }
+    },
+    "newsletter_compact_jBB8xg": {
+      "type": "newsletter-compact",
+      "blocks": {
+        "text_content_GbXpC3": {
+          "type": "text_content",
+          "settings": {
+            "width": "unconstrained",
+            "title": "Sign up and get 10% off your first order!",
+            "heading_tag": "h2",
+            "heading_font_class": "fs-heading-2-base",
+            "subheading": "",
+            "subheading_tag": "h3",
+            "subheading_font_class": "fs-heading-6-base",
+            "text": "<p><strong>Get 10% off your first order. \u2028Subscribe for exclusive updates.<\/strong><\/p>",
+            "text_font_class": "fs-body-75"
+          }
+        },
+        "newsletter_signup_qi4JEk": {
+          "type": "newsletter_signup",
+          "settings": {
+            "signup_link_text": "Subscribe",
+            "footer_text": ""
+          }
+        }
+      },
+      "block_order": [
+        "text_content_GbXpC3",
+        "newsletter_signup_qi4JEk"
+      ],
+      "custom_css": [
+        ".newsletter-compact {height: 30rem; display: flex; align-items: center;}",
+        "h2 {font-weight: 600; width: 70%;}",
+        "p {color: #b7b7b7; width: 60%;}",
+        ".btn {border-radius: 1000px; font-weight: 600; margin-top: 0px; font-size: 0.8rem; \/* box-shadow: 0px 0px 10px 5px rgba(0, 0, 0, 0.2); *\/}",
+        "@media (max-width: 768px) {h2, p {width: 100%; } .btn {width: max-content; margin-top: -10px; font-size: 0.65rem !important; padding: 0rem 1.5rem; }}"
+      ],
+      "settings": {
+        "spacing_mode": "evenly",
+        "alignment": "left",
+        "background_image": "shopify:\/\/shop_images\/Sign_up.png",
+        "background_image_mobile": "shopify:\/\/shop_images\/Sign_up.png",
+        "focal_point": "image_presentation",
+        "focal_point_mobile": "image_presentation",
+        "background_color": "#f9f9f9",
+        "text_color": "#000000",
+        "input_color": "#000000",
+        "input_background": "#ffffff",
+        "button_background_color": "#000000",
+        "button_text_color": "#ffffff",
+        "color_overlay": "#000000",
+        "color_overlay_gradient": "",
+        "overlay_opacity": 0,
+        "enable_animation": true,
+        "divider_style": "none",
+        "section_padding": "section--vertical-padding-top-bottom"
+      }
+    }
+  },
+  "order": [
+    "main",
+    "image_hero_bQCxHn",
+    "featured_collection_slider_rrbr7H",
+    "featured_collection_slider_TDkn67",
+    "intro_banner_AgjQEj",
+    "featured_collection_slider_KwkXfg",
+    "featured_collection_slider_cW6n6p",
+    "intro_banner_bETUx6",
+    "featured_collection_slider_3NTP3p",
+    "featured_collection_slider_8RDRck",
+    "newsletter_compact_jBB8xg"
+  ]
+}
